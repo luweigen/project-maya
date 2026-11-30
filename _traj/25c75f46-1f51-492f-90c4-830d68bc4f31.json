@@ -12522,19 +12522,781 @@
         "cwd": "E:\\work\\AI\\project-maya",
         "is_sidechain": false
       }
+    },
+    {
+      "step_id": 179,
+      "timestamp": "2026-11-30T14:06:13.635Z",
+      "source": "user",
+      "message": "当前conda env是\"E:\\work\\AI\\Strata\"创建的，还没安装project-maya。当前硬件能运行AtomicChat IQ2_XXS吗？",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 180,
+      "timestamp": "2026-11-30T14:06:17.844Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 230240,
+        "completion_tokens": 703,
+        "cached_tokens": 230236,
+        "extra": {
+          "cache_creation_input_tokens": 59,
+          "cache_read_input_tokens": 230236,
+          "output_tokens_details": {
+            "thinking_tokens": 129
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 59,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 4,
+              "output_tokens": 703,
+              "cache_read_input_tokens": 230236,
+              "cache_creation_input_tokens": 59,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 59
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 181,
+      "timestamp": "2026-11-30T14:06:18.238Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Checking the GPUs, RAM, CPU and disk, plus Maya's requirements for DeepSeek:",
+      "metrics": {
+        "prompt_tokens": 230240,
+        "completion_tokens": 703,
+        "cached_tokens": 230236,
+        "extra": {
+          "cache_creation_input_tokens": 59,
+          "cache_read_input_tokens": 230236,
+          "output_tokens_details": {
+            "thinking_tokens": 129
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 59,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 4,
+              "output_tokens": 703,
+              "cache_read_input_tokens": 230236,
+              "cache_creation_input_tokens": 59,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 59
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 182,
+      "timestamp": "2026-11-30T14:06:21.892Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed PowerShell toolu_015yart3gw8mMfX4o6PYTFgH",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_015yart3gw8mMfX4o6PYTFgH",
+          "function_name": "PowerShell",
+          "arguments": {
+            "command": "nvidia-smi --query-gpu=index,name,memory.total,memory.used,compute_cap,driver_version,pcie.link.gen.current,pcie.link.width.current --format=csv; $cs = Get-CimInstance Win32_ComputerSystem; $os = Get-CimInstance Win32_OperatingSystem; \"RAM total {0:N1} GB, free {1:N1} GB\" -f ($cs.TotalPhysicalMemory/1GB), ($os.FreePhysicalMemory/1MB); Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors | Format-List; Get-CimInstance Win32_PhysicalMemory | Select-Object Capacity,Speed,ConfiguredClockSpeed | Format-Table; Get-PhysicalDisk | Select-Object FriendlyName,MediaType,BusType,@{n='GB';e={[int]($_.Size/1e9)}} | Format-Table; Get-Partition | Where-Object DriveLetter | Select-Object DriveLetter,DiskNumber | Format-Table; nvcc --version 2>$null | Select-String release; \"conda: $env:CONDA_PREFIX\"; (Get-Command python).Source; python --version",
+            "description": "Collect GPU, RAM, CPU, disk, CUDA and Python info"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_015yart3gw8mMfX4o6PYTFgH",
+            "content": "NVIDIA-SMI has failed because you do not have sufficient permissions. Please try running as an administrator.\r\nRAM total 63.6 GB, free 32.3 GB\r\n\r\n\r\nName                      : AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          \r\nNumberOfCores             : 16\r\nNumberOfLogicalProcessors : 32\r\n\r\n\r\n\r\n\r\n   Capacity Speed ConfiguredClockSpeed\r\n   -------- ----- --------------------\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n\r\n\r\n\r\nFriendlyName       MediaType   BusType    GB\r\n------------       ---------   -------    --\r\nHUH72121 2ALE601   Unspecified USB     12000\r\nLexar SSD ARES 2TB SSD         NVMe     2048\r\n\r\n\r\n\r\nDriveLetter DiskNumber\r\n----------- ----------\r\n          E          1\r\n          C          0\r\n\r\n\r\nnvcc : The term 'nvcc' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the\r\n spelling of the name, or if a path was included, verify that the path is correct and try again.\r\nAt line:1 char:1061\r\n+ ... r | Select-Object DriveLetter,DiskNumber | Format-Table; nvcc --versi ...\r\n+                                                              ~~~~\r\n    + CategoryInfo          : ObjectNotFound: (nvcc:String) [], CommandNotFoundException\r\n    + FullyQualifiedErrorId : CommandNotFoundException\r\n \r\nconda: c:\\conda_envs\\strata\r\nC:\\conda_envs\\strata\\python.exe\r\nPython 3.14.8\n\n[stdout]\nNVIDIA-SMI has failed because you do not have sufficient permissions. Please try running as an administrator.\r\nRAM total 63.6 GB, free 32.3 GB\r\n\r\n\r\nName                      : AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          \r\nNumberOfCores             : 16\r\nNumberOfLogicalProcessors : 32\r\n\r\n\r\n\r\n\r\n   Capacity Speed ConfiguredClockSpeed\r\n   -------- ----- --------------------\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n\r\n\r\n\r\nFriendlyName       MediaType   BusType    GB\r\n------------       ---------   -------    --\r\nHUH72121 2ALE601   Unspecified USB     12000\r\nLexar SSD ARES 2TB SSD         NVMe     2048\r\n\r\n\r\n\r\nDriveLetter DiskNumber\r\n----------- ----------\r\n          E          1\r\n          C          0\r\n\r\n\r\nnvcc : The term 'nvcc' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the\r\n spelling of the name, or if a path was included, verify that the path is correct and try again.\r\nAt line:1 char:1061\r\n+ ... r | Select-Object DriveLetter,DiskNumber | Format-Table; nvcc --versi ...\r\n+                                                              ~~~~\r\n    + CategoryInfo          : ObjectNotFound: (nvcc:String) [], CommandNotFoundException\r\n    + FullyQualifiedErrorId : CommandNotFoundException\r\n \r\nconda: c:\\conda_envs\\strata\r\nC:\\conda_envs\\strata\\python.exe\r\nPython 3.14.8"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 230240,
+        "completion_tokens": 703,
+        "cached_tokens": 230236,
+        "extra": {
+          "cache_creation_input_tokens": 59,
+          "cache_read_input_tokens": 230236,
+          "output_tokens_details": {
+            "thinking_tokens": 129
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 59,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 4,
+              "output_tokens": 703,
+              "cache_read_input_tokens": 230236,
+              "cache_creation_input_tokens": 59,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 59
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "PowerShell",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "NVIDIA-SMI has failed because you do not have sufficient permissions. Please try running as an administrator.\r\nRAM total 63.6 GB, free 32.3 GB\r\n\r\n\r\nName                      : AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          \r\nNumberOfCores             : 16\r\nNumberOfLogicalProcessors : 32\r\n\r\n\r\n\r\n\r\n   Capacity Speed ConfiguredClockSpeed\r\n   -------- ----- --------------------\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n\r\n\r\n\r\nFriendlyName       MediaType   BusType    GB\r\n------------       ---------   -------    --\r\nHUH72121 2ALE601   Unspecified USB     12000\r\nLexar SSD ARES 2TB SSD         NVMe     2048\r\n\r\n\r\n\r\nDriveLetter DiskNumber\r\n----------- ----------\r\n          E          1\r\n          C          0\r\n\r\n\r\nnvcc : The term 'nvcc' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the\r\n spelling of the name, or if a path was included, verify that the path is correct and try again.\r\nAt line:1 char:1061\r\n+ ... r | Select-Object DriveLetter,DiskNumber | Format-Table; nvcc --versi ...\r\n+                                                              ~~~~\r\n    + CategoryInfo          : ObjectNotFound: (nvcc:String) [], CommandNotFoundException\r\n    + FullyQualifiedErrorId : CommandNotFoundException\r\n \r\nconda: c:\\conda_envs\\strata\r\nC:\\conda_envs\\strata\\python.exe\r\nPython 3.14.8",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_015yart3gw8mMfX4o6PYTFgH",
+            "type": "tool_result",
+            "content": "NVIDIA-SMI has failed because you do not have sufficient permissions. Please try running as an administrator.\r\nRAM total 63.6 GB, free 32.3 GB\r\n\r\n\r\nName                      : AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          \r\nNumberOfCores             : 16\r\nNumberOfLogicalProcessors : 32\r\n\r\n\r\n\r\n\r\n   Capacity Speed ConfiguredClockSpeed\r\n   -------- ----- --------------------\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n\r\n\r\n\r\nFriendlyName       MediaType   BusType    GB\r\n------------       ---------   -------    --\r\nHUH72121 2ALE601   Unspecified USB     12000\r\nLexar SSD ARES 2TB SSD         NVMe     2048\r\n\r\n\r\n\r\nDriveLetter DiskNumber\r\n----------- ----------\r\n          E          1\r\n          C          0\r\n\r\n\r\nnvcc : The term 'nvcc' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the\r\n spelling of the name, or if a path was included, verify that the path is correct and try again.\r\nAt line:1 char:1061\r\n+ ... r | Select-Object DriveLetter,DiskNumber | Format-Table; nvcc --versi ...\r\n+                                                              ~~~~\r\n    + CategoryInfo          : ObjectNotFound: (nvcc:String) [], CommandNotFoundException\r\n    + FullyQualifiedErrorId : CommandNotFoundException\r\n \r\nconda: c:\\conda_envs\\strata\r\nC:\\conda_envs\\strata\\python.exe\r\nPython 3.14.8",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "NVIDIA-SMI has failed because you do not have sufficient permissions. Please try running as an administrator.\r\nRAM total 63.6 GB, free 32.3 GB\r\n\r\n\r\nName                      : AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          \r\nNumberOfCores             : 16\r\nNumberOfLogicalProcessors : 32\r\n\r\n\r\n\r\n\r\n   Capacity Speed ConfiguredClockSpeed\r\n   -------- ----- --------------------\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n\r\n\r\n\r\nFriendlyName       MediaType   BusType    GB\r\n------------       ---------   -------    --\r\nHUH72121 2ALE601   Unspecified USB     12000\r\nLexar SSD ARES 2TB SSD         NVMe     2048\r\n\r\n\r\n\r\nDriveLetter DiskNumber\r\n----------- ----------\r\n          E          1\r\n          C          0\r\n\r\n\r\nnvcc : The term 'nvcc' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the\r\n spelling of the name, or if a path was included, verify that the path is correct and try again.\r\nAt line:1 char:1061\r\n+ ... r | Select-Object DriveLetter,DiskNumber | Format-Table; nvcc --versi ...\r\n+                                                              ~~~~\r\n    + CategoryInfo          : ObjectNotFound: (nvcc:String) [], CommandNotFoundException\r\n    + FullyQualifiedErrorId : CommandNotFoundException\r\n \r\nconda: c:\\conda_envs\\strata\r\nC:\\conda_envs\\strata\\python.exe\r\nPython 3.14.8",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_015yart3gw8mMfX4o6PYTFgH",
+            "type": "tool_result",
+            "content": "NVIDIA-SMI has failed because you do not have sufficient permissions. Please try running as an administrator.\r\nRAM total 63.6 GB, free 32.3 GB\r\n\r\n\r\nName                      : AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          \r\nNumberOfCores             : 16\r\nNumberOfLogicalProcessors : 32\r\n\r\n\r\n\r\n\r\n   Capacity Speed ConfiguredClockSpeed\r\n   -------- ----- --------------------\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n17179869184  8532                 8000\r\n\r\n\r\n\r\nFriendlyName       MediaType   BusType    GB\r\n------------       ---------   -------    --\r\nHUH72121 2ALE601   Unspecified USB     12000\r\nLexar SSD ARES 2TB SSD         NVMe     2048\r\n\r\n\r\n\r\nDriveLetter DiskNumber\r\n----------- ----------\r\n          E          1\r\n          C          0\r\n\r\n\r\nnvcc : The term 'nvcc' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the\r\n spelling of the name, or if a path was included, verify that the path is correct and try again.\r\nAt line:1 char:1061\r\n+ ... r | Select-Object DriveLetter,DiskNumber | Format-Table; nvcc --versi ...\r\n+                                                              ~~~~\r\n    + CategoryInfo          : ObjectNotFound: (nvcc:String) [], CommandNotFoundException\r\n    + FullyQualifiedErrorId : CommandNotFoundException\r\n \r\nconda: c:\\conda_envs\\strata\r\nC:\\conda_envs\\strata\\python.exe\r\nPython 3.14.8",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "nvidia-smi --query-gpu=index,name,memory.total,memory.used,compute_cap,driver_version,pcie.link.gen.current,pcie.link.width.current --format=csv; $cs = Get-CimInstance Win32_ComputerSystem; $os = Get-CimInstance Win32_OperatingSystem; \"RAM total {0:N1} GB, free {1:N1} GB\" -f ($cs.TotalPhysicalMemory/1GB), ($os.FreePhysicalMemory/1MB); Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors | Format-List; Get-CimInstance Win32_PhysicalMemory | Select-Object Capacity,Speed,ConfiguredClockSpeed | Format-Table; Get-PhysicalDisk | Select-Object FriendlyName,MediaType,BusType,@{n='GB';e={[int]($_.Size/1e9)}} | Format-Table; Get-Partition | Where-Object DriveLetter | Select-Object DriveLetter,DiskNumber | Format-Table; nvcc --version 2>$null | Select-String release; \"conda: $env:CONDA_PREFIX\"; (Get-Command python).Source; python --version",
+          "description": "Collect GPU, RAM, CPU, disk, CUDA and Python info"
+        }
+      }
+    },
+    {
+      "step_id": 183,
+      "timestamp": "2026-11-30T14:06:34.375Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 230297,
+        "completion_tokens": 858,
+        "cached_tokens": 230295,
+        "extra": {
+          "cache_creation_input_tokens": 1313,
+          "cache_read_input_tokens": 230295,
+          "output_tokens_details": {
+            "thinking_tokens": 578
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1313,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 858,
+              "cache_read_input_tokens": 230295,
+              "cache_creation_input_tokens": 1313,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1313
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 184,
+      "timestamp": "2026-11-30T14:06:34.378Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "These are key facts. Checking what Maya's docs say about DeepSeek on Strix Halo (gfx1151), Windows AMD support, and storage requirements:",
+      "metrics": {
+        "prompt_tokens": 230297,
+        "completion_tokens": 858,
+        "cached_tokens": 230295,
+        "extra": {
+          "cache_creation_input_tokens": 1313,
+          "cache_read_input_tokens": 230295,
+          "output_tokens_details": {
+            "thinking_tokens": 578
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1313,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 858,
+              "cache_read_input_tokens": 230295,
+              "cache_creation_input_tokens": 1313,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1313
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 185,
+      "timestamp": "2026-11-30T14:06:35.875Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_01TNjgvfTKLe3ywbBv4UURyw",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01TNjgvfTKLe3ywbBv4UURyw",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "sed -n 1,60p docs/MEMORY.md | cut -c1-260; grep -niE \"hard ?disk|HDD|USB|NVMe\" README.md docs/MEMORY.md docs/AMD_MAYA.md | cut -c1-220 | head -15; grep -niE \"windows\" docs/AMD_MAYA.md | cut -c1-220 | head -15",
+            "description": "Read memory requirements and AMD/Windows notes"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01TNjgvfTKLe3ywbBv4UURyw",
+            "content": "# Which model fits your PC?\n\nAdd up your **GPU memory (VRAM) and system RAM**. That total is what counts: Maya keeps the most-used parts of the\nmodel on the GPU, the rest in RAM, and reads anything that doesn't fit from your NVMe SSD while it answers.\n\n- **Recommended** = the whole model stays in memory with room to spare: the speeds people report in the README.\n- **Below that it still runs**, just slower, because part of the model is read from the SSD (see [the floor](#the-floor)).\n- More of the total on the GPU is faster than the same total in RAM.\n- On a **Strix Halo, Gorgon Halo or a Mac**, the memory is shared: count it once, and keep about 16 GB for the system.\n\n## The table\n\nSizes in GB. \"Whole model\" is the memory the setup counts to keep every part of the model in VRAM + RAM; \"Recommended\"\nadds room for the system and the default context.\n\n| Model | Quant | Download | Whole model | **Recommended (VRAM + RAM)** | Runs on |\n|---|---|---|---|---|---|\n| **GLM-5.3-Flash** | Maya-XS | 73 | ~80 | **88** (a 24 GB GPU + 64 GB RAM, at 128K context) | NVIDIA, AMD, Mac* |\n| | Maya-S24 (for GPUs of 24 GB or less) | 95 | ~102 | **128** | NVIDIA, AMD, Mac* |\n| | Maya-S (default) | 97 | ~104 | **128** | NVIDIA, AMD, Mac* |\n| | Maya-M | 116 | ~124 | **160** | NVIDIA, AMD, Mac* |\n| | Maya-M-Derisked (experimental) | 116 | ~124 | **160** | NVIDIA, AMD, Mac* |\n| | Maya-L | 156 | ~164 | **192** | NVIDIA, AMD, Mac* |\n| | EXL3 3.05 bpw (turboderp) | 125 | ~133 | **160** | NVIDIA, AMD |\n| | EXL3 4.05 bpw (turboderp) | 165 | ~173 | **192** | NVIDIA, AMD |\n| **GLM-5.3 (744B)**, text only | Maya-XS | 170 | ~176 | **192** | NVIDIA (V100 and newer), AMD |\n| | UD-IQ2_M (unsloth) | 239 | ~245 | **256** | NVIDIA (V100 and newer), AMD |\n| **DeepSeek-V4.1-Flash** | Maya-XS | 277 ¹ | 121 | **128** | NVIDIA, AMD |\n| | Maya-S (default) | 340 ¹ | 186 | **224** | NVIDIA, AMD |\n| | UD-IQ1_M (unsloth) | 301 ¹ | 140 | **160** | NVIDIA, AMD |\n| | UD-IQ3_S (unsloth) | 424 ¹ | 263 | **288** | NVIDIA, AMD |\n| | UD-Q8_K_XL (unsloth) | ~470 ¹ | ~306 | **384** | NVIDIA, AMD |\n| | EXL3 2.25 bpw (turboderp) | 362 ¹ | 160 | **192** | NVIDIA, AMD (x86-64) |\n| | EXL3 2.9 bpw (LibertAIDAI) | 414 ¹ | 230 | **256** | NVIDIA, AMD (x86-64) |\n| | EXL3 3.5 bpw (LibertAIDAI) | 461 ¹ | 280 | **320** | NVIDIA, AMD (x86-64) |\n| | Abliterated Mix-128G (orcarouter) | 275 ¹ | 114 | **128** | NVIDIA, AMD |\n| | Abliterated Mix-256G (orcarouter) | 397 ¹ | 236 | **256** | NVIDIA, AMD |\n| **MiniMax-M3.1-Flash** | Maya-XS | 93 | 100 | **128** | NVIDIA, AMD |\n| | Maya-S | 122 | 130 | **160** | NVIDIA, AMD |\n| | EXL3 3.5 bpw (Mia-AiLab) | 197 | 250 | **256** | NVIDIA, AMD |\n| **Hy4-Flash** | Maya-XS | 108 ³ | 45, plus 4-8 for the context | **56-64** | NVIDIA (V100 and newer), AMD on Linux ⁴ |\n| | Maya-S | 116 ³ | 53, plus 4-8 for the context | **68-80** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Maya-M | 132 ³ | 68, plus 4-8 for the context | **80-96** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Maya-L | 153 ³ | 90, plus 4-8 for the context | **104-128** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Q4_K_M (Tencent's own, AngelSlim) | 168 ³ | ~108 | **192** | NVIDIA; run on RTX 30 / A100 and newer, Linux |\n| **Qwen-3.8-Flash-Next** | UD-IQ2_XS (unsloth) | 80 ² | 47 | **64** | NVIDIA, AMD |\n| | CYBER-FROST Q5_K_M | 113 ² | 84 | **96** | NVIDIA, AMD |\n| **Ling-3.2-air** | Maya-S | 36.9 | ~38 | **48** (an 8 GB GPU + 40 GB RAM, at its full 262K context) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| | Maya-M | 46.0 | ~47 | **56** (an 8 GB GPU + 48 GB RAM, at 262K) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| | Maya-L | 59.2 | ~59 | **68** (an 8 GB GPU + 60 GB RAM, at 262K) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| **Inkling 2 Mini** | Maya-L | 17.6 | ~24 (at 262K, FP8 cache) | **32** (a 24 GB GPU holds it whole; or an 8 GB GPU + 24 GB RAM) | NVIDIA (V100 / RTX 20 and newer; cards from 8 GB), Linux and Windows; AMD on Linux (cards from 12 GB) |\n| **Inkling 2 Small** | IQ2_XXS-mix | 150 (+ 3.4 drafter) | ~143 (at 32K, FP8 cache) | **160** (a 12 GB GPU + ~140 GB RAM at 32K; two 32 GB GPUs + ~116 GB RAM; a 192 GB Ryzen AI Max holds it whole) | NVIDIA (V100 / RTX 20 and newer; cards from 12 GB, one or mo\n| | IQ1_S-mix | 129.7 (+ 3.4 drafter) | ~124 (at 32K, FP8 cache) | **140** (its experts 19 GiB fewer than the IQ2_XXS-mix's; the same cards; the setup picks it where the IQ2_XXS-mix does not fit) | as the IQ2_XXS-mix |\n\n\\* Mac (Apple Silicon) support is experimental, GLM-5.3-Flash's GGUF quants only.\n¹ DeepSeek's download includes its n-gram (Engram) tables, which always stay on the SSD and never count toward memory.\n² Qwen's n-gram table also stays on the SSD.\n⁴ Hy4-Flash on AMD: Linux - a Strix Halo / Gorgon Halo (below), or Radeon cards; with an AMD GPU on Windows it is experimental (the setup offers it, not tested by us: [AMD_MAYA.md](AMD_MAYA.md#hy4-flash-under-windows-experimental)).\n³ Hy4-Flash's download is the model file (44.8 GB for Maya-XS, 68.4 GB for Maya-M, 89.5 GB for Maya-L) and one n-gram table (63.4 GB) that every size shares; the table\nstays on the SSD, is read page by page and never counts toward memory. About 110 GB of disk in all for Maya-XS. Tencent's own\nREADME.md:31:keeps the experts your conversation uses most on the GPU, the next ones in RAM and the rest on your NVMe SSD, and moves\nREADME.md:154:| **2x RTX 3090 24 GB** (PCIe 4.0 x8 each), Ryzen 7 5800X3D, 126 GB RAM, NVMe | Maya-S24, 256K context | 42.9 tokens/s | 879 tokens/s (411 at 2K) | v1.1.25 | @drrck82 (#169) |\nREADME.md:210:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | Maya-XS (v2), 512K context, `DS4_INDEX_TC=1` | **82.5 token\nREADME.md:212:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 69.4 tokens/s\nREADME.md:220:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 48.6 tokens/s\nREADME.md:226:| **RX 7900 XTX 24 GB** (PCIe 4.0 x4) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 43.3 tokens/s | 371 tokens/s (8K) | v1.1\nREADME.md:229:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | Maya-S, 512K context, `DS4_INDEX_TC=1` | 41.7 tokens/s (49.\nREADME.md:234:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on the internal NVMe | LibertAIDAI EXL3 2.9 bpw, 1M context, DSpark | 32.6 t\nREADME.md:361:| **Disk** | **A fast NVMe SSD** with room for the model (~75 GB for GLM-5.3-Flash · Maya-XS, ~100 GB for GLM-5.3-Flash · Maya-S, ~160 GB for GLM-5.3-Flash · Maya-L, ~350 GB for DeepSeek V4.1 · Maya-S, \ndocs/MEMORY.md:4:model on the GPU, the rest in RAM, and reads anything that doesn't fit from your NVMe SSD while it answers.\ndocs/MEMORY.md:104:- **The n-gram table:** on an SSD / NVMe, never a hard disk. It does not need to fit in memory.\ndocs/MEMORY.md:140:- a fast **NVMe SSD** with room for the download (never a hard disk).\ndocs/AMD_MAYA.md:328:pass, and every expert sits in the GPU pool (134.3 GB, 288 slots a layer, warmed from the NVMe in 44 s).\n8:Windows: see [Windows](#windows).\n131:Windows, large-image limits, and multiple-image workloads were not tested here.\n138:one hipBLASLt table per architecture (`MAYA_HIPBLASLT_TUNING` takes a path list, `:`-separated on Linux and `;` on Windows; each card uses the table\n216:text (`MAYA_GLM_MTP_DECODE`, on by default on `gfx115x` only). On the Gorgon Halo of [Windows](#windows) (Radeon\n225:Linux limits how much of the RAM a GPU may take (by default about half). The setup reads the limit and says so when a size does not fit under it; the engine then keeps the most-routed experts on the GPU and computes \n227:### Hy4-Flash under Windows (experimental)\n229:Hy4-Flash also sets up on an AMD GPU under Windows - a Strix Halo / Gorgon Halo, or a Radeon card - with the same command as the other models (`START-MAYA.bat --backend hip --setup --model hy4-flash-maya-xs`). It is \n231:**If it does not work.** A start that stops, an answer that never comes (the engine waiting with the GPU idle) or answers that look wrong: please open an issue with your GPU, Windows version, the setup's output and t\n241:under Windows are refused by the setup in one line. docs/INKLING2.md has the engine's AMD paths.\n250:older AMD GPUs and AMD under Windows are refused by the setup in one line. docs/LING.md has the rest.\n269:## Windows\n271:`START-MAYA.bat --backend hip` sets Maya up natively on Windows 10/11 for the same GPUs, Strix Halo and Gorgon Halo\n273:clang in Visual Studio's environment, with Ninja, as `tools\\hip\\build_maya_windows.bat` does (#54). The download, the\n279:   Git, and [AMD's HIP SDK for Windows](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) (7.2 is\n294:hipInfo, Windows' AMD display adapters in the registry's order.\n\n[stdout]\n# Which model fits your PC?\n\nAdd up your **GPU memory (VRAM) and system RAM**. That total is what counts: Maya keeps the most-used parts of the\nmodel on the GPU, the rest in RAM, and reads anything that doesn't fit from your NVMe SSD while it answers.\n\n- **Recommended** = the whole model stays in memory with room to spare: the speeds people report in the README.\n- **Below that it still runs**, just slower, because part of the model is read from the SSD (see [the floor](#the-floor)).\n- More of the total on the GPU is faster than the same total in RAM.\n- On a **Strix Halo, Gorgon Halo or a Mac**, the memory is shared: count it once, and keep about 16 GB for the system.\n\n## The table\n\nSizes in GB. \"Whole model\" is the memory the setup counts to keep every part of the model in VRAM + RAM; \"Recommended\"\nadds room for the system and the default context.\n\n| Model | Quant | Download | Whole model | **Recommended (VRAM + RAM)** | Runs on |\n|---|---|---|---|---|---|\n| **GLM-5.3-Flash** | Maya-XS | 73 | ~80 | **88** (a 24 GB GPU + 64 GB RAM, at 128K context) | NVIDIA, AMD, Mac* |\n| | Maya-S24 (for GPUs of 24 GB or less) | 95 | ~102 | **128** | NVIDIA, AMD, Mac* |\n| | Maya-S (default) | 97 | ~104 | **128** | NVIDIA, AMD, Mac* |\n| | Maya-M | 116 | ~124 | **160** | NVIDIA, AMD, Mac* |\n| | Maya-M-Derisked (experimental) | 116 | ~124 | **160** | NVIDIA, AMD, Mac* |\n| | Maya-L | 156 | ~164 | **192** | NVIDIA, AMD, Mac* |\n| | EXL3 3.05 bpw (turboderp) | 125 | ~133 | **160** | NVIDIA, AMD |\n| | EXL3 4.05 bpw (turboderp) | 165 | ~173 | **192** | NVIDIA, AMD |\n| **GLM-5.3 (744B)**, text only | Maya-XS | 170 | ~176 | **192** | NVIDIA (V100 and newer), AMD |\n| | UD-IQ2_M (unsloth) | 239 | ~245 | **256** | NVIDIA (V100 and newer), AMD |\n| **DeepSeek-V4.1-Flash** | Maya-XS | 277 ¹ | 121 | **128** | NVIDIA, AMD |\n| | Maya-S (default) | 340 ¹ | 186 | **224** | NVIDIA, AMD |\n| | UD-IQ1_M (unsloth) | 301 ¹ | 140 | **160** | NVIDIA, AMD |\n| | UD-IQ3_S (unsloth) | 424 ¹ | 263 | **288** | NVIDIA, AMD |\n| | UD-Q8_K_XL (unsloth) | ~470 ¹ | ~306 | **384** | NVIDIA, AMD |\n| | EXL3 2.25 bpw (turboderp) | 362 ¹ | 160 | **192** | NVIDIA, AMD (x86-64) |\n| | EXL3 2.9 bpw (LibertAIDAI) | 414 ¹ | 230 | **256** | NVIDIA, AMD (x86-64) |\n| | EXL3 3.5 bpw (LibertAIDAI) | 461 ¹ | 280 | **320** | NVIDIA, AMD (x86-64) |\n| | Abliterated Mix-128G (orcarouter) | 275 ¹ | 114 | **128** | NVIDIA, AMD |\n| | Abliterated Mix-256G (orcarouter) | 397 ¹ | 236 | **256** | NVIDIA, AMD |\n| **MiniMax-M3.1-Flash** | Maya-XS | 93 | 100 | **128** | NVIDIA, AMD |\n| | Maya-S | 122 | 130 | **160** | NVIDIA, AMD |\n| | EXL3 3.5 bpw (Mia-AiLab) | 197 | 250 | **256** | NVIDIA, AMD |\n| **Hy4-Flash** | Maya-XS | 108 ³ | 45, plus 4-8 for the context | **56-64** | NVIDIA (V100 and newer), AMD on Linux ⁴ |\n| | Maya-S | 116 ³ | 53, plus 4-8 for the context | **68-80** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Maya-M | 132 ³ | 68, plus 4-8 for the context | **80-96** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Maya-L | 153 ³ | 90, plus 4-8 for the context | **104-128** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Q4_K_M (Tencent's own, AngelSlim) | 168 ³ | ~108 | **192** | NVIDIA; run on RTX 30 / A100 and newer, Linux |\n| **Qwen-3.8-Flash-Next** | UD-IQ2_XS (unsloth) | 80 ² | 47 | **64** | NVIDIA, AMD |\n| | CYBER-FROST Q5_K_M | 113 ² | 84 | **96** | NVIDIA, AMD |\n| **Ling-3.2-air** | Maya-S | 36.9 | ~38 | **48** (an 8 GB GPU + 40 GB RAM, at its full 262K context) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| | Maya-M | 46.0 | ~47 | **56** (an 8 GB GPU + 48 GB RAM, at 262K) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| | Maya-L | 59.2 | ~59 | **68** (an 8 GB GPU + 60 GB RAM, at 262K) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| **Inkling 2 Mini** | Maya-L | 17.6 | ~24 (at 262K, FP8 cache) | **32** (a 24 GB GPU holds it whole; or an 8 GB GPU + 24 GB RAM) | NVIDIA (V100 / RTX 20 and newer; cards from 8 GB), Linux and Windows; AMD on Linux (cards from 12 GB) |\n| **Inkling 2 Small** | IQ2_XXS-mix | 150 (+ 3.4 drafter) | ~143 (at 32K, FP8 cache) | **160** (a 12 GB GPU + ~140 GB RAM at 32K; two 32 GB GPUs + ~116 GB RAM; a 192 GB Ryzen AI Max holds it whole) | NVIDIA (V100 / RTX 20 and newer; cards from 12 GB, one or mo\n| | IQ1_S-mix | 129.7 (+ 3.4 drafter) | ~124 (at 32K, FP8 cache) | **140** (its experts 19 GiB fewer than the IQ2_XXS-mix's; the same cards; the setup picks it where the IQ2_XXS-mix does not fit) | as the IQ2_XXS-mix |\n\n\\* Mac (Apple Silicon) support is experimental, GLM-5.3-Flash's GGUF quants only.\n¹ DeepSeek's download includes its n-gram (Engram) tables, which always stay on the SSD and never count toward memory.\n² Qwen's n-gram table also stays on the SSD.\n⁴ Hy4-Flash on AMD: Linux - a Strix Halo / Gorgon Halo (below), or Radeon cards; with an AMD GPU on Windows it is experimental (the setup offers it, not tested by us: [AMD_MAYA.md](AMD_MAYA.md#hy4-flash-under-windows-experimental)).\n³ Hy4-Flash's download is the model file (44.8 GB for Maya-XS, 68.4 GB for Maya-M, 89.5 GB for Maya-L) and one n-gram table (63.4 GB) that every size shares; the table\nstays on the SSD, is read page by page and never counts toward memory. About 110 GB of disk in all for Maya-XS. Tencent's own\nREADME.md:31:keeps the experts your conversation uses most on the GPU, the next ones in RAM and the rest on your NVMe SSD, and moves\nREADME.md:154:| **2x RTX 3090 24 GB** (PCIe 4.0 x8 each), Ryzen 7 5800X3D, 126 GB RAM, NVMe | Maya-S24, 256K context | 42.9 tokens/s | 879 tokens/s (411 at 2K) | v1.1.25 | @drrck82 (#169) |\nREADME.md:210:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | Maya-XS (v2), 512K context, `DS4_INDEX_TC=1` | **82.5 token\nREADME.md:212:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 69.4 tokens/s\nREADME.md:220:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 48.6 tokens/s\nREADME.md:226:| **RX 7900 XTX 24 GB** (PCIe 4.0 x4) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 43.3 tokens/s | 371 tokens/s (8K) | v1.1\nREADME.md:229:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | Maya-S, 512K context, `DS4_INDEX_TC=1` | 41.7 tokens/s (49.\nREADME.md:234:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on the internal NVMe | LibertAIDAI EXL3 2.9 bpw, 1M context, DSpark | 32.6 t\nREADME.md:361:| **Disk** | **A fast NVMe SSD** with room for the model (~75 GB for GLM-5.3-Flash · Maya-XS, ~100 GB for GLM-5.3-Flash · Maya-S, ~160 GB for GLM-5.3-Flash · Maya-L, ~350 GB for DeepSeek V4.1 · Maya-S, \ndocs/MEMORY.md:4:model on the GPU, the rest in RAM, and reads anything that doesn't fit from your NVMe SSD while it answers.\ndocs/MEMORY.md:104:- **The n-gram table:** on an SSD / NVMe, never a hard disk. It does not need to fit in memory.\ndocs/MEMORY.md:140:- a fast **NVMe SSD** with room for the download (never a hard disk).\ndocs/AMD_MAYA.md:328:pass, and every expert sits in the GPU pool (134.3 GB, 288 slots a layer, warmed from the NVMe in 44 s).\n8:Windows: see [Windows](#windows).\n131:Windows, large-image limits, and multiple-image workloads were not tested here.\n138:one hipBLASLt table per architecture (`MAYA_HIPBLASLT_TUNING` takes a path list, `:`-separated on Linux and `;` on Windows; each card uses the table\n216:text (`MAYA_GLM_MTP_DECODE`, on by default on `gfx115x` only). On the Gorgon Halo of [Windows](#windows) (Radeon\n225:Linux limits how much of the RAM a GPU may take (by default about half). The setup reads the limit and says so when a size does not fit under it; the engine then keeps the most-routed experts on the GPU and computes \n227:### Hy4-Flash under Windows (experimental)\n229:Hy4-Flash also sets up on an AMD GPU under Windows - a Strix Halo / Gorgon Halo, or a Radeon card - with the same command as the other models (`START-MAYA.bat --backend hip --setup --model hy4-flash-maya-xs`). It is \n231:**If it does not work.** A start that stops, an answer that never comes (the engine waiting with the GPU idle) or answers that look wrong: please open an issue with your GPU, Windows version, the setup's output and t\n241:under Windows are refused by the setup in one line. docs/INKLING2.md has the engine's AMD paths.\n250:older AMD GPUs and AMD under Windows are refused by the setup in one line. docs/LING.md has the rest.\n269:## Windows\n271:`START-MAYA.bat --backend hip` sets Maya up natively on Windows 10/11 for the same GPUs, Strix Halo and Gorgon Halo\n273:clang in Visual Studio's environment, with Ninja, as `tools\\hip\\build_maya_windows.bat` does (#54). The download, the\n279:   Git, and [AMD's HIP SDK for Windows](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) (7.2 is\n294:hipInfo, Windows' AMD display adapters in the registry's order.\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 230297,
+        "completion_tokens": 858,
+        "cached_tokens": 230295,
+        "extra": {
+          "cache_creation_input_tokens": 1313,
+          "cache_read_input_tokens": 230295,
+          "output_tokens_details": {
+            "thinking_tokens": 578
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1313,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 858,
+              "cache_read_input_tokens": 230295,
+              "cache_creation_input_tokens": 1313,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1313
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "# Which model fits your PC?\n\nAdd up your **GPU memory (VRAM) and system RAM**. That total is what counts: Maya keeps the most-used parts of the\nmodel on the GPU, the rest in RAM, and reads anything that doesn't fit from your NVMe SSD while it answers.\n\n- **Recommended** = the whole model stays in memory with room to spare: the speeds people report in the README.\n- **Below that it still runs**, just slower, because part of the model is read from the SSD (see [the floor](#the-floor)).\n- More of the total on the GPU is faster than the same total in RAM.\n- On a **Strix Halo, Gorgon Halo or a Mac**, the memory is shared: count it once, and keep about 16 GB for the system.\n\n## The table\n\nSizes in GB. \"Whole model\" is the memory the setup counts to keep every part of the model in VRAM + RAM; \"Recommended\"\nadds room for the system and the default context.\n\n| Model | Quant | Download | Whole model | **Recommended (VRAM + RAM)** | Runs on |\n|---|---|---|---|---|---|\n| **GLM-5.3-Flash** | Maya-XS | 73 | ~80 | **88** (a 24 GB GPU + 64 GB RAM, at 128K context) | NVIDIA, AMD, Mac* |\n| | Maya-S24 (for GPUs of 24 GB or less) | 95 | ~102 | **128** | NVIDIA, AMD, Mac* |\n| | Maya-S (default) | 97 | ~104 | **128** | NVIDIA, AMD, Mac* |\n| | Maya-M | 116 | ~124 | **160** | NVIDIA, AMD, Mac* |\n| | Maya-M-Derisked (experimental) | 116 | ~124 | **160** | NVIDIA, AMD, Mac* |\n| | Maya-L | 156 | ~164 | **192** | NVIDIA, AMD, Mac* |\n| | EXL3 3.05 bpw (turboderp) | 125 | ~133 | **160** | NVIDIA, AMD |\n| | EXL3 4.05 bpw (turboderp) | 165 | ~173 | **192** | NVIDIA, AMD |\n| **GLM-5.3 (744B)**, text only | Maya-XS | 170 | ~176 | **192** | NVIDIA (V100 and newer), AMD |\n| | UD-IQ2_M (unsloth) | 239 | ~245 | **256** | NVIDIA (V100 and newer), AMD |\n| **DeepSeek-V4.1-Flash** | Maya-XS | 277 ¹ | 121 | **128** | NVIDIA, AMD |\n| | Maya-S (default) | 340 ¹ | 186 | **224** | NVIDIA, AMD |\n| | UD-IQ1_M (unsloth) | 301 ¹ | 140 | **160** | NVIDIA, AMD |\n| | UD-IQ3_S (unsloth) | 424 ¹ | 263 | **288** | NVIDIA, AMD |\n| | UD-Q8_K_XL (unsloth) | ~470 ¹ | ~306 | **384** | NVIDIA, AMD |\n| | EXL3 2.25 bpw (turboderp) | 362 ¹ | 160 | **192** | NVIDIA, AMD (x86-64) |\n| | EXL3 2.9 bpw (LibertAIDAI) | 414 ¹ | 230 | **256** | NVIDIA, AMD (x86-64) |\n| | EXL3 3.5 bpw (LibertAIDAI) | 461 ¹ | 280 | **320** | NVIDIA, AMD (x86-64) |\n| | Abliterated Mix-128G (orcarouter) | 275 ¹ | 114 | **128** | NVIDIA, AMD |\n| | Abliterated Mix-256G (orcarouter) | 397 ¹ | 236 | **256** | NVIDIA, AMD |\n| **MiniMax-M3.1-Flash** | Maya-XS | 93 | 100 | **128** | NVIDIA, AMD |\n| | Maya-S | 122 | 130 | **160** | NVIDIA, AMD |\n| | EXL3 3.5 bpw (Mia-AiLab) | 197 | 250 | **256** | NVIDIA, AMD |\n| **Hy4-Flash** | Maya-XS | 108 ³ | 45, plus 4-8 for the context | **56-64** | NVIDIA (V100 and newer), AMD on Linux ⁴ |\n| | Maya-S | 116 ³ | 53, plus 4-8 for the context | **68-80** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Maya-M | 132 ³ | 68, plus 4-8 for the context | **80-96** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Maya-L | 153 ³ | 90, plus 4-8 for the context | **104-128** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Q4_K_M (Tencent's own, AngelSlim) | 168 ³ | ~108 | **192** | NVIDIA; run on RTX 30 / A100 and newer, Linux |\n| **Qwen-3.8-Flash-Next** | UD-IQ2_XS (unsloth) | 80 ² | 47 | **64** | NVIDIA, AMD |\n| | CYBER-FROST Q5_K_M | 113 ² | 84 | **96** | NVIDIA, AMD |\n| **Ling-3.2-air** | Maya-S | 36.9 | ~38 | **48** (an 8 GB GPU + 40 GB RAM, at its full 262K context) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| | Maya-M | 46.0 | ~47 | **56** (an 8 GB GPU + 48 GB RAM, at 262K) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| | Maya-L | 59.2 | ~59 | **68** (an 8 GB GPU + 60 GB RAM, at 262K) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| **Inkling 2 Mini** | Maya-L | 17.6 | ~24 (at 262K, FP8 cache) | **32** (a 24 GB GPU holds it whole; or an 8 GB GPU + 24 GB RAM) | NVIDIA (V100 / RTX 20 and newer; cards from 8 GB), Linux and Windows; AMD on Linux (cards from 12 GB) |\n| **Inkling 2 Small** | IQ2_XXS-mix | 150 (+ 3.4 drafter) | ~143 (at 32K, FP8 cache) | **160** (a 12 GB GPU + ~140 GB RAM at 32K; two 32 GB GPUs + ~116 GB RAM; a 192 GB Ryzen AI Max holds it whole) | NVIDIA (V100 / RTX 20 and newer; cards from 12 GB, one or mo\n| | IQ1_S-mix | 129.7 (+ 3.4 drafter) | ~124 (at 32K, FP8 cache) | **140** (its experts 19 GiB fewer than the IQ2_XXS-mix's; the same cards; the setup picks it where the IQ2_XXS-mix does not fit) | as the IQ2_XXS-mix |\n\n\\* Mac (Apple Silicon) support is experimental, GLM-5.3-Flash's GGUF quants only.\n¹ DeepSeek's download includes its n-gram (Engram) tables, which always stay on the SSD and never count toward memory.\n² Qwen's n-gram table also stays on the SSD.\n⁴ Hy4-Flash on AMD: Linux - a Strix Halo / Gorgon Halo (below), or Radeon cards; with an AMD GPU on Windows it is experimental (the setup offers it, not tested by us: [AMD_MAYA.md](AMD_MAYA.md#hy4-flash-under-windows-experimental)).\n³ Hy4-Flash's download is the model file (44.8 GB for Maya-XS, 68.4 GB for Maya-M, 89.5 GB for Maya-L) and one n-gram table (63.4 GB) that every size shares; the table\nstays on the SSD, is read page by page and never counts toward memory. About 110 GB of disk in all for Maya-XS. Tencent's own\nREADME.md:31:keeps the experts your conversation uses most on the GPU, the next ones in RAM and the rest on your NVMe SSD, and moves\nREADME.md:154:| **2x RTX 3090 24 GB** (PCIe 4.0 x8 each), Ryzen 7 5800X3D, 126 GB RAM, NVMe | Maya-S24, 256K context | 42.9 tokens/s | 879 tokens/s (411 at 2K) | v1.1.25 | @drrck82 (#169) |\nREADME.md:210:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | Maya-XS (v2), 512K context, `DS4_INDEX_TC=1` | **82.5 token\nREADME.md:212:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 69.4 tokens/s\nREADME.md:220:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 48.6 tokens/s\nREADME.md:226:| **RX 7900 XTX 24 GB** (PCIe 4.0 x4) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 43.3 tokens/s | 371 tokens/s (8K) | v1.1\nREADME.md:229:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | Maya-S, 512K context, `DS4_INDEX_TC=1` | 41.7 tokens/s (49.\nREADME.md:234:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on the internal NVMe | LibertAIDAI EXL3 2.9 bpw, 1M context, DSpark | 32.6 t\nREADME.md:361:| **Disk** | **A fast NVMe SSD** with room for the model (~75 GB for GLM-5.3-Flash · Maya-XS, ~100 GB for GLM-5.3-Flash · Maya-S, ~160 GB for GLM-5.3-Flash · Maya-L, ~350 GB for DeepSeek V4.1 · Maya-S, \ndocs/MEMORY.md:4:model on the GPU, the rest in RAM, and reads anything that doesn't fit from your NVMe SSD while it answers.\ndocs/MEMORY.md:104:- **The n-gram table:** on an SSD / NVMe, never a hard disk. It does not need to fit in memory.\ndocs/MEMORY.md:140:- a fast **NVMe SSD** with room for the download (never a hard disk).\ndocs/AMD_MAYA.md:328:pass, and every expert sits in the GPU pool (134.3 GB, 288 slots a layer, warmed from the NVMe in 44 s).\n8:Windows: see [Windows](#windows).\n131:Windows, large-image limits, and multiple-image workloads were not tested here.\n138:one hipBLASLt table per architecture (`MAYA_HIPBLASLT_TUNING` takes a path list, `:`-separated on Linux and `;` on Windows; each card uses the table\n216:text (`MAYA_GLM_MTP_DECODE`, on by default on `gfx115x` only). On the Gorgon Halo of [Windows](#windows) (Radeon\n225:Linux limits how much of the RAM a GPU may take (by default about half). The setup reads the limit and says so when a size does not fit under it; the engine then keeps the most-routed experts on the GPU and computes \n227:### Hy4-Flash under Windows (experimental)\n229:Hy4-Flash also sets up on an AMD GPU under Windows - a Strix Halo / Gorgon Halo, or a Radeon card - with the same command as the other models (`START-MAYA.bat --backend hip --setup --model hy4-flash-maya-xs`). It is \n231:**If it does not work.** A start that stops, an answer that never comes (the engine waiting with the GPU idle) or answers that look wrong: please open an issue with your GPU, Windows version, the setup's output and t\n241:under Windows are refused by the setup in one line. docs/INKLING2.md has the engine's AMD paths.\n250:older AMD GPUs and AMD under Windows are refused by the setup in one line. docs/LING.md has the rest.\n269:## Windows\n271:`START-MAYA.bat --backend hip` sets Maya up natively on Windows 10/11 for the same GPUs, Strix Halo and Gorgon Halo\n273:clang in Visual Studio's environment, with Ninja, as `tools\\hip\\build_maya_windows.bat` does (#54). The download, the\n279:   Git, and [AMD's HIP SDK for Windows](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) (7.2 is\n294:hipInfo, Windows' AMD display adapters in the registry's order.",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01TNjgvfTKLe3ywbBv4UURyw",
+            "type": "tool_result",
+            "content": "# Which model fits your PC?\n\nAdd up your **GPU memory (VRAM) and system RAM**. That total is what counts: Maya keeps the most-used parts of the\nmodel on the GPU, the rest in RAM, and reads anything that doesn't fit from your NVMe SSD while it answers.\n\n- **Recommended** = the whole model stays in memory with room to spare: the speeds people report in the README.\n- **Below that it still runs**, just slower, because part of the model is read from the SSD (see [the floor](#the-floor)).\n- More of the total on the GPU is faster than the same total in RAM.\n- On a **Strix Halo, Gorgon Halo or a Mac**, the memory is shared: count it once, and keep about 16 GB for the system.\n\n## The table\n\nSizes in GB. \"Whole model\" is the memory the setup counts to keep every part of the model in VRAM + RAM; \"Recommended\"\nadds room for the system and the default context.\n\n| Model | Quant | Download | Whole model | **Recommended (VRAM + RAM)** | Runs on |\n|---|---|---|---|---|---|\n| **GLM-5.3-Flash** | Maya-XS | 73 | ~80 | **88** (a 24 GB GPU + 64 GB RAM, at 128K context) | NVIDIA, AMD, Mac* |\n| | Maya-S24 (for GPUs of 24 GB or less) | 95 | ~102 | **128** | NVIDIA, AMD, Mac* |\n| | Maya-S (default) | 97 | ~104 | **128** | NVIDIA, AMD, Mac* |\n| | Maya-M | 116 | ~124 | **160** | NVIDIA, AMD, Mac* |\n| | Maya-M-Derisked (experimental) | 116 | ~124 | **160** | NVIDIA, AMD, Mac* |\n| | Maya-L | 156 | ~164 | **192** | NVIDIA, AMD, Mac* |\n| | EXL3 3.05 bpw (turboderp) | 125 | ~133 | **160** | NVIDIA, AMD |\n| | EXL3 4.05 bpw (turboderp) | 165 | ~173 | **192** | NVIDIA, AMD |\n| **GLM-5.3 (744B)**, text only | Maya-XS | 170 | ~176 | **192** | NVIDIA (V100 and newer), AMD |\n| | UD-IQ2_M (unsloth) | 239 | ~245 | **256** | NVIDIA (V100 and newer), AMD |\n| **DeepSeek-V4.1-Flash** | Maya-XS | 277 ¹ | 121 | **128** | NVIDIA, AMD |\n| | Maya-S (default) | 340 ¹ | 186 | **224** | NVIDIA, AMD |\n| | UD-IQ1_M (unsloth) | 301 ¹ | 140 | **160** | NVIDIA, AMD |\n| | UD-IQ3_S (unsloth) | 424 ¹ | 263 | **288** | NVIDIA, AMD |\n| | UD-Q8_K_XL (unsloth) | ~470 ¹ | ~306 | **384** | NVIDIA, AMD |\n| | EXL3 2.25 bpw (turboderp) | 362 ¹ | 160 | **192** | NVIDIA, AMD (x86-64) |\n| | EXL3 2.9 bpw (LibertAIDAI) | 414 ¹ | 230 | **256** | NVIDIA, AMD (x86-64) |\n| | EXL3 3.5 bpw (LibertAIDAI) | 461 ¹ | 280 | **320** | NVIDIA, AMD (x86-64) |\n| | Abliterated Mix-128G (orcarouter) | 275 ¹ | 114 | **128** | NVIDIA, AMD |\n| | Abliterated Mix-256G (orcarouter) | 397 ¹ | 236 | **256** | NVIDIA, AMD |\n| **MiniMax-M3.1-Flash** | Maya-XS | 93 | 100 | **128** | NVIDIA, AMD |\n| | Maya-S | 122 | 130 | **160** | NVIDIA, AMD |\n| | EXL3 3.5 bpw (Mia-AiLab) | 197 | 250 | **256** | NVIDIA, AMD |\n| **Hy4-Flash** | Maya-XS | 108 ³ | 45, plus 4-8 for the context | **56-64** | NVIDIA (V100 and newer), AMD on Linux ⁴ |\n| | Maya-S | 116 ³ | 53, plus 4-8 for the context | **68-80** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Maya-M | 132 ³ | 68, plus 4-8 for the context | **80-96** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Maya-L | 153 ³ | 90, plus 4-8 for the context | **104-128** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Q4_K_M (Tencent's own, AngelSlim) | 168 ³ | ~108 | **192** | NVIDIA; run on RTX 30 / A100 and newer, Linux |\n| **Qwen-3.8-Flash-Next** | UD-IQ2_XS (unsloth) | 80 ² | 47 | **64** | NVIDIA, AMD |\n| | CYBER-FROST Q5_K_M | 113 ² | 84 | **96** | NVIDIA, AMD |\n| **Ling-3.2-air** | Maya-S | 36.9 | ~38 | **48** (an 8 GB GPU + 40 GB RAM, at its full 262K context) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| | Maya-M | 46.0 | ~47 | **56** (an 8 GB GPU + 48 GB RAM, at 262K) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| | Maya-L | 59.2 | ~59 | **68** (an 8 GB GPU + 60 GB RAM, at 262K) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| **Inkling 2 Mini** | Maya-L | 17.6 | ~24 (at 262K, FP8 cache) | **32** (a 24 GB GPU holds it whole; or an 8 GB GPU + 24 GB RAM) | NVIDIA (V100 / RTX 20 and newer; cards from 8 GB), Linux and Windows; AMD on Linux (cards from 12 GB) |\n| **Inkling 2 Small** | IQ2_XXS-mix | 150 (+ 3.4 drafter) | ~143 (at 32K, FP8 cache) | **160** (a 12 GB GPU + ~140 GB RAM at 32K; two 32 GB GPUs + ~116 GB RAM; a 192 GB Ryzen AI Max holds it whole) | NVIDIA (V100 / RTX 20 and newer; cards from 12 GB, one or mo\n| | IQ1_S-mix | 129.7 (+ 3.4 drafter) | ~124 (at 32K, FP8 cache) | **140** (its experts 19 GiB fewer than the IQ2_XXS-mix's; the same cards; the setup picks it where the IQ2_XXS-mix does not fit) | as the IQ2_XXS-mix |\n\n\\* Mac (Apple Silicon) support is experimental, GLM-5.3-Flash's GGUF quants only.\n¹ DeepSeek's download includes its n-gram (Engram) tables, which always stay on the SSD and never count toward memory.\n² Qwen's n-gram table also stays on the SSD.\n⁴ Hy4-Flash on AMD: Linux - a Strix Halo / Gorgon Halo (below), or Radeon cards; with an AMD GPU on Windows it is experimental (the setup offers it, not tested by us: [AMD_MAYA.md](AMD_MAYA.md#hy4-flash-under-windows-experimental)).\n³ Hy4-Flash's download is the model file (44.8 GB for Maya-XS, 68.4 GB for Maya-M, 89.5 GB for Maya-L) and one n-gram table (63.4 GB) that every size shares; the table\nstays on the SSD, is read page by page and never counts toward memory. About 110 GB of disk in all for Maya-XS. Tencent's own\nREADME.md:31:keeps the experts your conversation uses most on the GPU, the next ones in RAM and the rest on your NVMe SSD, and moves\nREADME.md:154:| **2x RTX 3090 24 GB** (PCIe 4.0 x8 each), Ryzen 7 5800X3D, 126 GB RAM, NVMe | Maya-S24, 256K context | 42.9 tokens/s | 879 tokens/s (411 at 2K) | v1.1.25 | @drrck82 (#169) |\nREADME.md:210:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | Maya-XS (v2), 512K context, `DS4_INDEX_TC=1` | **82.5 token\nREADME.md:212:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 69.4 tokens/s\nREADME.md:220:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 48.6 tokens/s\nREADME.md:226:| **RX 7900 XTX 24 GB** (PCIe 4.0 x4) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 43.3 tokens/s | 371 tokens/s (8K) | v1.1\nREADME.md:229:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | Maya-S, 512K context, `DS4_INDEX_TC=1` | 41.7 tokens/s (49.\nREADME.md:234:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on the internal NVMe | LibertAIDAI EXL3 2.9 bpw, 1M context, DSpark | 32.6 t\nREADME.md:361:| **Disk** | **A fast NVMe SSD** with room for the model (~75 GB for GLM-5.3-Flash · Maya-XS, ~100 GB for GLM-5.3-Flash · Maya-S, ~160 GB for GLM-5.3-Flash · Maya-L, ~350 GB for DeepSeek V4.1 · Maya-S, \ndocs/MEMORY.md:4:model on the GPU, the rest in RAM, and reads anything that doesn't fit from your NVMe SSD while it answers.\ndocs/MEMORY.md:104:- **The n-gram table:** on an SSD / NVMe, never a hard disk. It does not need to fit in memory.\ndocs/MEMORY.md:140:- a fast **NVMe SSD** with room for the download (never a hard disk).\ndocs/AMD_MAYA.md:328:pass, and every expert sits in the GPU pool (134.3 GB, 288 slots a layer, warmed from the NVMe in 44 s).\n8:Windows: see [Windows](#windows).\n131:Windows, large-image limits, and multiple-image workloads were not tested here.\n138:one hipBLASLt table per architecture (`MAYA_HIPBLASLT_TUNING` takes a path list, `:`-separated on Linux and `;` on Windows; each card uses the table\n216:text (`MAYA_GLM_MTP_DECODE`, on by default on `gfx115x` only). On the Gorgon Halo of [Windows](#windows) (Radeon\n225:Linux limits how much of the RAM a GPU may take (by default about half). The setup reads the limit and says so when a size does not fit under it; the engine then keeps the most-routed experts on the GPU and computes \n227:### Hy4-Flash under Windows (experimental)\n229:Hy4-Flash also sets up on an AMD GPU under Windows - a Strix Halo / Gorgon Halo, or a Radeon card - with the same command as the other models (`START-MAYA.bat --backend hip --setup --model hy4-flash-maya-xs`). It is \n231:**If it does not work.** A start that stops, an answer that never comes (the engine waiting with the GPU idle) or answers that look wrong: please open an issue with your GPU, Windows version, the setup's output and t\n241:under Windows are refused by the setup in one line. docs/INKLING2.md has the engine's AMD paths.\n250:older AMD GPUs and AMD under Windows are refused by the setup in one line. docs/LING.md has the rest.\n269:## Windows\n271:`START-MAYA.bat --backend hip` sets Maya up natively on Windows 10/11 for the same GPUs, Strix Halo and Gorgon Halo\n273:clang in Visual Studio's environment, with Ninja, as `tools\\hip\\build_maya_windows.bat` does (#54). The download, the\n279:   Git, and [AMD's HIP SDK for Windows](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) (7.2 is\n294:hipInfo, Windows' AMD display adapters in the registry's order.",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "# Which model fits your PC?\n\nAdd up your **GPU memory (VRAM) and system RAM**. That total is what counts: Maya keeps the most-used parts of the\nmodel on the GPU, the rest in RAM, and reads anything that doesn't fit from your NVMe SSD while it answers.\n\n- **Recommended** = the whole model stays in memory with room to spare: the speeds people report in the README.\n- **Below that it still runs**, just slower, because part of the model is read from the SSD (see [the floor](#the-floor)).\n- More of the total on the GPU is faster than the same total in RAM.\n- On a **Strix Halo, Gorgon Halo or a Mac**, the memory is shared: count it once, and keep about 16 GB for the system.\n\n## The table\n\nSizes in GB. \"Whole model\" is the memory the setup counts to keep every part of the model in VRAM + RAM; \"Recommended\"\nadds room for the system and the default context.\n\n| Model | Quant | Download | Whole model | **Recommended (VRAM + RAM)** | Runs on |\n|---|---|---|---|---|---|\n| **GLM-5.3-Flash** | Maya-XS | 73 | ~80 | **88** (a 24 GB GPU + 64 GB RAM, at 128K context) | NVIDIA, AMD, Mac* |\n| | Maya-S24 (for GPUs of 24 GB or less) | 95 | ~102 | **128** | NVIDIA, AMD, Mac* |\n| | Maya-S (default) | 97 | ~104 | **128** | NVIDIA, AMD, Mac* |\n| | Maya-M | 116 | ~124 | **160** | NVIDIA, AMD, Mac* |\n| | Maya-M-Derisked (experimental) | 116 | ~124 | **160** | NVIDIA, AMD, Mac* |\n| | Maya-L | 156 | ~164 | **192** | NVIDIA, AMD, Mac* |\n| | EXL3 3.05 bpw (turboderp) | 125 | ~133 | **160** | NVIDIA, AMD |\n| | EXL3 4.05 bpw (turboderp) | 165 | ~173 | **192** | NVIDIA, AMD |\n| **GLM-5.3 (744B)**, text only | Maya-XS | 170 | ~176 | **192** | NVIDIA (V100 and newer), AMD |\n| | UD-IQ2_M (unsloth) | 239 | ~245 | **256** | NVIDIA (V100 and newer), AMD |\n| **DeepSeek-V4.1-Flash** | Maya-XS | 277 ¹ | 121 | **128** | NVIDIA, AMD |\n| | Maya-S (default) | 340 ¹ | 186 | **224** | NVIDIA, AMD |\n| | UD-IQ1_M (unsloth) | 301 ¹ | 140 | **160** | NVIDIA, AMD |\n| | UD-IQ3_S (unsloth) | 424 ¹ | 263 | **288** | NVIDIA, AMD |\n| | UD-Q8_K_XL (unsloth) | ~470 ¹ | ~306 | **384** | NVIDIA, AMD |\n| | EXL3 2.25 bpw (turboderp) | 362 ¹ | 160 | **192** | NVIDIA, AMD (x86-64) |\n| | EXL3 2.9 bpw (LibertAIDAI) | 414 ¹ | 230 | **256** | NVIDIA, AMD (x86-64) |\n| | EXL3 3.5 bpw (LibertAIDAI) | 461 ¹ | 280 | **320** | NVIDIA, AMD (x86-64) |\n| | Abliterated Mix-128G (orcarouter) | 275 ¹ | 114 | **128** | NVIDIA, AMD |\n| | Abliterated Mix-256G (orcarouter) | 397 ¹ | 236 | **256** | NVIDIA, AMD |\n| **MiniMax-M3.1-Flash** | Maya-XS | 93 | 100 | **128** | NVIDIA, AMD |\n| | Maya-S | 122 | 130 | **160** | NVIDIA, AMD |\n| | EXL3 3.5 bpw (Mia-AiLab) | 197 | 250 | **256** | NVIDIA, AMD |\n| **Hy4-Flash** | Maya-XS | 108 ³ | 45, plus 4-8 for the context | **56-64** | NVIDIA (V100 and newer), AMD on Linux ⁴ |\n| | Maya-S | 116 ³ | 53, plus 4-8 for the context | **68-80** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Maya-M | 132 ³ | 68, plus 4-8 for the context | **80-96** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Maya-L | 153 ³ | 90, plus 4-8 for the context | **104-128** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Q4_K_M (Tencent's own, AngelSlim) | 168 ³ | ~108 | **192** | NVIDIA; run on RTX 30 / A100 and newer, Linux |\n| **Qwen-3.8-Flash-Next** | UD-IQ2_XS (unsloth) | 80 ² | 47 | **64** | NVIDIA, AMD |\n| | CYBER-FROST Q5_K_M | 113 ² | 84 | **96** | NVIDIA, AMD |\n| **Ling-3.2-air** | Maya-S | 36.9 | ~38 | **48** (an 8 GB GPU + 40 GB RAM, at its full 262K context) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| | Maya-M | 46.0 | ~47 | **56** (an 8 GB GPU + 48 GB RAM, at 262K) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| | Maya-L | 59.2 | ~59 | **68** (an 8 GB GPU + 60 GB RAM, at 262K) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| **Inkling 2 Mini** | Maya-L | 17.6 | ~24 (at 262K, FP8 cache) | **32** (a 24 GB GPU holds it whole; or an 8 GB GPU + 24 GB RAM) | NVIDIA (V100 / RTX 20 and newer; cards from 8 GB), Linux and Windows; AMD on Linux (cards from 12 GB) |\n| **Inkling 2 Small** | IQ2_XXS-mix | 150 (+ 3.4 drafter) | ~143 (at 32K, FP8 cache) | **160** (a 12 GB GPU + ~140 GB RAM at 32K; two 32 GB GPUs + ~116 GB RAM; a 192 GB Ryzen AI Max holds it whole) | NVIDIA (V100 / RTX 20 and newer; cards from 12 GB, one or mo\n| | IQ1_S-mix | 129.7 (+ 3.4 drafter) | ~124 (at 32K, FP8 cache) | **140** (its experts 19 GiB fewer than the IQ2_XXS-mix's; the same cards; the setup picks it where the IQ2_XXS-mix does not fit) | as the IQ2_XXS-mix |\n\n\\* Mac (Apple Silicon) support is experimental, GLM-5.3-Flash's GGUF quants only.\n¹ DeepSeek's download includes its n-gram (Engram) tables, which always stay on the SSD and never count toward memory.\n² Qwen's n-gram table also stays on the SSD.\n⁴ Hy4-Flash on AMD: Linux - a Strix Halo / Gorgon Halo (below), or Radeon cards; with an AMD GPU on Windows it is experimental (the setup offers it, not tested by us: [AMD_MAYA.md](AMD_MAYA.md#hy4-flash-under-windows-experimental)).\n³ Hy4-Flash's download is the model file (44.8 GB for Maya-XS, 68.4 GB for Maya-M, 89.5 GB for Maya-L) and one n-gram table (63.4 GB) that every size shares; the table\nstays on the SSD, is read page by page and never counts toward memory. About 110 GB of disk in all for Maya-XS. Tencent's own\nREADME.md:31:keeps the experts your conversation uses most on the GPU, the next ones in RAM and the rest on your NVMe SSD, and moves\nREADME.md:154:| **2x RTX 3090 24 GB** (PCIe 4.0 x8 each), Ryzen 7 5800X3D, 126 GB RAM, NVMe | Maya-S24, 256K context | 42.9 tokens/s | 879 tokens/s (411 at 2K) | v1.1.25 | @drrck82 (#169) |\nREADME.md:210:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | Maya-XS (v2), 512K context, `DS4_INDEX_TC=1` | **82.5 token\nREADME.md:212:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 69.4 tokens/s\nREADME.md:220:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 48.6 tokens/s\nREADME.md:226:| **RX 7900 XTX 24 GB** (PCIe 4.0 x4) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 43.3 tokens/s | 371 tokens/s (8K) | v1.1\nREADME.md:229:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | Maya-S, 512K context, `DS4_INDEX_TC=1` | 41.7 tokens/s (49.\nREADME.md:234:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on the internal NVMe | LibertAIDAI EXL3 2.9 bpw, 1M context, DSpark | 32.6 t\nREADME.md:361:| **Disk** | **A fast NVMe SSD** with room for the model (~75 GB for GLM-5.3-Flash · Maya-XS, ~100 GB for GLM-5.3-Flash · Maya-S, ~160 GB for GLM-5.3-Flash · Maya-L, ~350 GB for DeepSeek V4.1 · Maya-S, \ndocs/MEMORY.md:4:model on the GPU, the rest in RAM, and reads anything that doesn't fit from your NVMe SSD while it answers.\ndocs/MEMORY.md:104:- **The n-gram table:** on an SSD / NVMe, never a hard disk. It does not need to fit in memory.\ndocs/MEMORY.md:140:- a fast **NVMe SSD** with room for the download (never a hard disk).\ndocs/AMD_MAYA.md:328:pass, and every expert sits in the GPU pool (134.3 GB, 288 slots a layer, warmed from the NVMe in 44 s).\n8:Windows: see [Windows](#windows).\n131:Windows, large-image limits, and multiple-image workloads were not tested here.\n138:one hipBLASLt table per architecture (`MAYA_HIPBLASLT_TUNING` takes a path list, `:`-separated on Linux and `;` on Windows; each card uses the table\n216:text (`MAYA_GLM_MTP_DECODE`, on by default on `gfx115x` only). On the Gorgon Halo of [Windows](#windows) (Radeon\n225:Linux limits how much of the RAM a GPU may take (by default about half). The setup reads the limit and says so when a size does not fit under it; the engine then keeps the most-routed experts on the GPU and computes \n227:### Hy4-Flash under Windows (experimental)\n229:Hy4-Flash also sets up on an AMD GPU under Windows - a Strix Halo / Gorgon Halo, or a Radeon card - with the same command as the other models (`START-MAYA.bat --backend hip --setup --model hy4-flash-maya-xs`). It is \n231:**If it does not work.** A start that stops, an answer that never comes (the engine waiting with the GPU idle) or answers that look wrong: please open an issue with your GPU, Windows version, the setup's output and t\n241:under Windows are refused by the setup in one line. docs/INKLING2.md has the engine's AMD paths.\n250:older AMD GPUs and AMD under Windows are refused by the setup in one line. docs/LING.md has the rest.\n269:## Windows\n271:`START-MAYA.bat --backend hip` sets Maya up natively on Windows 10/11 for the same GPUs, Strix Halo and Gorgon Halo\n273:clang in Visual Studio's environment, with Ninja, as `tools\\hip\\build_maya_windows.bat` does (#54). The download, the\n279:   Git, and [AMD's HIP SDK for Windows](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) (7.2 is\n294:hipInfo, Windows' AMD display adapters in the registry's order.",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01TNjgvfTKLe3ywbBv4UURyw",
+            "type": "tool_result",
+            "content": "# Which model fits your PC?\n\nAdd up your **GPU memory (VRAM) and system RAM**. That total is what counts: Maya keeps the most-used parts of the\nmodel on the GPU, the rest in RAM, and reads anything that doesn't fit from your NVMe SSD while it answers.\n\n- **Recommended** = the whole model stays in memory with room to spare: the speeds people report in the README.\n- **Below that it still runs**, just slower, because part of the model is read from the SSD (see [the floor](#the-floor)).\n- More of the total on the GPU is faster than the same total in RAM.\n- On a **Strix Halo, Gorgon Halo or a Mac**, the memory is shared: count it once, and keep about 16 GB for the system.\n\n## The table\n\nSizes in GB. \"Whole model\" is the memory the setup counts to keep every part of the model in VRAM + RAM; \"Recommended\"\nadds room for the system and the default context.\n\n| Model | Quant | Download | Whole model | **Recommended (VRAM + RAM)** | Runs on |\n|---|---|---|---|---|---|\n| **GLM-5.3-Flash** | Maya-XS | 73 | ~80 | **88** (a 24 GB GPU + 64 GB RAM, at 128K context) | NVIDIA, AMD, Mac* |\n| | Maya-S24 (for GPUs of 24 GB or less) | 95 | ~102 | **128** | NVIDIA, AMD, Mac* |\n| | Maya-S (default) | 97 | ~104 | **128** | NVIDIA, AMD, Mac* |\n| | Maya-M | 116 | ~124 | **160** | NVIDIA, AMD, Mac* |\n| | Maya-M-Derisked (experimental) | 116 | ~124 | **160** | NVIDIA, AMD, Mac* |\n| | Maya-L | 156 | ~164 | **192** | NVIDIA, AMD, Mac* |\n| | EXL3 3.05 bpw (turboderp) | 125 | ~133 | **160** | NVIDIA, AMD |\n| | EXL3 4.05 bpw (turboderp) | 165 | ~173 | **192** | NVIDIA, AMD |\n| **GLM-5.3 (744B)**, text only | Maya-XS | 170 | ~176 | **192** | NVIDIA (V100 and newer), AMD |\n| | UD-IQ2_M (unsloth) | 239 | ~245 | **256** | NVIDIA (V100 and newer), AMD |\n| **DeepSeek-V4.1-Flash** | Maya-XS | 277 ¹ | 121 | **128** | NVIDIA, AMD |\n| | Maya-S (default) | 340 ¹ | 186 | **224** | NVIDIA, AMD |\n| | UD-IQ1_M (unsloth) | 301 ¹ | 140 | **160** | NVIDIA, AMD |\n| | UD-IQ3_S (unsloth) | 424 ¹ | 263 | **288** | NVIDIA, AMD |\n| | UD-Q8_K_XL (unsloth) | ~470 ¹ | ~306 | **384** | NVIDIA, AMD |\n| | EXL3 2.25 bpw (turboderp) | 362 ¹ | 160 | **192** | NVIDIA, AMD (x86-64) |\n| | EXL3 2.9 bpw (LibertAIDAI) | 414 ¹ | 230 | **256** | NVIDIA, AMD (x86-64) |\n| | EXL3 3.5 bpw (LibertAIDAI) | 461 ¹ | 280 | **320** | NVIDIA, AMD (x86-64) |\n| | Abliterated Mix-128G (orcarouter) | 275 ¹ | 114 | **128** | NVIDIA, AMD |\n| | Abliterated Mix-256G (orcarouter) | 397 ¹ | 236 | **256** | NVIDIA, AMD |\n| **MiniMax-M3.1-Flash** | Maya-XS | 93 | 100 | **128** | NVIDIA, AMD |\n| | Maya-S | 122 | 130 | **160** | NVIDIA, AMD |\n| | EXL3 3.5 bpw (Mia-AiLab) | 197 | 250 | **256** | NVIDIA, AMD |\n| **Hy4-Flash** | Maya-XS | 108 ³ | 45, plus 4-8 for the context | **56-64** | NVIDIA (V100 and newer), AMD on Linux ⁴ |\n| | Maya-S | 116 ³ | 53, plus 4-8 for the context | **68-80** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Maya-M | 132 ³ | 68, plus 4-8 for the context | **80-96** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Maya-L | 153 ³ | 90, plus 4-8 for the context | **104-128** | NVIDIA (V100 and newer; cards from 12 GB), AMD on Linux ⁴ |\n| | Q4_K_M (Tencent's own, AngelSlim) | 168 ³ | ~108 | **192** | NVIDIA; run on RTX 30 / A100 and newer, Linux |\n| **Qwen-3.8-Flash-Next** | UD-IQ2_XS (unsloth) | 80 ² | 47 | **64** | NVIDIA, AMD |\n| | CYBER-FROST Q5_K_M | 113 ² | 84 | **96** | NVIDIA, AMD |\n| **Ling-3.2-air** | Maya-S | 36.9 | ~38 | **48** (an 8 GB GPU + 40 GB RAM, at its full 262K context) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| | Maya-M | 46.0 | ~47 | **56** (an 8 GB GPU + 48 GB RAM, at 262K) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| | Maya-L | 59.2 | ~59 | **68** (an 8 GB GPU + 60 GB RAM, at 262K) | NVIDIA (V100 and newer; cards from 8 GB), AMD on Linux ⁵ |\n| **Inkling 2 Mini** | Maya-L | 17.6 | ~24 (at 262K, FP8 cache) | **32** (a 24 GB GPU holds it whole; or an 8 GB GPU + 24 GB RAM) | NVIDIA (V100 / RTX 20 and newer; cards from 8 GB), Linux and Windows; AMD on Linux (cards from 12 GB) |\n| **Inkling 2 Small** | IQ2_XXS-mix | 150 (+ 3.4 drafter) | ~143 (at 32K, FP8 cache) | **160** (a 12 GB GPU + ~140 GB RAM at 32K; two 32 GB GPUs + ~116 GB RAM; a 192 GB Ryzen AI Max holds it whole) | NVIDIA (V100 / RTX 20 and newer; cards from 12 GB, one or mo\n| | IQ1_S-mix | 129.7 (+ 3.4 drafter) | ~124 (at 32K, FP8 cache) | **140** (its experts 19 GiB fewer than the IQ2_XXS-mix's; the same cards; the setup picks it where the IQ2_XXS-mix does not fit) | as the IQ2_XXS-mix |\n\n\\* Mac (Apple Silicon) support is experimental, GLM-5.3-Flash's GGUF quants only.\n¹ DeepSeek's download includes its n-gram (Engram) tables, which always stay on the SSD and never count toward memory.\n² Qwen's n-gram table also stays on the SSD.\n⁴ Hy4-Flash on AMD: Linux - a Strix Halo / Gorgon Halo (below), or Radeon cards; with an AMD GPU on Windows it is experimental (the setup offers it, not tested by us: [AMD_MAYA.md](AMD_MAYA.md#hy4-flash-under-windows-experimental)).\n³ Hy4-Flash's download is the model file (44.8 GB for Maya-XS, 68.4 GB for Maya-M, 89.5 GB for Maya-L) and one n-gram table (63.4 GB) that every size shares; the table\nstays on the SSD, is read page by page and never counts toward memory. About 110 GB of disk in all for Maya-XS. Tencent's own\nREADME.md:31:keeps the experts your conversation uses most on the GPU, the next ones in RAM and the rest on your NVMe SSD, and moves\nREADME.md:154:| **2x RTX 3090 24 GB** (PCIe 4.0 x8 each), Ryzen 7 5800X3D, 126 GB RAM, NVMe | Maya-S24, 256K context | 42.9 tokens/s | 879 tokens/s (411 at 2K) | v1.1.25 | @drrck82 (#169) |\nREADME.md:210:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | Maya-XS (v2), 512K context, `DS4_INDEX_TC=1` | **82.5 token\nREADME.md:212:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 69.4 tokens/s\nREADME.md:220:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 48.6 tokens/s\nREADME.md:226:| **RX 7900 XTX 24 GB** (PCIe 4.0 x4) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | turboderp EXL3 2.25 bpw, 1M context, DSpark | 43.3 tokens/s | 371 tokens/s (8K) | v1.1\nREADME.md:229:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on a USB4 NVMe | Maya-S, 512K context, `DS4_INDEX_TC=1` | 41.7 tokens/s (49.\nREADME.md:234:| **2x RX 7900 XTX 24 GB** (tensor parallel 2, PCIe 4.0 x4 each) + **Radeon 8060S** helper (Ryzen AI Max+ 395, 128 GB), the model on the internal NVMe | LibertAIDAI EXL3 2.9 bpw, 1M context, DSpark | 32.6 t\nREADME.md:361:| **Disk** | **A fast NVMe SSD** with room for the model (~75 GB for GLM-5.3-Flash · Maya-XS, ~100 GB for GLM-5.3-Flash · Maya-S, ~160 GB for GLM-5.3-Flash · Maya-L, ~350 GB for DeepSeek V4.1 · Maya-S, \ndocs/MEMORY.md:4:model on the GPU, the rest in RAM, and reads anything that doesn't fit from your NVMe SSD while it answers.\ndocs/MEMORY.md:104:- **The n-gram table:** on an SSD / NVMe, never a hard disk. It does not need to fit in memory.\ndocs/MEMORY.md:140:- a fast **NVMe SSD** with room for the download (never a hard disk).\ndocs/AMD_MAYA.md:328:pass, and every expert sits in the GPU pool (134.3 GB, 288 slots a layer, warmed from the NVMe in 44 s).\n8:Windows: see [Windows](#windows).\n131:Windows, large-image limits, and multiple-image workloads were not tested here.\n138:one hipBLASLt table per architecture (`MAYA_HIPBLASLT_TUNING` takes a path list, `:`-separated on Linux and `;` on Windows; each card uses the table\n216:text (`MAYA_GLM_MTP_DECODE`, on by default on `gfx115x` only). On the Gorgon Halo of [Windows](#windows) (Radeon\n225:Linux limits how much of the RAM a GPU may take (by default about half). The setup reads the limit and says so when a size does not fit under it; the engine then keeps the most-routed experts on the GPU and computes \n227:### Hy4-Flash under Windows (experimental)\n229:Hy4-Flash also sets up on an AMD GPU under Windows - a Strix Halo / Gorgon Halo, or a Radeon card - with the same command as the other models (`START-MAYA.bat --backend hip --setup --model hy4-flash-maya-xs`). It is \n231:**If it does not work.** A start that stops, an answer that never comes (the engine waiting with the GPU idle) or answers that look wrong: please open an issue with your GPU, Windows version, the setup's output and t\n241:under Windows are refused by the setup in one line. docs/INKLING2.md has the engine's AMD paths.\n250:older AMD GPUs and AMD under Windows are refused by the setup in one line. docs/LING.md has the rest.\n269:## Windows\n271:`START-MAYA.bat --backend hip` sets Maya up natively on Windows 10/11 for the same GPUs, Strix Halo and Gorgon Halo\n273:clang in Visual Studio's environment, with Ninja, as `tools\\hip\\build_maya_windows.bat` does (#54). The download, the\n279:   Git, and [AMD's HIP SDK for Windows](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) (7.2 is\n294:hipInfo, Windows' AMD display adapters in the registry's order.",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "sed -n 1,60p docs/MEMORY.md | cut -c1-260; grep -niE \"hard ?disk|HDD|USB|NVMe\" README.md docs/MEMORY.md docs/AMD_MAYA.md | cut -c1-220 | head -15; grep -niE \"windows\" docs/AMD_MAYA.md | cut -c1-220 | head -15",
+          "description": "Read memory requirements and AMD/Windows notes"
+        }
+      }
+    },
+    {
+      "step_id": 186,
+      "timestamp": "2026-11-30T14:06:40.257Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_01MHMvdEhJrhn2mQVC2xxCjU",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01MHMvdEhJrhn2mQVC2xxCjU",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "sed -n 269,300p docs/AMD_MAYA.md | cut -c1-400; sed -n 95,145p docs/MEMORY.md | cut -c1-300",
+            "description": "Read Windows HIP setup and the floor section"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01MHMvdEhJrhn2mQVC2xxCjU",
+            "content": "## Windows\n\n`START-MAYA.bat --backend hip` sets Maya up natively on Windows 10/11 for the same GPUs, Strix Halo and Gorgon Halo\nincluded (Ryzen AI Max 300 / 400, Radeon 8050S / 8060S / 8065S, all `gfx1151`). It compiles the engine with ROCm's\nclang in Visual Studio's environment, with Ninja, as `tools\\hip\\build_maya_windows.bat` does (#54). The download, the\npack and the dashboard are the same as on an NVIDIA PC.\n\n1. Install once: a current AMD driver (AMD Software: Adrenalin Edition),\n   [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) 2022 or 2026 with\n   \"Desktop development with C++\", 64-bit Python 3.12 (`winget install -e --id Python.Python.3.12 --scope user`),\n   Git, and [AMD's HIP SDK for Windows](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) (7.2 is\n   measured below; without it the setup offers AMD's ROCm SDK wheels).\n2. On an APU, give the GPU most of the memory: Variable Graphics Memory in AMD Software (Performance > Tuning), or\n   the iGPU memory size in the BIOS - 160 GB of 192 GB on the PC below, 96 GB on a 128 GB one. Restart.\n3. Then:\n\n   ```bat\n   START-MAYA.bat --backend hip --gpu 0 --check\n   START-MAYA.bat --backend hip --gpu 0 --setup --model glm-maya-l\n   ```\n\nThe setup takes the ROCm it finds first: `ROCM_PATH`, TheRock's `rocm-sdk` (`ROCM_VENV`, Maya's `.venv` or PATH), AMD's\nHIP SDK (`HIP_PATH`, else the newest in `C:\\Program Files\\AMD\\ROCm`). With none it offers AMD's ROCm SDK wheels in\nMaya's `.venv` (pip, from `repo.amd.com/rocm/whl-multi-arch`: `rocm[libraries,devel,device-<arch>]==7.14.1`, the first\nwith Gorgon Halo); `--check` prints that command instead. GPU numbers are hipInfo's (HIP's own order); without\nhipInfo, Windows' AMD display adapters in the registry's order.\n\nThe build copies the ROCm SDK's HIP runtime (`amdhip64_7.dll`, `amd_comgr*.dll`, `rocm_kpack.dll`) next to\n`build-hip\\maya.exe`: Windows would otherwise load the driver's own from System32 before the SDK's.\n\n**Memory on a Windows APU.** Windows gives the APU's GPU a fixed carve-out and does not count it as RAM: the 192 GB PC\nbelow, with 160 GB of Variable Graphics Memory, shows 32 GB of RAM, and HIP reports 171.9 GB (the carve-out and three\n- **RAM + VRAM:** about 56-64 GB (a rule of thumb: the model file plus 4-8 GB for the context). With less it still\n  runs, slower.\n- **VRAM:** everything but the routed experts has to fit on the card; the experts that do not fit are computed on the\n  CPU from RAM. About 8.7 / 9.0 / 9.8 GiB of free VRAM at 4K / 8K / 32K context. More VRAM puts more experts on the\n  GPU, which is faster.\n- **Cards under about 10 GB:** the setup picks the \"8 GB\" layout by itself (a second model file with smaller\n  attention weights, 43.6 GB; slightly lower quality): about 6.5 / 6.8 GiB of free VRAM at 4K / 8K context, and about\n  7.0 / 7.1 GiB at 16K / 32K, where the engine keeps the context's cache in 8 bits by itself. A card with less than\n  about 7 GB cannot run it.\n- **The n-gram table:** on an SSD / NVMe, never a hard disk. It does not need to fit in memory.\n- **Pictures:** the vision tower's file (0.8 GB) stays on the SSD (RAM as the page cache); a picture takes up to\n  0.8 GB of VRAM while it is read, lent by the engine's prompt buffers (idle then): no VRAM is kept for pictures, so\n  they are on, at full size, on every card that runs the model - 8 GB cards included.\n- **Drafting:** the draft block's file (7.5 GB on the SSD, one for every size) takes about 4 GB of VRAM on the main\n  GPU, rounded to 8 bits when the engine starts. The setup turns drafting on where that fits beside the parts above\n  (Maya-XS at a 32K context: about 13.8 GB in all), and leaves it off on smaller cards.\n\n## Examples\n\n| Your PC | Total | Fits fully | Also runs (slower) |\n|---|---|---|---|\n| 16 GB GPU + 48 GB RAM | 64 | Qwen UD-IQ2_XS, Hy4-Flash Maya-XS | GLM Maya-XS / Maya-S24 |\n| 24 GB GPU + 64 GB RAM | 88 | GLM Maya-XS, Qwen UD-IQ2_XS | GLM Maya-S24 / Maya-S, Qwen CYBER-FROST |\n| 32 GB GPU + 96 GB RAM, or a 128 GB Strix/Gorgon Halo | 128 | GLM Maya-S / S24, DeepSeek Maya-XS, MiniMax Maya-XS, DeepSeek Mix-128G, Qwen CYBER-FROST | GLM Maya-M |\n| 48 GB of GPUs + 128 GB RAM | 176 | the above + GLM Maya-M and EXL3 3.05, MiniMax Maya-S, DeepSeek UD-IQ1_M | GLM Maya-L, DeepSeek Maya-S |\n| 64 GB of GPUs + 128 GB RAM, or a 192 GB Gorgon Halo | 192 | the above + GLM Maya-L and EXL3 4.05, GLM-5.3 (744B) Maya-XS, DeepSeek EXL3 2.25 | DeepSeek Maya-S |\n| 64+ GB of GPUs + 192 GB RAM | 256+ | the above + DeepSeek Maya-S, EXL3 2.9, Mix-256G, MiniMax EXL3, GLM-5.3 (744B) UD-IQ2_M | DeepSeek UD-IQ3_S, EXL3 3.5 |\n| a large-RAM server (384 GB or more) | 384+ | every model, DeepSeek UD-Q8_K_XL included | - |\n\n## Context length\n\n- **GLM-5.3-Flash** keeps its context in RAM and it is small (about 0.2 GB at the default 32K): longer contexts barely\n  change the numbers above.\n- **DeepSeek, MiniMax and Qwen** default to 64K. Longer contexts need more memory; the setup only offers the ones your PC\n  can hold.\n- **Hy4-Flash** needs more VRAM the longer the context: the setup picks the context that fits the card (4K to 1M).\n- **Hy4-Flash on a Strix Halo / Gorgon Halo (Linux):** the memory is one, so a size that fits it sits in the GPU's memory whole and no expert is computed on the CPU. The engine keeps 8 GB (or a tenth of the memory, if that is more) free for the system: a **64 GB** Halo holds **Maya-XS** whole, a **9\n\nEach model's options are in [docs/MODELS.md](MODELS.md) and [docs/SETTINGS.md](SETTINGS.md).\n\n## The floor\n\nEvery model still runs below its recommended size, as long as you have:\n- a supported GPU (NVIDIA from the V100 / RTX 20 on; AMD as listed in the README's [What you need](../README.md#what-you-need)),\n- **32 GB of RAM**,\n- a fast **NVMe SSD** with room for the download (never a hard disk).\n\nWhat doesn't fit in VRAM + RAM is read from the SSD while the model answers: it works, but the further below the\nrecommended size, the slower it gets. The setup tells you how much of the model it can keep in memory on your PC.\n\n[stdout]\n## Windows\n\n`START-MAYA.bat --backend hip` sets Maya up natively on Windows 10/11 for the same GPUs, Strix Halo and Gorgon Halo\nincluded (Ryzen AI Max 300 / 400, Radeon 8050S / 8060S / 8065S, all `gfx1151`). It compiles the engine with ROCm's\nclang in Visual Studio's environment, with Ninja, as `tools\\hip\\build_maya_windows.bat` does (#54). The download, the\npack and the dashboard are the same as on an NVIDIA PC.\n\n1. Install once: a current AMD driver (AMD Software: Adrenalin Edition),\n   [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) 2022 or 2026 with\n   \"Desktop development with C++\", 64-bit Python 3.12 (`winget install -e --id Python.Python.3.12 --scope user`),\n   Git, and [AMD's HIP SDK for Windows](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) (7.2 is\n   measured below; without it the setup offers AMD's ROCm SDK wheels).\n2. On an APU, give the GPU most of the memory: Variable Graphics Memory in AMD Software (Performance > Tuning), or\n   the iGPU memory size in the BIOS - 160 GB of 192 GB on the PC below, 96 GB on a 128 GB one. Restart.\n3. Then:\n\n   ```bat\n   START-MAYA.bat --backend hip --gpu 0 --check\n   START-MAYA.bat --backend hip --gpu 0 --setup --model glm-maya-l\n   ```\n\nThe setup takes the ROCm it finds first: `ROCM_PATH`, TheRock's `rocm-sdk` (`ROCM_VENV`, Maya's `.venv` or PATH), AMD's\nHIP SDK (`HIP_PATH`, else the newest in `C:\\Program Files\\AMD\\ROCm`). With none it offers AMD's ROCm SDK wheels in\nMaya's `.venv` (pip, from `repo.amd.com/rocm/whl-multi-arch`: `rocm[libraries,devel,device-<arch>]==7.14.1`, the first\nwith Gorgon Halo); `--check` prints that command instead. GPU numbers are hipInfo's (HIP's own order); without\nhipInfo, Windows' AMD display adapters in the registry's order.\n\nThe build copies the ROCm SDK's HIP runtime (`amdhip64_7.dll`, `amd_comgr*.dll`, `rocm_kpack.dll`) next to\n`build-hip\\maya.exe`: Windows would otherwise load the driver's own from System32 before the SDK's.\n\n**Memory on a Windows APU.** Windows gives the APU's GPU a fixed carve-out and does not count it as RAM: the 192 GB PC\nbelow, with 160 GB of Variable Graphics Memory, shows 32 GB of RAM, and HIP reports 171.9 GB (the carve-out and three\n- **RAM + VRAM:** about 56-64 GB (a rule of thumb: the model file plus 4-8 GB for the context). With less it still\n  runs, slower.\n- **VRAM:** everything but the routed experts has to fit on the card; the experts that do not fit are computed on the\n  CPU from RAM. About 8.7 / 9.0 / 9.8 GiB of free VRAM at 4K / 8K / 32K context. More VRAM puts more experts on the\n  GPU, which is faster.\n- **Cards under about 10 GB:** the setup picks the \"8 GB\" layout by itself (a second model file with smaller\n  attention weights, 43.6 GB; slightly lower quality): about 6.5 / 6.8 GiB of free VRAM at 4K / 8K context, and about\n  7.0 / 7.1 GiB at 16K / 32K, where the engine keeps the context's cache in 8 bits by itself. A card with less than\n  about 7 GB cannot run it.\n- **The n-gram table:** on an SSD / NVMe, never a hard disk. It does not need to fit in memory.\n- **Pictures:** the vision tower's file (0.8 GB) stays on the SSD (RAM as the page cache); a picture takes up to\n  0.8 GB of VRAM while it is read, lent by the engine's prompt buffers (idle then): no VRAM is kept for pictures, so\n  they are on, at full size, on every card that runs the model - 8 GB cards included.\n- **Drafting:** the draft block's file (7.5 GB on the SSD, one for every size) takes about 4 GB of VRAM on the main\n  GPU, rounded to 8 bits when the engine starts. The setup turns drafting on where that fits beside the parts above\n  (Maya-XS at a 32K context: about 13.8 GB in all), and leaves it off on smaller cards.\n\n## Examples\n\n| Your PC | Total | Fits fully | Also runs (slower) |\n|---|---|---|---|\n| 16 GB GPU + 48 GB RAM | 64 | Qwen UD-IQ2_XS, Hy4-Flash Maya-XS | GLM Maya-XS / Maya-S24 |\n| 24 GB GPU + 64 GB RAM | 88 | GLM Maya-XS, Qwen UD-IQ2_XS | GLM Maya-S24 / Maya-S, Qwen CYBER-FROST |\n| 32 GB GPU + 96 GB RAM, or a 128 GB Strix/Gorgon Halo | 128 | GLM Maya-S / S24, DeepSeek Maya-XS, MiniMax Maya-XS, DeepSeek Mix-128G, Qwen CYBER-FROST | GLM Maya-M |\n| 48 GB of GPUs + 128 GB RAM | 176 | the above + GLM Maya-M and EXL3 3.05, MiniMax Maya-S, DeepSeek UD-IQ1_M | GLM Maya-L, DeepSeek Maya-S |\n| 64 GB of GPUs + 128 GB RAM, or a 192 GB Gorgon Halo | 192 | the above + GLM Maya-L and EXL3 4.05, GLM-5.3 (744B) Maya-XS, DeepSeek EXL3 2.25 | DeepSeek Maya-S |\n| 64+ GB of GPUs + 192 GB RAM | 256+ | the above + DeepSeek Maya-S, EXL3 2.9, Mix-256G, MiniMax EXL3, GLM-5.3 (744B) UD-IQ2_M | DeepSeek UD-IQ3_S, EXL3 3.5 |\n| a large-RAM server (384 GB or more) | 384+ | every model, DeepSeek UD-Q8_K_XL included | - |\n\n## Context length\n\n- **GLM-5.3-Flash** keeps its context in RAM and it is small (about 0.2 GB at the default 32K): longer contexts barely\n  change the numbers above.\n- **DeepSeek, MiniMax and Qwen** default to 64K. Longer contexts need more memory; the setup only offers the ones your PC\n  can hold.\n- **Hy4-Flash** needs more VRAM the longer the context: the setup picks the context that fits the card (4K to 1M).\n- **Hy4-Flash on a Strix Halo / Gorgon Halo (Linux):** the memory is one, so a size that fits it sits in the GPU's memory whole and no expert is computed on the CPU. The engine keeps 8 GB (or a tenth of the memory, if that is more) free for the system: a **64 GB** Halo holds **Maya-XS** whole, a **9\n\nEach model's options are in [docs/MODELS.md](MODELS.md) and [docs/SETTINGS.md](SETTINGS.md).\n\n## The floor\n\nEvery model still runs below its recommended size, as long as you have:\n- a supported GPU (NVIDIA from the V100 / RTX 20 on; AMD as listed in the README's [What you need](../README.md#what-you-need)),\n- **32 GB of RAM**,\n- a fast **NVMe SSD** with room for the download (never a hard disk).\n\nWhat doesn't fit in VRAM + RAM is read from the SSD while the model answers: it works, but the further below the\nrecommended size, the slower it gets. The setup tells you how much of the model it can keep in memory on your PC.\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 231610,
+        "completion_tokens": 154,
+        "cached_tokens": 231608,
+        "extra": {
+          "cache_creation_input_tokens": 5939,
+          "cache_read_input_tokens": 231608,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 5939,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 154,
+              "cache_read_input_tokens": 231608,
+              "cache_creation_input_tokens": 5939,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 5939
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "## Windows\n\n`START-MAYA.bat --backend hip` sets Maya up natively on Windows 10/11 for the same GPUs, Strix Halo and Gorgon Halo\nincluded (Ryzen AI Max 300 / 400, Radeon 8050S / 8060S / 8065S, all `gfx1151`). It compiles the engine with ROCm's\nclang in Visual Studio's environment, with Ninja, as `tools\\hip\\build_maya_windows.bat` does (#54). The download, the\npack and the dashboard are the same as on an NVIDIA PC.\n\n1. Install once: a current AMD driver (AMD Software: Adrenalin Edition),\n   [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) 2022 or 2026 with\n   \"Desktop development with C++\", 64-bit Python 3.12 (`winget install -e --id Python.Python.3.12 --scope user`),\n   Git, and [AMD's HIP SDK for Windows](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) (7.2 is\n   measured below; without it the setup offers AMD's ROCm SDK wheels).\n2. On an APU, give the GPU most of the memory: Variable Graphics Memory in AMD Software (Performance > Tuning), or\n   the iGPU memory size in the BIOS - 160 GB of 192 GB on the PC below, 96 GB on a 128 GB one. Restart.\n3. Then:\n\n   ```bat\n   START-MAYA.bat --backend hip --gpu 0 --check\n   START-MAYA.bat --backend hip --gpu 0 --setup --model glm-maya-l\n   ```\n\nThe setup takes the ROCm it finds first: `ROCM_PATH`, TheRock's `rocm-sdk` (`ROCM_VENV`, Maya's `.venv` or PATH), AMD's\nHIP SDK (`HIP_PATH`, else the newest in `C:\\Program Files\\AMD\\ROCm`). With none it offers AMD's ROCm SDK wheels in\nMaya's `.venv` (pip, from `repo.amd.com/rocm/whl-multi-arch`: `rocm[libraries,devel,device-<arch>]==7.14.1`, the first\nwith Gorgon Halo); `--check` prints that command instead. GPU numbers are hipInfo's (HIP's own order); without\nhipInfo, Windows' AMD display adapters in the registry's order.\n\nThe build copies the ROCm SDK's HIP runtime (`amdhip64_7.dll`, `amd_comgr*.dll`, `rocm_kpack.dll`) next to\n`build-hip\\maya.exe`: Windows would otherwise load the driver's own from System32 before the SDK's.\n\n**Memory on a Windows APU.** Windows gives the APU's GPU a fixed carve-out and does not count it as RAM: the 192 GB PC\nbelow, with 160 GB of Variable Graphics Memory, shows 32 GB of RAM, and HIP reports 171.9 GB (the carve-out and three\n- **RAM + VRAM:** about 56-64 GB (a rule of thumb: the model file plus 4-8 GB for the context). With less it still\n  runs, slower.\n- **VRAM:** everything but the routed experts has to fit on the card; the experts that do not fit are computed on the\n  CPU from RAM. About 8.7 / 9.0 / 9.8 GiB of free VRAM at 4K / 8K / 32K context. More VRAM puts more experts on the\n  GPU, which is faster.\n- **Cards under about 10 GB:** the setup picks the \"8 GB\" layout by itself (a second model file with smaller\n  attention weights, 43.6 GB; slightly lower quality): about 6.5 / 6.8 GiB of free VRAM at 4K / 8K context, and about\n  7.0 / 7.1 GiB at 16K / 32K, where the engine keeps the context's cache in 8 bits by itself. A card with less than\n  about 7 GB cannot run it.\n- **The n-gram table:** on an SSD / NVMe, never a hard disk. It does not need to fit in memory.\n- **Pictures:** the vision tower's file (0.8 GB) stays on the SSD (RAM as the page cache); a picture takes up to\n  0.8 GB of VRAM while it is read, lent by the engine's prompt buffers (idle then): no VRAM is kept for pictures, so\n  they are on, at full size, on every card that runs the model - 8 GB cards included.\n- **Drafting:** the draft block's file (7.5 GB on the SSD, one for every size) takes about 4 GB of VRAM on the main\n  GPU, rounded to 8 bits when the engine starts. The setup turns drafting on where that fits beside the parts above\n  (Maya-XS at a 32K context: about 13.8 GB in all), and leaves it off on smaller cards.\n\n## Examples\n\n| Your PC | Total | Fits fully | Also runs (slower) |\n|---|---|---|---|\n| 16 GB GPU + 48 GB RAM | 64 | Qwen UD-IQ2_XS, Hy4-Flash Maya-XS | GLM Maya-XS / Maya-S24 |\n| 24 GB GPU + 64 GB RAM | 88 | GLM Maya-XS, Qwen UD-IQ2_XS | GLM Maya-S24 / Maya-S, Qwen CYBER-FROST |\n| 32 GB GPU + 96 GB RAM, or a 128 GB Strix/Gorgon Halo | 128 | GLM Maya-S / S24, DeepSeek Maya-XS, MiniMax Maya-XS, DeepSeek Mix-128G, Qwen CYBER-FROST | GLM Maya-M |\n| 48 GB of GPUs + 128 GB RAM | 176 | the above + GLM Maya-M and EXL3 3.05, MiniMax Maya-S, DeepSeek UD-IQ1_M | GLM Maya-L, DeepSeek Maya-S |\n| 64 GB of GPUs + 128 GB RAM, or a 192 GB Gorgon Halo | 192 | the above + GLM Maya-L and EXL3 4.05, GLM-5.3 (744B) Maya-XS, DeepSeek EXL3 2.25 | DeepSeek Maya-S |\n| 64+ GB of GPUs + 192 GB RAM | 256+ | the above + DeepSeek Maya-S, EXL3 2.9, Mix-256G, MiniMax EXL3, GLM-5.3 (744B) UD-IQ2_M | DeepSeek UD-IQ3_S, EXL3 3.5 |\n| a large-RAM server (384 GB or more) | 384+ | every model, DeepSeek UD-Q8_K_XL included | - |\n\n## Context length\n\n- **GLM-5.3-Flash** keeps its context in RAM and it is small (about 0.2 GB at the default 32K): longer contexts barely\n  change the numbers above.\n- **DeepSeek, MiniMax and Qwen** default to 64K. Longer contexts need more memory; the setup only offers the ones your PC\n  can hold.\n- **Hy4-Flash** needs more VRAM the longer the context: the setup picks the context that fits the card (4K to 1M).\n- **Hy4-Flash on a Strix Halo / Gorgon Halo (Linux):** the memory is one, so a size that fits it sits in the GPU's memory whole and no expert is computed on the CPU. The engine keeps 8 GB (or a tenth of the memory, if that is more) free for the system: a **64 GB** Halo holds **Maya-XS** whole, a **9\n\nEach model's options are in [docs/MODELS.md](MODELS.md) and [docs/SETTINGS.md](SETTINGS.md).\n\n## The floor\n\nEvery model still runs below its recommended size, as long as you have:\n- a supported GPU (NVIDIA from the V100 / RTX 20 on; AMD as listed in the README's [What you need](../README.md#what-you-need)),\n- **32 GB of RAM**,\n- a fast **NVMe SSD** with room for the download (never a hard disk).\n\nWhat doesn't fit in VRAM + RAM is read from the SSD while the model answers: it works, but the further below the\nrecommended size, the slower it gets. The setup tells you how much of the model it can keep in memory on your PC.",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01MHMvdEhJrhn2mQVC2xxCjU",
+            "type": "tool_result",
+            "content": "## Windows\n\n`START-MAYA.bat --backend hip` sets Maya up natively on Windows 10/11 for the same GPUs, Strix Halo and Gorgon Halo\nincluded (Ryzen AI Max 300 / 400, Radeon 8050S / 8060S / 8065S, all `gfx1151`). It compiles the engine with ROCm's\nclang in Visual Studio's environment, with Ninja, as `tools\\hip\\build_maya_windows.bat` does (#54). The download, the\npack and the dashboard are the same as on an NVIDIA PC.\n\n1. Install once: a current AMD driver (AMD Software: Adrenalin Edition),\n   [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) 2022 or 2026 with\n   \"Desktop development with C++\", 64-bit Python 3.12 (`winget install -e --id Python.Python.3.12 --scope user`),\n   Git, and [AMD's HIP SDK for Windows](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) (7.2 is\n   measured below; without it the setup offers AMD's ROCm SDK wheels).\n2. On an APU, give the GPU most of the memory: Variable Graphics Memory in AMD Software (Performance > Tuning), or\n   the iGPU memory size in the BIOS - 160 GB of 192 GB on the PC below, 96 GB on a 128 GB one. Restart.\n3. Then:\n\n   ```bat\n   START-MAYA.bat --backend hip --gpu 0 --check\n   START-MAYA.bat --backend hip --gpu 0 --setup --model glm-maya-l\n   ```\n\nThe setup takes the ROCm it finds first: `ROCM_PATH`, TheRock's `rocm-sdk` (`ROCM_VENV`, Maya's `.venv` or PATH), AMD's\nHIP SDK (`HIP_PATH`, else the newest in `C:\\Program Files\\AMD\\ROCm`). With none it offers AMD's ROCm SDK wheels in\nMaya's `.venv` (pip, from `repo.amd.com/rocm/whl-multi-arch`: `rocm[libraries,devel,device-<arch>]==7.14.1`, the first\nwith Gorgon Halo); `--check` prints that command instead. GPU numbers are hipInfo's (HIP's own order); without\nhipInfo, Windows' AMD display adapters in the registry's order.\n\nThe build copies the ROCm SDK's HIP runtime (`amdhip64_7.dll`, `amd_comgr*.dll`, `rocm_kpack.dll`) next to\n`build-hip\\maya.exe`: Windows would otherwise load the driver's own from System32 before the SDK's.\n\n**Memory on a Windows APU.** Windows gives the APU's GPU a fixed carve-out and does not count it as RAM: the 192 GB PC\nbelow, with 160 GB of Variable Graphics Memory, shows 32 GB of RAM, and HIP reports 171.9 GB (the carve-out and three\n- **RAM + VRAM:** about 56-64 GB (a rule of thumb: the model file plus 4-8 GB for the context). With less it still\n  runs, slower.\n- **VRAM:** everything but the routed experts has to fit on the card; the experts that do not fit are computed on the\n  CPU from RAM. About 8.7 / 9.0 / 9.8 GiB of free VRAM at 4K / 8K / 32K context. More VRAM puts more experts on the\n  GPU, which is faster.\n- **Cards under about 10 GB:** the setup picks the \"8 GB\" layout by itself (a second model file with smaller\n  attention weights, 43.6 GB; slightly lower quality): about 6.5 / 6.8 GiB of free VRAM at 4K / 8K context, and about\n  7.0 / 7.1 GiB at 16K / 32K, where the engine keeps the context's cache in 8 bits by itself. A card with less than\n  about 7 GB cannot run it.\n- **The n-gram table:** on an SSD / NVMe, never a hard disk. It does not need to fit in memory.\n- **Pictures:** the vision tower's file (0.8 GB) stays on the SSD (RAM as the page cache); a picture takes up to\n  0.8 GB of VRAM while it is read, lent by the engine's prompt buffers (idle then): no VRAM is kept for pictures, so\n  they are on, at full size, on every card that runs the model - 8 GB cards included.\n- **Drafting:** the draft block's file (7.5 GB on the SSD, one for every size) takes about 4 GB of VRAM on the main\n  GPU, rounded to 8 bits when the engine starts. The setup turns drafting on where that fits beside the parts above\n  (Maya-XS at a 32K context: about 13.8 GB in all), and leaves it off on smaller cards.\n\n## Examples\n\n| Your PC | Total | Fits fully | Also runs (slower) |\n|---|---|---|---|\n| 16 GB GPU + 48 GB RAM | 64 | Qwen UD-IQ2_XS, Hy4-Flash Maya-XS | GLM Maya-XS / Maya-S24 |\n| 24 GB GPU + 64 GB RAM | 88 | GLM Maya-XS, Qwen UD-IQ2_XS | GLM Maya-S24 / Maya-S, Qwen CYBER-FROST |\n| 32 GB GPU + 96 GB RAM, or a 128 GB Strix/Gorgon Halo | 128 | GLM Maya-S / S24, DeepSeek Maya-XS, MiniMax Maya-XS, DeepSeek Mix-128G, Qwen CYBER-FROST | GLM Maya-M |\n| 48 GB of GPUs + 128 GB RAM | 176 | the above + GLM Maya-M and EXL3 3.05, MiniMax Maya-S, DeepSeek UD-IQ1_M | GLM Maya-L, DeepSeek Maya-S |\n| 64 GB of GPUs + 128 GB RAM, or a 192 GB Gorgon Halo | 192 | the above + GLM Maya-L and EXL3 4.05, GLM-5.3 (744B) Maya-XS, DeepSeek EXL3 2.25 | DeepSeek Maya-S |\n| 64+ GB of GPUs + 192 GB RAM | 256+ | the above + DeepSeek Maya-S, EXL3 2.9, Mix-256G, MiniMax EXL3, GLM-5.3 (744B) UD-IQ2_M | DeepSeek UD-IQ3_S, EXL3 3.5 |\n| a large-RAM server (384 GB or more) | 384+ | every model, DeepSeek UD-Q8_K_XL included | - |\n\n## Context length\n\n- **GLM-5.3-Flash** keeps its context in RAM and it is small (about 0.2 GB at the default 32K): longer contexts barely\n  change the numbers above.\n- **DeepSeek, MiniMax and Qwen** default to 64K. Longer contexts need more memory; the setup only offers the ones your PC\n  can hold.\n- **Hy4-Flash** needs more VRAM the longer the context: the setup picks the context that fits the card (4K to 1M).\n- **Hy4-Flash on a Strix Halo / Gorgon Halo (Linux):** the memory is one, so a size that fits it sits in the GPU's memory whole and no expert is computed on the CPU. The engine keeps 8 GB (or a tenth of the memory, if that is more) free for the system: a **64 GB** Halo holds **Maya-XS** whole, a **9\n\nEach model's options are in [docs/MODELS.md](MODELS.md) and [docs/SETTINGS.md](SETTINGS.md).\n\n## The floor\n\nEvery model still runs below its recommended size, as long as you have:\n- a supported GPU (NVIDIA from the V100 / RTX 20 on; AMD as listed in the README's [What you need](../README.md#what-you-need)),\n- **32 GB of RAM**,\n- a fast **NVMe SSD** with room for the download (never a hard disk).\n\nWhat doesn't fit in VRAM + RAM is read from the SSD while the model answers: it works, but the further below the\nrecommended size, the slower it gets. The setup tells you how much of the model it can keep in memory on your PC.",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "## Windows\n\n`START-MAYA.bat --backend hip` sets Maya up natively on Windows 10/11 for the same GPUs, Strix Halo and Gorgon Halo\nincluded (Ryzen AI Max 300 / 400, Radeon 8050S / 8060S / 8065S, all `gfx1151`). It compiles the engine with ROCm's\nclang in Visual Studio's environment, with Ninja, as `tools\\hip\\build_maya_windows.bat` does (#54). The download, the\npack and the dashboard are the same as on an NVIDIA PC.\n\n1. Install once: a current AMD driver (AMD Software: Adrenalin Edition),\n   [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) 2022 or 2026 with\n   \"Desktop development with C++\", 64-bit Python 3.12 (`winget install -e --id Python.Python.3.12 --scope user`),\n   Git, and [AMD's HIP SDK for Windows](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) (7.2 is\n   measured below; without it the setup offers AMD's ROCm SDK wheels).\n2. On an APU, give the GPU most of the memory: Variable Graphics Memory in AMD Software (Performance > Tuning), or\n   the iGPU memory size in the BIOS - 160 GB of 192 GB on the PC below, 96 GB on a 128 GB one. Restart.\n3. Then:\n\n   ```bat\n   START-MAYA.bat --backend hip --gpu 0 --check\n   START-MAYA.bat --backend hip --gpu 0 --setup --model glm-maya-l\n   ```\n\nThe setup takes the ROCm it finds first: `ROCM_PATH`, TheRock's `rocm-sdk` (`ROCM_VENV`, Maya's `.venv` or PATH), AMD's\nHIP SDK (`HIP_PATH`, else the newest in `C:\\Program Files\\AMD\\ROCm`). With none it offers AMD's ROCm SDK wheels in\nMaya's `.venv` (pip, from `repo.amd.com/rocm/whl-multi-arch`: `rocm[libraries,devel,device-<arch>]==7.14.1`, the first\nwith Gorgon Halo); `--check` prints that command instead. GPU numbers are hipInfo's (HIP's own order); without\nhipInfo, Windows' AMD display adapters in the registry's order.\n\nThe build copies the ROCm SDK's HIP runtime (`amdhip64_7.dll`, `amd_comgr*.dll`, `rocm_kpack.dll`) next to\n`build-hip\\maya.exe`: Windows would otherwise load the driver's own from System32 before the SDK's.\n\n**Memory on a Windows APU.** Windows gives the APU's GPU a fixed carve-out and does not count it as RAM: the 192 GB PC\nbelow, with 160 GB of Variable Graphics Memory, shows 32 GB of RAM, and HIP reports 171.9 GB (the carve-out and three\n- **RAM + VRAM:** about 56-64 GB (a rule of thumb: the model file plus 4-8 GB for the context). With less it still\n  runs, slower.\n- **VRAM:** everything but the routed experts has to fit on the card; the experts that do not fit are computed on the\n  CPU from RAM. About 8.7 / 9.0 / 9.8 GiB of free VRAM at 4K / 8K / 32K context. More VRAM puts more experts on the\n  GPU, which is faster.\n- **Cards under about 10 GB:** the setup picks the \"8 GB\" layout by itself (a second model file with smaller\n  attention weights, 43.6 GB; slightly lower quality): about 6.5 / 6.8 GiB of free VRAM at 4K / 8K context, and about\n  7.0 / 7.1 GiB at 16K / 32K, where the engine keeps the context's cache in 8 bits by itself. A card with less than\n  about 7 GB cannot run it.\n- **The n-gram table:** on an SSD / NVMe, never a hard disk. It does not need to fit in memory.\n- **Pictures:** the vision tower's file (0.8 GB) stays on the SSD (RAM as the page cache); a picture takes up to\n  0.8 GB of VRAM while it is read, lent by the engine's prompt buffers (idle then): no VRAM is kept for pictures, so\n  they are on, at full size, on every card that runs the model - 8 GB cards included.\n- **Drafting:** the draft block's file (7.5 GB on the SSD, one for every size) takes about 4 GB of VRAM on the main\n  GPU, rounded to 8 bits when the engine starts. The setup turns drafting on where that fits beside the parts above\n  (Maya-XS at a 32K context: about 13.8 GB in all), and leaves it off on smaller cards.\n\n## Examples\n\n| Your PC | Total | Fits fully | Also runs (slower) |\n|---|---|---|---|\n| 16 GB GPU + 48 GB RAM | 64 | Qwen UD-IQ2_XS, Hy4-Flash Maya-XS | GLM Maya-XS / Maya-S24 |\n| 24 GB GPU + 64 GB RAM | 88 | GLM Maya-XS, Qwen UD-IQ2_XS | GLM Maya-S24 / Maya-S, Qwen CYBER-FROST |\n| 32 GB GPU + 96 GB RAM, or a 128 GB Strix/Gorgon Halo | 128 | GLM Maya-S / S24, DeepSeek Maya-XS, MiniMax Maya-XS, DeepSeek Mix-128G, Qwen CYBER-FROST | GLM Maya-M |\n| 48 GB of GPUs + 128 GB RAM | 176 | the above + GLM Maya-M and EXL3 3.05, MiniMax Maya-S, DeepSeek UD-IQ1_M | GLM Maya-L, DeepSeek Maya-S |\n| 64 GB of GPUs + 128 GB RAM, or a 192 GB Gorgon Halo | 192 | the above + GLM Maya-L and EXL3 4.05, GLM-5.3 (744B) Maya-XS, DeepSeek EXL3 2.25 | DeepSeek Maya-S |\n| 64+ GB of GPUs + 192 GB RAM | 256+ | the above + DeepSeek Maya-S, EXL3 2.9, Mix-256G, MiniMax EXL3, GLM-5.3 (744B) UD-IQ2_M | DeepSeek UD-IQ3_S, EXL3 3.5 |\n| a large-RAM server (384 GB or more) | 384+ | every model, DeepSeek UD-Q8_K_XL included | - |\n\n## Context length\n\n- **GLM-5.3-Flash** keeps its context in RAM and it is small (about 0.2 GB at the default 32K): longer contexts barely\n  change the numbers above.\n- **DeepSeek, MiniMax and Qwen** default to 64K. Longer contexts need more memory; the setup only offers the ones your PC\n  can hold.\n- **Hy4-Flash** needs more VRAM the longer the context: the setup picks the context that fits the card (4K to 1M).\n- **Hy4-Flash on a Strix Halo / Gorgon Halo (Linux):** the memory is one, so a size that fits it sits in the GPU's memory whole and no expert is computed on the CPU. The engine keeps 8 GB (or a tenth of the memory, if that is more) free for the system: a **64 GB** Halo holds **Maya-XS** whole, a **9\n\nEach model's options are in [docs/MODELS.md](MODELS.md) and [docs/SETTINGS.md](SETTINGS.md).\n\n## The floor\n\nEvery model still runs below its recommended size, as long as you have:\n- a supported GPU (NVIDIA from the V100 / RTX 20 on; AMD as listed in the README's [What you need](../README.md#what-you-need)),\n- **32 GB of RAM**,\n- a fast **NVMe SSD** with room for the download (never a hard disk).\n\nWhat doesn't fit in VRAM + RAM is read from the SSD while the model answers: it works, but the further below the\nrecommended size, the slower it gets. The setup tells you how much of the model it can keep in memory on your PC.",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01MHMvdEhJrhn2mQVC2xxCjU",
+            "type": "tool_result",
+            "content": "## Windows\n\n`START-MAYA.bat --backend hip` sets Maya up natively on Windows 10/11 for the same GPUs, Strix Halo and Gorgon Halo\nincluded (Ryzen AI Max 300 / 400, Radeon 8050S / 8060S / 8065S, all `gfx1151`). It compiles the engine with ROCm's\nclang in Visual Studio's environment, with Ninja, as `tools\\hip\\build_maya_windows.bat` does (#54). The download, the\npack and the dashboard are the same as on an NVIDIA PC.\n\n1. Install once: a current AMD driver (AMD Software: Adrenalin Edition),\n   [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) 2022 or 2026 with\n   \"Desktop development with C++\", 64-bit Python 3.12 (`winget install -e --id Python.Python.3.12 --scope user`),\n   Git, and [AMD's HIP SDK for Windows](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) (7.2 is\n   measured below; without it the setup offers AMD's ROCm SDK wheels).\n2. On an APU, give the GPU most of the memory: Variable Graphics Memory in AMD Software (Performance > Tuning), or\n   the iGPU memory size in the BIOS - 160 GB of 192 GB on the PC below, 96 GB on a 128 GB one. Restart.\n3. Then:\n\n   ```bat\n   START-MAYA.bat --backend hip --gpu 0 --check\n   START-MAYA.bat --backend hip --gpu 0 --setup --model glm-maya-l\n   ```\n\nThe setup takes the ROCm it finds first: `ROCM_PATH`, TheRock's `rocm-sdk` (`ROCM_VENV`, Maya's `.venv` or PATH), AMD's\nHIP SDK (`HIP_PATH`, else the newest in `C:\\Program Files\\AMD\\ROCm`). With none it offers AMD's ROCm SDK wheels in\nMaya's `.venv` (pip, from `repo.amd.com/rocm/whl-multi-arch`: `rocm[libraries,devel,device-<arch>]==7.14.1`, the first\nwith Gorgon Halo); `--check` prints that command instead. GPU numbers are hipInfo's (HIP's own order); without\nhipInfo, Windows' AMD display adapters in the registry's order.\n\nThe build copies the ROCm SDK's HIP runtime (`amdhip64_7.dll`, `amd_comgr*.dll`, `rocm_kpack.dll`) next to\n`build-hip\\maya.exe`: Windows would otherwise load the driver's own from System32 before the SDK's.\n\n**Memory on a Windows APU.** Windows gives the APU's GPU a fixed carve-out and does not count it as RAM: the 192 GB PC\nbelow, with 160 GB of Variable Graphics Memory, shows 32 GB of RAM, and HIP reports 171.9 GB (the carve-out and three\n- **RAM + VRAM:** about 56-64 GB (a rule of thumb: the model file plus 4-8 GB for the context). With less it still\n  runs, slower.\n- **VRAM:** everything but the routed experts has to fit on the card; the experts that do not fit are computed on the\n  CPU from RAM. About 8.7 / 9.0 / 9.8 GiB of free VRAM at 4K / 8K / 32K context. More VRAM puts more experts on the\n  GPU, which is faster.\n- **Cards under about 10 GB:** the setup picks the \"8 GB\" layout by itself (a second model file with smaller\n  attention weights, 43.6 GB; slightly lower quality): about 6.5 / 6.8 GiB of free VRAM at 4K / 8K context, and about\n  7.0 / 7.1 GiB at 16K / 32K, where the engine keeps the context's cache in 8 bits by itself. A card with less than\n  about 7 GB cannot run it.\n- **The n-gram table:** on an SSD / NVMe, never a hard disk. It does not need to fit in memory.\n- **Pictures:** the vision tower's file (0.8 GB) stays on the SSD (RAM as the page cache); a picture takes up to\n  0.8 GB of VRAM while it is read, lent by the engine's prompt buffers (idle then): no VRAM is kept for pictures, so\n  they are on, at full size, on every card that runs the model - 8 GB cards included.\n- **Drafting:** the draft block's file (7.5 GB on the SSD, one for every size) takes about 4 GB of VRAM on the main\n  GPU, rounded to 8 bits when the engine starts. The setup turns drafting on where that fits beside the parts above\n  (Maya-XS at a 32K context: about 13.8 GB in all), and leaves it off on smaller cards.\n\n## Examples\n\n| Your PC | Total | Fits fully | Also runs (slower) |\n|---|---|---|---|\n| 16 GB GPU + 48 GB RAM | 64 | Qwen UD-IQ2_XS, Hy4-Flash Maya-XS | GLM Maya-XS / Maya-S24 |\n| 24 GB GPU + 64 GB RAM | 88 | GLM Maya-XS, Qwen UD-IQ2_XS | GLM Maya-S24 / Maya-S, Qwen CYBER-FROST |\n| 32 GB GPU + 96 GB RAM, or a 128 GB Strix/Gorgon Halo | 128 | GLM Maya-S / S24, DeepSeek Maya-XS, MiniMax Maya-XS, DeepSeek Mix-128G, Qwen CYBER-FROST | GLM Maya-M |\n| 48 GB of GPUs + 128 GB RAM | 176 | the above + GLM Maya-M and EXL3 3.05, MiniMax Maya-S, DeepSeek UD-IQ1_M | GLM Maya-L, DeepSeek Maya-S |\n| 64 GB of GPUs + 128 GB RAM, or a 192 GB Gorgon Halo | 192 | the above + GLM Maya-L and EXL3 4.05, GLM-5.3 (744B) Maya-XS, DeepSeek EXL3 2.25 | DeepSeek Maya-S |\n| 64+ GB of GPUs + 192 GB RAM | 256+ | the above + DeepSeek Maya-S, EXL3 2.9, Mix-256G, MiniMax EXL3, GLM-5.3 (744B) UD-IQ2_M | DeepSeek UD-IQ3_S, EXL3 3.5 |\n| a large-RAM server (384 GB or more) | 384+ | every model, DeepSeek UD-Q8_K_XL included | - |\n\n## Context length\n\n- **GLM-5.3-Flash** keeps its context in RAM and it is small (about 0.2 GB at the default 32K): longer contexts barely\n  change the numbers above.\n- **DeepSeek, MiniMax and Qwen** default to 64K. Longer contexts need more memory; the setup only offers the ones your PC\n  can hold.\n- **Hy4-Flash** needs more VRAM the longer the context: the setup picks the context that fits the card (4K to 1M).\n- **Hy4-Flash on a Strix Halo / Gorgon Halo (Linux):** the memory is one, so a size that fits it sits in the GPU's memory whole and no expert is computed on the CPU. The engine keeps 8 GB (or a tenth of the memory, if that is more) free for the system: a **64 GB** Halo holds **Maya-XS** whole, a **9\n\nEach model's options are in [docs/MODELS.md](MODELS.md) and [docs/SETTINGS.md](SETTINGS.md).\n\n## The floor\n\nEvery model still runs below its recommended size, as long as you have:\n- a supported GPU (NVIDIA from the V100 / RTX 20 on; AMD as listed in the README's [What you need](../README.md#what-you-need)),\n- **32 GB of RAM**,\n- a fast **NVMe SSD** with room for the download (never a hard disk).\n\nWhat doesn't fit in VRAM + RAM is read from the SSD while the model answers: it works, but the further below the\nrecommended size, the slower it gets. The setup tells you how much of the model it can keep in memory on your PC.",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "sed -n 269,300p docs/AMD_MAYA.md | cut -c1-400; sed -n 95,145p docs/MEMORY.md | cut -c1-300",
+          "description": "Read Windows HIP setup and the floor section"
+        }
+      }
+    },
+    {
+      "step_id": 187,
+      "timestamp": "2026-11-30T14:06:51.448Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 237549,
+        "completion_tokens": 985,
+        "cached_tokens": 237547,
+        "extra": {
+          "cache_creation_input_tokens": 3068,
+          "cache_read_input_tokens": 237547,
+          "output_tokens_details": {
+            "thinking_tokens": 848
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 3068,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 985,
+              "cache_read_input_tokens": 237547,
+              "cache_creation_input_tokens": 3068,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3068
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 188,
+      "timestamp": "2026-11-30T14:06:52.373Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_011sPdzSczjtHbGXXnrLh1Lm",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_011sPdzSczjtHbGXXnrLh1Lm",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "grep -nE \"version_info|3\\.1[0-9]|python3\\.1\" setup.py START-MAYA.bat | head -15",
+            "description": "Check Maya's Python version requirements"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_011sPdzSczjtHbGXXnrLh1Lm",
+            "content": "START-MAYA.bat:18:echo  64-bit Python 3.10 or newer is needed. Install it, then double-click START-MAYA.bat again:\nSTART-MAYA.bat:19:echo    winget install -e --id Python.Python.3.12 --scope user\nSTART-MAYA.bat:41:py -3 -c \"import sys, venv, ensurepip; sys.exit(0 if sys.version_info >= (3, 10) and sys.maxsize > 2**32 else 1)\" >nul 2>nul\nSTART-MAYA.bat:43:python -c \"import sys, venv, ensurepip; sys.exit(0 if sys.version_info >= (3, 10) and sys.maxsize > 2**32 else 1)\" >nul 2>nul\n\n[stdout]\nSTART-MAYA.bat:18:echo  64-bit Python 3.10 or newer is needed. Install it, then double-click START-MAYA.bat again:\nSTART-MAYA.bat:19:echo    winget install -e --id Python.Python.3.12 --scope user\nSTART-MAYA.bat:41:py -3 -c \"import sys, venv, ensurepip; sys.exit(0 if sys.version_info >= (3, 10) and sys.maxsize > 2**32 else 1)\" >nul 2>nul\nSTART-MAYA.bat:43:python -c \"import sys, venv, ensurepip; sys.exit(0 if sys.version_info >= (3, 10) and sys.maxsize > 2**32 else 1)\" >nul 2>nul\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 237549,
+        "completion_tokens": 985,
+        "cached_tokens": 237547,
+        "extra": {
+          "cache_creation_input_tokens": 3068,
+          "cache_read_input_tokens": 237547,
+          "output_tokens_details": {
+            "thinking_tokens": 848
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 3068,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 985,
+              "cache_read_input_tokens": 237547,
+              "cache_creation_input_tokens": 3068,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3068
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "START-MAYA.bat:18:echo  64-bit Python 3.10 or newer is needed. Install it, then double-click START-MAYA.bat again:\nSTART-MAYA.bat:19:echo    winget install -e --id Python.Python.3.12 --scope user\nSTART-MAYA.bat:41:py -3 -c \"import sys, venv, ensurepip; sys.exit(0 if sys.version_info >= (3, 10) and sys.maxsize > 2**32 else 1)\" >nul 2>nul\nSTART-MAYA.bat:43:python -c \"import sys, venv, ensurepip; sys.exit(0 if sys.version_info >= (3, 10) and sys.maxsize > 2**32 else 1)\" >nul 2>nul",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_011sPdzSczjtHbGXXnrLh1Lm",
+            "type": "tool_result",
+            "content": "START-MAYA.bat:18:echo  64-bit Python 3.10 or newer is needed. Install it, then double-click START-MAYA.bat again:\nSTART-MAYA.bat:19:echo    winget install -e --id Python.Python.3.12 --scope user\nSTART-MAYA.bat:41:py -3 -c \"import sys, venv, ensurepip; sys.exit(0 if sys.version_info >= (3, 10) and sys.maxsize > 2**32 else 1)\" >nul 2>nul\nSTART-MAYA.bat:43:python -c \"import sys, venv, ensurepip; sys.exit(0 if sys.version_info >= (3, 10) and sys.maxsize > 2**32 else 1)\" >nul 2>nul",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "START-MAYA.bat:18:echo  64-bit Python 3.10 or newer is needed. Install it, then double-click START-MAYA.bat again:\nSTART-MAYA.bat:19:echo    winget install -e --id Python.Python.3.12 --scope user\nSTART-MAYA.bat:41:py -3 -c \"import sys, venv, ensurepip; sys.exit(0 if sys.version_info >= (3, 10) and sys.maxsize > 2**32 else 1)\" >nul 2>nul\nSTART-MAYA.bat:43:python -c \"import sys, venv, ensurepip; sys.exit(0 if sys.version_info >= (3, 10) and sys.maxsize > 2**32 else 1)\" >nul 2>nul",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_011sPdzSczjtHbGXXnrLh1Lm",
+            "type": "tool_result",
+            "content": "START-MAYA.bat:18:echo  64-bit Python 3.10 or newer is needed. Install it, then double-click START-MAYA.bat again:\nSTART-MAYA.bat:19:echo    winget install -e --id Python.Python.3.12 --scope user\nSTART-MAYA.bat:41:py -3 -c \"import sys, venv, ensurepip; sys.exit(0 if sys.version_info >= (3, 10) and sys.maxsize > 2**32 else 1)\" >nul 2>nul\nSTART-MAYA.bat:43:python -c \"import sys, venv, ensurepip; sys.exit(0 if sys.version_info >= (3, 10) and sys.maxsize > 2**32 else 1)\" >nul 2>nul",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "grep -nE \"version_info|3\\.1[0-9]|python3\\.1\" setup.py START-MAYA.bat | head -15",
+          "description": "Check Maya's Python version requirements"
+        }
+      }
+    },
+    {
+      "step_id": 189,
+      "timestamp": "2026-11-30T14:07:09.672Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 240617,
+        "completion_tokens": 2089,
+        "cached_tokens": 240615,
+        "extra": {
+          "cache_creation_input_tokens": 1242,
+          "cache_read_input_tokens": 240615,
+          "output_tokens_details": {
+            "thinking_tokens": 692
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1242,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2089,
+              "cache_read_input_tokens": 240615,
+              "cache_creation_input_tokens": 1242,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1242
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 190,
+      "timestamp": "2026-11-30T14:07:14.185Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "**Short answer:** in principle yes. Maya supports this machine on Windows. But as things stand it won't run well: the bigger problem is storage, and memory is also a bit short.\n\n**What this machine has:**\n- **CPU/GPU:** Ryzen AI MAX+ 395 with a Radeon 8060S (`gfx1151`, Strix Halo). Maya supports it natively on Windows: `START-MAYA.bat --backend hip` (`docs/AMD_MAYA.md:269`).\n- **Memory:** 128 GB in total (8×16 GB LPDDR5X-8000). Windows currently shows 63.6 GB of RAM, so about 64 GB is set aside for the GPU.\n- **Disks:**\n  - `E:` is a **12 TB HGST mechanical hard disk on USB**. All the downloads are going here.\n  - `C:` is a 2 TB Lexar NVMe with only **93 GB free**.\n\n**Problem 1: the model is on a hard disk (the main problem).**\n- Maya's docs say to use an NVMe SSD and never a hard disk (`docs/MEMORY.md:104,140`).\n- DeepSeek reads rows of the Engram tables from disk for every token: 48 random reads per token. That's roughly 10 ms each on a hard disk, so about half a second per token on those reads alone.\n- Experts that don't fit in memory are also read from disk.\n- So storing downloads on `E:` is fine, but to run, the model and tables must be on an NVMe.\n- **How much NVMe space:** about 250 GB with ISTA's 110 GB IQ4_NL tables (the ones AtomicChat's model card recommends), or about 300 GB with Adolphsson's 161 GB Q6_K tables. `C:` only has 93 GB free.\n- **Options:** free up about 160–210 GB on `C:`, or add an NVMe. A USB4 enclosure works: the README has measured results for this same CPU running the model from a USB4 NVMe.\n\n**Problem 2: memory is a little short.**\n- AtomicChat IQ2_XXS is 138 GB excluding the Engram tables. 128 GB minus about 16 GB for the system leaves about 112 GB, so roughly 26 GB of experts (about 20%) have to be read from the SSD while it runs.\n- It will still run, but more slowly. For comparison, Maya's docs recommend 128 GB for Maya-XS (121 GB) and orcarouter's Mix-128G (114 GB). AtomicChat would want about 160 GB.\n- The docs suggest giving the GPU 96 GB on a 128 GB machine: AMD Software → Performance → Tuning → Variable Graphics Memory, then restart.\n- If it ends up too slow, AtomicChat's IQ1_M (120.7 GB) is closer to what fits. Per its model card, its MMLU is about 2 points lower.\n\n**Python environment:**\n- `START-MAYA.bat` creates its own `.venv` inside project-maya and only needs 64-bit Python 3.10 or newer.\n- The current Strata conda env is Python 3.14.8, which is a very new version; I'd use the 3.12 the docs recommend (`winget install -e --id Python.Python.3.12 --scope user`).\n- Run Maya from a shell outside that conda env so the two don't interfere.\n- You'll also need the AMD HIP SDK, Visual Studio Build Tools (C++) and Git, all listed in `docs/AMD_MAYA.md`.\n\n**About the downloads in progress:**\n- Adolphsson needs about 311 GB of memory, and this machine has 128 GB. Most of it would be read from disk as it runs, so it isn't practical here.\n- **Recommendation:** once AtomicChat IQ2_XXS is done, download only Adolphsson's two Engram shards if you want the Q6_K tables, or skip them and download ISTA's 110 GB IQ4_NL table instead. Then drop the rest of Adolphsson (about 171 GB). Say the word and I'll change the queue.\n- AtomicChat IQ2_XXS is still downloading in the background and isn't affected.",
+      "metrics": {
+        "prompt_tokens": 240617,
+        "completion_tokens": 2089,
+        "cached_tokens": 240615,
+        "extra": {
+          "cache_creation_input_tokens": 1242,
+          "cache_read_input_tokens": 240615,
+          "output_tokens_details": {
+            "thinking_tokens": 692
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1242,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 2089,
+              "cache_read_input_tokens": 240615,
+              "cache_creation_input_tokens": 1242,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1242
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
     }
   ],
   "final_metrics": {
-    "total_prompt_tokens": 24300086,
-    "total_completion_tokens": 175201,
-    "total_cached_tokens": 24299710,
-    "total_steps": 178,
+    "total_prompt_tokens": 26869639,
+    "total_completion_tokens": 186186,
+    "total_cached_tokens": 26869235,
+    "total_steps": 190,
     "extra": {
       "service_tiers": [
         "standard"
       ],
-      "total_cache_creation_input_tokens": 536786,
-      "total_cache_read_input_tokens": 24299710
+      "total_cache_creation_input_tokens": 555461,
+      "total_cache_read_input_tokens": 26869235
     }
   }
 }
