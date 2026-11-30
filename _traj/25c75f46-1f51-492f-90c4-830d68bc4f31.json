@@ -10088,19 +10088,1637 @@
         "cwd": "E:\\work\\AI\\project-maya",
         "is_sidechain": false
       }
+    },
+    {
+      "step_id": 146,
+      "timestamp": "2026-11-30T13:44:31.852Z",
+      "source": "user",
+      "message": "加入docs/DS-uncensored.md。下载Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF到./models，先用一个1G的文件测速估计要多长时间下载完",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 147,
+      "timestamp": "2026-11-30T13:44:37.056Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 212001,
+        "completion_tokens": 751,
+        "cached_tokens": 211997,
+        "extra": {
+          "cache_creation_input_tokens": 101,
+          "cache_read_input_tokens": 211997,
+          "output_tokens_details": {
+            "thinking_tokens": 333
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 101,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 4,
+              "output_tokens": 751,
+              "cache_read_input_tokens": 211997,
+              "cache_creation_input_tokens": 101,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 101
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 148,
+      "timestamp": "2026-11-30T13:44:40.058Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_01NR2Puzx8jsLGQ89cJCaqYY",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01NR2Puzx8jsLGQ89cJCaqYY",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "python -c \"\nimport json\nfs=json.load(open('models/ds-uncensored/meta/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/_tree.json'))\nt=0\nfor x in sorted(fs,key=lambda x:x['path']):\n  s=x.get('size',0); t+=s; print('%8.2f GB  %s %s'%(s/1e9,x['path'],'xet' if x.get('xetHash') else ''))\nprint('total %.1f GB, %d files'%(t/1e9,len(fs)))\n\"; which hf huggingface-cli 2>/dev/null; hf version 2>/dev/null; python -c \"import huggingface_hub,sys;print(huggingface_hub.__version__)\"; python -c \"import hf_xet;print('hf_xet ok')\" 2>&1|tail -1; df -h /e | tail -1",
+            "description": "List repo files and check hf CLI availability"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01NR2Puzx8jsLGQ89cJCaqYY",
+            "content": "0.00 GB  .gitattributes \r\n   10.47 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00001-of-00011.gguf xet\r\n   80.64 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf xet\r\n   48.69 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00003-of-00011.gguf xet\r\n   48.67 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00004-of-00011.gguf xet\r\n    2.70 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00005-of-00011.gguf xet\r\n   80.64 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf xet\r\n   48.69 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00007-of-00011.gguf xet\r\n   48.67 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00008-of-00011.gguf xet\r\n   48.81 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00009-of-00011.gguf xet\r\n   48.52 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00010-of-00011.gguf xet\r\n    5.13 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00011-of-00011.gguf xet\r\n    0.97 GB  DeepSeek-V4.1-Flash-mmproj-BF16.gguf xet\r\n    0.00 GB  LICENSE \r\n    0.00 GB  NOTICE \r\n    0.00 GB  README.md \r\n    0.00 GB  chat_template.jinja \r\n    0.00 GB  ds4.txt \r\n    8.50 GB  dspark.bin xet\r\n    0.00 GB  dspark.json \r\n    0.00 GB  merges.txt \r\n    0.00 GB  token_type.json \r\n    0.00 GB  tokenizer.json \r\n    0.97 GB  vision.bin xet\r\n    0.00 GB  vision.json \r\n    0.00 GB  vocab.json \r\ntotal 482.1 GB, 26 files\r\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    import huggingface_hub,sys;print(huggingface_hub.__version__)\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nModuleNotFoundError: No module named 'huggingface_hub'\r\nModuleNotFoundError: No module named 'hf_xet'\r\nE:               11T   10T  1.1T  91% /e\n\n[stdout]\n    0.00 GB  .gitattributes \r\n   10.47 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00001-of-00011.gguf xet\r\n   80.64 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf xet\r\n   48.69 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00003-of-00011.gguf xet\r\n   48.67 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00004-of-00011.gguf xet\r\n    2.70 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00005-of-00011.gguf xet\r\n   80.64 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf xet\r\n   48.69 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00007-of-00011.gguf xet\r\n   48.67 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00008-of-00011.gguf xet\r\n   48.81 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00009-of-00011.gguf xet\r\n   48.52 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00010-of-00011.gguf xet\r\n    5.13 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00011-of-00011.gguf xet\r\n    0.97 GB  DeepSeek-V4.1-Flash-mmproj-BF16.gguf xet\r\n    0.00 GB  LICENSE \r\n    0.00 GB  NOTICE \r\n    0.00 GB  README.md \r\n    0.00 GB  chat_template.jinja \r\n    0.00 GB  ds4.txt \r\n    8.50 GB  dspark.bin xet\r\n    0.00 GB  dspark.json \r\n    0.00 GB  merges.txt \r\n    0.00 GB  token_type.json \r\n    0.00 GB  tokenizer.json \r\n    0.97 GB  vision.bin xet\r\n    0.00 GB  vision.json \r\n    0.00 GB  vocab.json \r\ntotal 482.1 GB, 26 files\r\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    import huggingface_hub,sys;print(huggingface_hub.__version__)\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nModuleNotFoundError: No module named 'huggingface_hub'\r\nModuleNotFoundError: No module named 'hf_xet'\r\nE:               11T   10T  1.1T  91% /e\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 212001,
+        "completion_tokens": 751,
+        "cached_tokens": 211997,
+        "extra": {
+          "cache_creation_input_tokens": 101,
+          "cache_read_input_tokens": 211997,
+          "output_tokens_details": {
+            "thinking_tokens": 333
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 101,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 4,
+              "output_tokens": 751,
+              "cache_read_input_tokens": 211997,
+              "cache_creation_input_tokens": 101,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 101
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "    0.00 GB  .gitattributes \r\n   10.47 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00001-of-00011.gguf xet\r\n   80.64 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf xet\r\n   48.69 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00003-of-00011.gguf xet\r\n   48.67 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00004-of-00011.gguf xet\r\n    2.70 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00005-of-00011.gguf xet\r\n   80.64 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf xet\r\n   48.69 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00007-of-00011.gguf xet\r\n   48.67 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00008-of-00011.gguf xet\r\n   48.81 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00009-of-00011.gguf xet\r\n   48.52 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00010-of-00011.gguf xet\r\n    5.13 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00011-of-00011.gguf xet\r\n    0.97 GB  DeepSeek-V4.1-Flash-mmproj-BF16.gguf xet\r\n    0.00 GB  LICENSE \r\n    0.00 GB  NOTICE \r\n    0.00 GB  README.md \r\n    0.00 GB  chat_template.jinja \r\n    0.00 GB  ds4.txt \r\n    8.50 GB  dspark.bin xet\r\n    0.00 GB  dspark.json \r\n    0.00 GB  merges.txt \r\n    0.00 GB  token_type.json \r\n    0.00 GB  tokenizer.json \r\n    0.97 GB  vision.bin xet\r\n    0.00 GB  vision.json \r\n    0.00 GB  vocab.json \r\ntotal 482.1 GB, 26 files\r\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    import huggingface_hub,sys;print(huggingface_hub.__version__)\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nModuleNotFoundError: No module named 'huggingface_hub'\r\nModuleNotFoundError: No module named 'hf_xet'\r\nE:               11T   10T  1.1T  91% /e",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01NR2Puzx8jsLGQ89cJCaqYY",
+            "type": "tool_result",
+            "content": "    0.00 GB  .gitattributes \r\n   10.47 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00001-of-00011.gguf xet\r\n   80.64 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf xet\r\n   48.69 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00003-of-00011.gguf xet\r\n   48.67 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00004-of-00011.gguf xet\r\n    2.70 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00005-of-00011.gguf xet\r\n   80.64 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf xet\r\n   48.69 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00007-of-00011.gguf xet\r\n   48.67 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00008-of-00011.gguf xet\r\n   48.81 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00009-of-00011.gguf xet\r\n   48.52 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00010-of-00011.gguf xet\r\n    5.13 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00011-of-00011.gguf xet\r\n    0.97 GB  DeepSeek-V4.1-Flash-mmproj-BF16.gguf xet\r\n    0.00 GB  LICENSE \r\n    0.00 GB  NOTICE \r\n    0.00 GB  README.md \r\n    0.00 GB  chat_template.jinja \r\n    0.00 GB  ds4.txt \r\n    8.50 GB  dspark.bin xet\r\n    0.00 GB  dspark.json \r\n    0.00 GB  merges.txt \r\n    0.00 GB  token_type.json \r\n    0.00 GB  tokenizer.json \r\n    0.97 GB  vision.bin xet\r\n    0.00 GB  vision.json \r\n    0.00 GB  vocab.json \r\ntotal 482.1 GB, 26 files\r\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    import huggingface_hub,sys;print(huggingface_hub.__version__)\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nModuleNotFoundError: No module named 'huggingface_hub'\r\nModuleNotFoundError: No module named 'hf_xet'\r\nE:               11T   10T  1.1T  91% /e",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "    0.00 GB  .gitattributes \r\n   10.47 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00001-of-00011.gguf xet\r\n   80.64 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf xet\r\n   48.69 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00003-of-00011.gguf xet\r\n   48.67 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00004-of-00011.gguf xet\r\n    2.70 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00005-of-00011.gguf xet\r\n   80.64 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf xet\r\n   48.69 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00007-of-00011.gguf xet\r\n   48.67 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00008-of-00011.gguf xet\r\n   48.81 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00009-of-00011.gguf xet\r\n   48.52 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00010-of-00011.gguf xet\r\n    5.13 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00011-of-00011.gguf xet\r\n    0.97 GB  DeepSeek-V4.1-Flash-mmproj-BF16.gguf xet\r\n    0.00 GB  LICENSE \r\n    0.00 GB  NOTICE \r\n    0.00 GB  README.md \r\n    0.00 GB  chat_template.jinja \r\n    0.00 GB  ds4.txt \r\n    8.50 GB  dspark.bin xet\r\n    0.00 GB  dspark.json \r\n    0.00 GB  merges.txt \r\n    0.00 GB  token_type.json \r\n    0.00 GB  tokenizer.json \r\n    0.97 GB  vision.bin xet\r\n    0.00 GB  vision.json \r\n    0.00 GB  vocab.json \r\ntotal 482.1 GB, 26 files\r\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    import huggingface_hub,sys;print(huggingface_hub.__version__)\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nModuleNotFoundError: No module named 'huggingface_hub'\r\nModuleNotFoundError: No module named 'hf_xet'\r\nE:               11T   10T  1.1T  91% /e",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01NR2Puzx8jsLGQ89cJCaqYY",
+            "type": "tool_result",
+            "content": "    0.00 GB  .gitattributes \r\n   10.47 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00001-of-00011.gguf xet\r\n   80.64 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf xet\r\n   48.69 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00003-of-00011.gguf xet\r\n   48.67 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00004-of-00011.gguf xet\r\n    2.70 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00005-of-00011.gguf xet\r\n   80.64 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf xet\r\n   48.69 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00007-of-00011.gguf xet\r\n   48.67 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00008-of-00011.gguf xet\r\n   48.81 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00009-of-00011.gguf xet\r\n   48.52 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00010-of-00011.gguf xet\r\n    5.13 GB  DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00011-of-00011.gguf xet\r\n    0.97 GB  DeepSeek-V4.1-Flash-mmproj-BF16.gguf xet\r\n    0.00 GB  LICENSE \r\n    0.00 GB  NOTICE \r\n    0.00 GB  README.md \r\n    0.00 GB  chat_template.jinja \r\n    0.00 GB  ds4.txt \r\n    8.50 GB  dspark.bin xet\r\n    0.00 GB  dspark.json \r\n    0.00 GB  merges.txt \r\n    0.00 GB  token_type.json \r\n    0.00 GB  tokenizer.json \r\n    0.97 GB  vision.bin xet\r\n    0.00 GB  vision.json \r\n    0.00 GB  vocab.json \r\ntotal 482.1 GB, 26 files\r\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n    import huggingface_hub,sys;print(huggingface_hub.__version__)\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nModuleNotFoundError: No module named 'huggingface_hub'\r\nModuleNotFoundError: No module named 'hf_xet'\r\nE:               11T   10T  1.1T  91% /e",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "python -c \"\nimport json\nfs=json.load(open('models/ds-uncensored/meta/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/_tree.json'))\nt=0\nfor x in sorted(fs,key=lambda x:x['path']):\n  s=x.get('size',0); t+=s; print('%8.2f GB  %s %s'%(s/1e9,x['path'],'xet' if x.get('xetHash') else ''))\nprint('total %.1f GB, %d files'%(t/1e9,len(fs)))\n\"; which hf huggingface-cli 2>/dev/null; hf version 2>/dev/null; python -c \"import huggingface_hub,sys;print(huggingface_hub.__version__)\"; python -c \"import hf_xet;print('hf_xet ok')\" 2>&1|tail -1; df -h /e | tail -1",
+          "description": "List repo files and check hf CLI availability"
+        }
+      }
+    },
+    {
+      "step_id": 149,
+      "timestamp": "2026-11-30T13:45:17.995Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 212100,
+        "completion_tokens": 363,
+        "cached_tokens": 212098,
+        "extra": {
+          "cache_creation_input_tokens": 1960,
+          "cache_read_input_tokens": 212098,
+          "output_tokens_details": {
+            "thinking_tokens": 60
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1960,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 363,
+              "cache_read_input_tokens": 212098,
+              "cache_creation_input_tokens": 1960,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1960
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 150,
+      "timestamp": "2026-11-30T13:45:17.998Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "The system Python has no `huggingface_hub`. Checking whether the project's own `.venv` has it, and how `maya.py` downloads:",
+      "metrics": {
+        "prompt_tokens": 212100,
+        "completion_tokens": 363,
+        "cached_tokens": 212098,
+        "extra": {
+          "cache_creation_input_tokens": 1960,
+          "cache_read_input_tokens": 212098,
+          "output_tokens_details": {
+            "thinking_tokens": 60
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1960,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 363,
+              "cache_read_input_tokens": 212098,
+              "cache_creation_input_tokens": 1960,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1960
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 151,
+      "timestamp": "2026-11-30T13:45:19.888Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_01VmezroPjqNFisD8NXp2SVz",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01VmezroPjqNFisD8NXp2SVz",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "ls .venv/Scripts 2>/dev/null | grep -iE \"^(hf|huggingface|python)\" ; .venv/Scripts/python.exe -c \"import huggingface_hub;print(huggingface_hub.__version__)\" 2>&1 | tail -1; .venv/Scripts/python.exe -c \"import hf_xet;print('xet ok')\" 2>&1|tail -1; grep -nE \"def (download|fetch|curl)\" maya.py | head",
+            "description": "Check venv for hf tools and maya.py downloaders"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01VmezroPjqNFisD8NXp2SVz",
+            "content": "/usr/bin/bash: line 1: .venv/Scripts/python.exe: No such file or directory\n/usr/bin/bash: line 1: .venv/Scripts/python.exe: No such file or directory\n2077:def download_dir(models: Path, quant: str) -> Path:\n3924:def curl_drops_auth(curl: str) -> bool:\n3935:def fetch_files(m: dict, shards: list, missing: list, urls: dict) -> None:\n4467:def fetch(url: str, dst: Path, want: str | None) -> None:\n4517:def fetch_ablate_direction(key: str, models: Path) -> Path | None:\n\n[stdout]\n/usr/bin/bash: line 1: .venv/Scripts/python.exe: No such file or directory\n/usr/bin/bash: line 1: .venv/Scripts/python.exe: No such file or directory\n2077:def download_dir(models: Path, quant: str) -> Path:\n3924:def curl_drops_auth(curl: str) -> bool:\n3935:def fetch_files(m: dict, shards: list, missing: list, urls: dict) -> None:\n4467:def fetch(url: str, dst: Path, want: str | None) -> None:\n4517:def fetch_ablate_direction(key: str, models: Path) -> Path | None:\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 212100,
+        "completion_tokens": 363,
+        "cached_tokens": 212098,
+        "extra": {
+          "cache_creation_input_tokens": 1960,
+          "cache_read_input_tokens": 212098,
+          "output_tokens_details": {
+            "thinking_tokens": 60
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1960,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 363,
+              "cache_read_input_tokens": 212098,
+              "cache_creation_input_tokens": 1960,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1960
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "/usr/bin/bash: line 1: .venv/Scripts/python.exe: No such file or directory\n/usr/bin/bash: line 1: .venv/Scripts/python.exe: No such file or directory\n2077:def download_dir(models: Path, quant: str) -> Path:\n3924:def curl_drops_auth(curl: str) -> bool:\n3935:def fetch_files(m: dict, shards: list, missing: list, urls: dict) -> None:\n4467:def fetch(url: str, dst: Path, want: str | None) -> None:\n4517:def fetch_ablate_direction(key: str, models: Path) -> Path | None:",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01VmezroPjqNFisD8NXp2SVz",
+            "type": "tool_result",
+            "content": "/usr/bin/bash: line 1: .venv/Scripts/python.exe: No such file or directory\n/usr/bin/bash: line 1: .venv/Scripts/python.exe: No such file or directory\n2077:def download_dir(models: Path, quant: str) -> Path:\n3924:def curl_drops_auth(curl: str) -> bool:\n3935:def fetch_files(m: dict, shards: list, missing: list, urls: dict) -> None:\n4467:def fetch(url: str, dst: Path, want: str | None) -> None:\n4517:def fetch_ablate_direction(key: str, models: Path) -> Path | None:",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "/usr/bin/bash: line 1: .venv/Scripts/python.exe: No such file or directory\n/usr/bin/bash: line 1: .venv/Scripts/python.exe: No such file or directory\n2077:def download_dir(models: Path, quant: str) -> Path:\n3924:def curl_drops_auth(curl: str) -> bool:\n3935:def fetch_files(m: dict, shards: list, missing: list, urls: dict) -> None:\n4467:def fetch(url: str, dst: Path, want: str | None) -> None:\n4517:def fetch_ablate_direction(key: str, models: Path) -> Path | None:",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01VmezroPjqNFisD8NXp2SVz",
+            "type": "tool_result",
+            "content": "/usr/bin/bash: line 1: .venv/Scripts/python.exe: No such file or directory\n/usr/bin/bash: line 1: .venv/Scripts/python.exe: No such file or directory\n2077:def download_dir(models: Path, quant: str) -> Path:\n3924:def curl_drops_auth(curl: str) -> bool:\n3935:def fetch_files(m: dict, shards: list, missing: list, urls: dict) -> None:\n4467:def fetch(url: str, dst: Path, want: str | None) -> None:\n4517:def fetch_ablate_direction(key: str, models: Path) -> Path | None:",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "ls .venv/Scripts 2>/dev/null | grep -iE \"^(hf|huggingface|python)\" ; .venv/Scripts/python.exe -c \"import huggingface_hub;print(huggingface_hub.__version__)\" 2>&1 | tail -1; .venv/Scripts/python.exe -c \"import hf_xet;print('xet ok')\" 2>&1|tail -1; grep -nE \"def (download|fetch|curl)\" maya.py | head",
+          "description": "Check venv for hf tools and maya.py downloaders"
+        }
+      }
+    },
+    {
+      "step_id": 152,
+      "timestamp": "2026-11-30T13:45:31.103Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_01JnFkCAkgDRuWTY3RaN59EU",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01JnFkCAkgDRuWTY3RaN59EU",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "sed -n 3935,3990p maya.py",
+            "description": "Read maya.py fetch_files downloader"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01JnFkCAkgDRuWTY3RaN59EU",
+            "content": "def fetch_files(m: dict, shards: list, missing: list, urls: dict) -> None:\n    \"\"\"The missing files with curl, DL_JOBS at a time, each resumed where it stopped and run again whenever its\n    connection drops or stalls - a download stopped half way (a dropped line, Ctrl+C, a restart) loses nothing: the\n    next run continues every file from its size on disk.  One line says how far the model is.  A gated repo's (\"gated\"):\n    the token in an Authorization header, read by curl from a file only the user can read (not on its command line).\"\"\"\n    want = {s: (m.get(\"files\") or {}).get(hf_name(m, s)) for s in shards}\n    auth = None\n    token = hf_token() if m.get(\"gated\") else None\n    queue, running = list(missing), {}\n    try:   # (from here: whatever happens, the finally removes the token's file)\n        if token:\n            import tempfile\n            auth = Path(tempfile.mkdtemp(prefix=\"maya-hf-\")) / \"header\"   # (mkdtemp's folder: the user's alone)\n            fd = os.open(auth, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n            with os.fdopen(fd, \"w\", encoding=\"utf-8\") as f:\n                f.write(f\"Authorization: Bearer {token}\\n\")\n        total = sum(want.values()) if all(want.values()) else m.get(\"download_gb\", 0) * 1e9\n        size = lambda s: s.stat().st_size if s.exists() else 0   # noqa: E731\n        stuck, after, start_size = {s: 0 for s in missing}, {s: 0.0 for s in missing}, {}\n        t0, base, last = time.time(), sum(size(s) for s in shards), 0.0\n        while queue or running:\n            now = time.time()\n            for s in [q for q in queue if after[q] <= now][:max(0, DL_JOBS - len(running))]:\n                queue.remove(s)\n                start_size[s] = size(s)\n                cmd = [\"curl\", \"-sS\", \"-L\", \"--fail\"] + ([\"-H\", f\"@{auth}\"] if auth else []) + CURL_RESUME + \\\n                    [\"-o\", str(s), urls[s]]\n                running[s] = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,\n                                              stderr=subprocess.PIPE)\n            time.sleep(1)\n            for s, p in list(running.items()):\n                rc = p.poll()\n                if rc is None:\n                    continue\n                del running[s]\n                err = (p.communicate()[1] or b\"\").decode(errors=\"replace\").strip().splitlines()\n                have = size(s)\n                if want[s] is not None and have > want[s]:   # (more than the file: its tail is wrong - start it over)\n                    s.unlink()\n                    have = 0\n                if want[s] is None and rc == 0 or want[s] is not None and have == want[s]:\n                    continue\n                stuck[s] = 0 if have > start_size[s] else stuck[s] + 1\n                if stuck[s] >= DL_STUCK:\n                    S.progress()\n                    fail(f\"the download of {s.name} keeps stopping without progress \"\n                         f\"({err[-1] if err else f'curl exit code {rc}'})\",\n                         f\"check the connection, then run {ME} --download-model again: it continues where it stopped\")\n                after[s] = time.time() + min(60, 5 * stuck[s])   # (again at once after progress, slower when stuck)\n                queue.append(s)\n            if time.time() - last > 2 or not (queue or running):\n                last = time.time()\n                have = sum(size(s) for s in shards)\n                rate = (have - base) / max(1e-3, last - t0)\n                eta = (total - have) / rate if rate > 0 and total > have else 0\n                left = f\" · {int(eta // 3600)} h {int(eta % 3600 // 60):02d} min left\" if eta else \"\"\n\n[stdout]\ndef fetch_files(m: dict, shards: list, missing: list, urls: dict) -> None:\n    \"\"\"The missing files with curl, DL_JOBS at a time, each resumed where it stopped and run again whenever its\n    connection drops or stalls - a download stopped half way (a dropped line, Ctrl+C, a restart) loses nothing: the\n    next run continues every file from its size on disk.  One line says how far the model is.  A gated repo's (\"gated\"):\n    the token in an Authorization header, read by curl from a file only the user can read (not on its command line).\"\"\"\n    want = {s: (m.get(\"files\") or {}).get(hf_name(m, s)) for s in shards}\n    auth = None\n    token = hf_token() if m.get(\"gated\") else None\n    queue, running = list(missing), {}\n    try:   # (from here: whatever happens, the finally removes the token's file)\n        if token:\n            import tempfile\n            auth = Path(tempfile.mkdtemp(prefix=\"maya-hf-\")) / \"header\"   # (mkdtemp's folder: the user's alone)\n            fd = os.open(auth, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n            with os.fdopen(fd, \"w\", encoding=\"utf-8\") as f:\n                f.write(f\"Authorization: Bearer {token}\\n\")\n        total = sum(want.values()) if all(want.values()) else m.get(\"download_gb\", 0) * 1e9\n        size = lambda s: s.stat().st_size if s.exists() else 0   # noqa: E731\n        stuck, after, start_size = {s: 0 for s in missing}, {s: 0.0 for s in missing}, {}\n        t0, base, last = time.time(), sum(size(s) for s in shards), 0.0\n        while queue or running:\n            now = time.time()\n            for s in [q for q in queue if after[q] <= now][:max(0, DL_JOBS - len(running))]:\n                queue.remove(s)\n                start_size[s] = size(s)\n                cmd = [\"curl\", \"-sS\", \"-L\", \"--fail\"] + ([\"-H\", f\"@{auth}\"] if auth else []) + CURL_RESUME + \\\n                    [\"-o\", str(s), urls[s]]\n                running[s] = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,\n                                              stderr=subprocess.PIPE)\n            time.sleep(1)\n            for s, p in list(running.items()):\n                rc = p.poll()\n                if rc is None:\n                    continue\n                del running[s]\n                err = (p.communicate()[1] or b\"\").decode(errors=\"replace\").strip().splitlines()\n                have = size(s)\n                if want[s] is not None and have > want[s]:   # (more than the file: its tail is wrong - start it over)\n                    s.unlink()\n                    have = 0\n                if want[s] is None and rc == 0 or want[s] is not None and have == want[s]:\n                    continue\n                stuck[s] = 0 if have > start_size[s] else stuck[s] + 1\n                if stuck[s] >= DL_STUCK:\n                    S.progress()\n                    fail(f\"the download of {s.name} keeps stopping without progress \"\n                         f\"({err[-1] if err else f'curl exit code {rc}'})\",\n                         f\"check the connection, then run {ME} --download-model again: it continues where it stopped\")\n                after[s] = time.time() + min(60, 5 * stuck[s])   # (again at once after progress, slower when stuck)\n                queue.append(s)\n            if time.time() - last > 2 or not (queue or running):\n                last = time.time()\n                have = sum(size(s) for s in shards)\n                rate = (have - base) / max(1e-3, last - t0)\n                eta = (total - have) / rate if rate > 0 and total > have else 0\n                left = f\" · {int(eta // 3600)} h {int(eta % 3600 // 60):02d} min left\" if eta else \"\"\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 214060,
+        "completion_tokens": 110,
+        "cached_tokens": 214058,
+        "extra": {
+          "cache_creation_input_tokens": 583,
+          "cache_read_input_tokens": 214058,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 583,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 110,
+              "cache_read_input_tokens": 214058,
+              "cache_creation_input_tokens": 583,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 583
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "def fetch_files(m: dict, shards: list, missing: list, urls: dict) -> None:\n    \"\"\"The missing files with curl, DL_JOBS at a time, each resumed where it stopped and run again whenever its\n    connection drops or stalls - a download stopped half way (a dropped line, Ctrl+C, a restart) loses nothing: the\n    next run continues every file from its size on disk.  One line says how far the model is.  A gated repo's (\"gated\"):\n    the token in an Authorization header, read by curl from a file only the user can read (not on its command line).\"\"\"\n    want = {s: (m.get(\"files\") or {}).get(hf_name(m, s)) for s in shards}\n    auth = None\n    token = hf_token() if m.get(\"gated\") else None\n    queue, running = list(missing), {}\n    try:   # (from here: whatever happens, the finally removes the token's file)\n        if token:\n            import tempfile\n            auth = Path(tempfile.mkdtemp(prefix=\"maya-hf-\")) / \"header\"   # (mkdtemp's folder: the user's alone)\n            fd = os.open(auth, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n            with os.fdopen(fd, \"w\", encoding=\"utf-8\") as f:\n                f.write(f\"Authorization: Bearer {token}\\n\")\n        total = sum(want.values()) if all(want.values()) else m.get(\"download_gb\", 0) * 1e9\n        size = lambda s: s.stat().st_size if s.exists() else 0   # noqa: E731\n        stuck, after, start_size = {s: 0 for s in missing}, {s: 0.0 for s in missing}, {}\n        t0, base, last = time.time(), sum(size(s) for s in shards), 0.0\n        while queue or running:\n            now = time.time()\n            for s in [q for q in queue if after[q] <= now][:max(0, DL_JOBS - len(running))]:\n                queue.remove(s)\n                start_size[s] = size(s)\n                cmd = [\"curl\", \"-sS\", \"-L\", \"--fail\"] + ([\"-H\", f\"@{auth}\"] if auth else []) + CURL_RESUME + \\\n                    [\"-o\", str(s), urls[s]]\n                running[s] = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,\n                                              stderr=subprocess.PIPE)\n            time.sleep(1)\n            for s, p in list(running.items()):\n                rc = p.poll()\n                if rc is None:\n                    continue\n                del running[s]\n                err = (p.communicate()[1] or b\"\").decode(errors=\"replace\").strip().splitlines()\n                have = size(s)\n                if want[s] is not None and have > want[s]:   # (more than the file: its tail is wrong - start it over)\n                    s.unlink()\n                    have = 0\n                if want[s] is None and rc == 0 or want[s] is not None and have == want[s]:\n                    continue\n                stuck[s] = 0 if have > start_size[s] else stuck[s] + 1\n                if stuck[s] >= DL_STUCK:\n                    S.progress()\n                    fail(f\"the download of {s.name} keeps stopping without progress \"\n                         f\"({err[-1] if err else f'curl exit code {rc}'})\",\n                         f\"check the connection, then run {ME} --download-model again: it continues where it stopped\")\n                after[s] = time.time() + min(60, 5 * stuck[s])   # (again at once after progress, slower when stuck)\n                queue.append(s)\n            if time.time() - last > 2 or not (queue or running):\n                last = time.time()\n                have = sum(size(s) for s in shards)\n                rate = (have - base) / max(1e-3, last - t0)\n                eta = (total - have) / rate if rate > 0 and total > have else 0\n                left = f\" · {int(eta // 3600)} h {int(eta % 3600 // 60):02d} min left\" if eta else \"\"",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01JnFkCAkgDRuWTY3RaN59EU",
+            "type": "tool_result",
+            "content": "def fetch_files(m: dict, shards: list, missing: list, urls: dict) -> None:\n    \"\"\"The missing files with curl, DL_JOBS at a time, each resumed where it stopped and run again whenever its\n    connection drops or stalls - a download stopped half way (a dropped line, Ctrl+C, a restart) loses nothing: the\n    next run continues every file from its size on disk.  One line says how far the model is.  A gated repo's (\"gated\"):\n    the token in an Authorization header, read by curl from a file only the user can read (not on its command line).\"\"\"\n    want = {s: (m.get(\"files\") or {}).get(hf_name(m, s)) for s in shards}\n    auth = None\n    token = hf_token() if m.get(\"gated\") else None\n    queue, running = list(missing), {}\n    try:   # (from here: whatever happens, the finally removes the token's file)\n        if token:\n            import tempfile\n            auth = Path(tempfile.mkdtemp(prefix=\"maya-hf-\")) / \"header\"   # (mkdtemp's folder: the user's alone)\n            fd = os.open(auth, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n            with os.fdopen(fd, \"w\", encoding=\"utf-8\") as f:\n                f.write(f\"Authorization: Bearer {token}\\n\")\n        total = sum(want.values()) if all(want.values()) else m.get(\"download_gb\", 0) * 1e9\n        size = lambda s: s.stat().st_size if s.exists() else 0   # noqa: E731\n        stuck, after, start_size = {s: 0 for s in missing}, {s: 0.0 for s in missing}, {}\n        t0, base, last = time.time(), sum(size(s) for s in shards), 0.0\n        while queue or running:\n            now = time.time()\n            for s in [q for q in queue if after[q] <= now][:max(0, DL_JOBS - len(running))]:\n                queue.remove(s)\n                start_size[s] = size(s)\n                cmd = [\"curl\", \"-sS\", \"-L\", \"--fail\"] + ([\"-H\", f\"@{auth}\"] if auth else []) + CURL_RESUME + \\\n                    [\"-o\", str(s), urls[s]]\n                running[s] = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,\n                                              stderr=subprocess.PIPE)\n            time.sleep(1)\n            for s, p in list(running.items()):\n                rc = p.poll()\n                if rc is None:\n                    continue\n                del running[s]\n                err = (p.communicate()[1] or b\"\").decode(errors=\"replace\").strip().splitlines()\n                have = size(s)\n                if want[s] is not None and have > want[s]:   # (more than the file: its tail is wrong - start it over)\n                    s.unlink()\n                    have = 0\n                if want[s] is None and rc == 0 or want[s] is not None and have == want[s]:\n                    continue\n                stuck[s] = 0 if have > start_size[s] else stuck[s] + 1\n                if stuck[s] >= DL_STUCK:\n                    S.progress()\n                    fail(f\"the download of {s.name} keeps stopping without progress \"\n                         f\"({err[-1] if err else f'curl exit code {rc}'})\",\n                         f\"check the connection, then run {ME} --download-model again: it continues where it stopped\")\n                after[s] = time.time() + min(60, 5 * stuck[s])   # (again at once after progress, slower when stuck)\n                queue.append(s)\n            if time.time() - last > 2 or not (queue or running):\n                last = time.time()\n                have = sum(size(s) for s in shards)\n                rate = (have - base) / max(1e-3, last - t0)\n                eta = (total - have) / rate if rate > 0 and total > have else 0\n                left = f\" · {int(eta // 3600)} h {int(eta % 3600 // 60):02d} min left\" if eta else \"\"",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "def fetch_files(m: dict, shards: list, missing: list, urls: dict) -> None:\n    \"\"\"The missing files with curl, DL_JOBS at a time, each resumed where it stopped and run again whenever its\n    connection drops or stalls - a download stopped half way (a dropped line, Ctrl+C, a restart) loses nothing: the\n    next run continues every file from its size on disk.  One line says how far the model is.  A gated repo's (\"gated\"):\n    the token in an Authorization header, read by curl from a file only the user can read (not on its command line).\"\"\"\n    want = {s: (m.get(\"files\") or {}).get(hf_name(m, s)) for s in shards}\n    auth = None\n    token = hf_token() if m.get(\"gated\") else None\n    queue, running = list(missing), {}\n    try:   # (from here: whatever happens, the finally removes the token's file)\n        if token:\n            import tempfile\n            auth = Path(tempfile.mkdtemp(prefix=\"maya-hf-\")) / \"header\"   # (mkdtemp's folder: the user's alone)\n            fd = os.open(auth, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n            with os.fdopen(fd, \"w\", encoding=\"utf-8\") as f:\n                f.write(f\"Authorization: Bearer {token}\\n\")\n        total = sum(want.values()) if all(want.values()) else m.get(\"download_gb\", 0) * 1e9\n        size = lambda s: s.stat().st_size if s.exists() else 0   # noqa: E731\n        stuck, after, start_size = {s: 0 for s in missing}, {s: 0.0 for s in missing}, {}\n        t0, base, last = time.time(), sum(size(s) for s in shards), 0.0\n        while queue or running:\n            now = time.time()\n            for s in [q for q in queue if after[q] <= now][:max(0, DL_JOBS - len(running))]:\n                queue.remove(s)\n                start_size[s] = size(s)\n                cmd = [\"curl\", \"-sS\", \"-L\", \"--fail\"] + ([\"-H\", f\"@{auth}\"] if auth else []) + CURL_RESUME + \\\n                    [\"-o\", str(s), urls[s]]\n                running[s] = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,\n                                              stderr=subprocess.PIPE)\n            time.sleep(1)\n            for s, p in list(running.items()):\n                rc = p.poll()\n                if rc is None:\n                    continue\n                del running[s]\n                err = (p.communicate()[1] or b\"\").decode(errors=\"replace\").strip().splitlines()\n                have = size(s)\n                if want[s] is not None and have > want[s]:   # (more than the file: its tail is wrong - start it over)\n                    s.unlink()\n                    have = 0\n                if want[s] is None and rc == 0 or want[s] is not None and have == want[s]:\n                    continue\n                stuck[s] = 0 if have > start_size[s] else stuck[s] + 1\n                if stuck[s] >= DL_STUCK:\n                    S.progress()\n                    fail(f\"the download of {s.name} keeps stopping without progress \"\n                         f\"({err[-1] if err else f'curl exit code {rc}'})\",\n                         f\"check the connection, then run {ME} --download-model again: it continues where it stopped\")\n                after[s] = time.time() + min(60, 5 * stuck[s])   # (again at once after progress, slower when stuck)\n                queue.append(s)\n            if time.time() - last > 2 or not (queue or running):\n                last = time.time()\n                have = sum(size(s) for s in shards)\n                rate = (have - base) / max(1e-3, last - t0)\n                eta = (total - have) / rate if rate > 0 and total > have else 0\n                left = f\" · {int(eta // 3600)} h {int(eta % 3600 // 60):02d} min left\" if eta else \"\"",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01JnFkCAkgDRuWTY3RaN59EU",
+            "type": "tool_result",
+            "content": "def fetch_files(m: dict, shards: list, missing: list, urls: dict) -> None:\n    \"\"\"The missing files with curl, DL_JOBS at a time, each resumed where it stopped and run again whenever its\n    connection drops or stalls - a download stopped half way (a dropped line, Ctrl+C, a restart) loses nothing: the\n    next run continues every file from its size on disk.  One line says how far the model is.  A gated repo's (\"gated\"):\n    the token in an Authorization header, read by curl from a file only the user can read (not on its command line).\"\"\"\n    want = {s: (m.get(\"files\") or {}).get(hf_name(m, s)) for s in shards}\n    auth = None\n    token = hf_token() if m.get(\"gated\") else None\n    queue, running = list(missing), {}\n    try:   # (from here: whatever happens, the finally removes the token's file)\n        if token:\n            import tempfile\n            auth = Path(tempfile.mkdtemp(prefix=\"maya-hf-\")) / \"header\"   # (mkdtemp's folder: the user's alone)\n            fd = os.open(auth, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n            with os.fdopen(fd, \"w\", encoding=\"utf-8\") as f:\n                f.write(f\"Authorization: Bearer {token}\\n\")\n        total = sum(want.values()) if all(want.values()) else m.get(\"download_gb\", 0) * 1e9\n        size = lambda s: s.stat().st_size if s.exists() else 0   # noqa: E731\n        stuck, after, start_size = {s: 0 for s in missing}, {s: 0.0 for s in missing}, {}\n        t0, base, last = time.time(), sum(size(s) for s in shards), 0.0\n        while queue or running:\n            now = time.time()\n            for s in [q for q in queue if after[q] <= now][:max(0, DL_JOBS - len(running))]:\n                queue.remove(s)\n                start_size[s] = size(s)\n                cmd = [\"curl\", \"-sS\", \"-L\", \"--fail\"] + ([\"-H\", f\"@{auth}\"] if auth else []) + CURL_RESUME + \\\n                    [\"-o\", str(s), urls[s]]\n                running[s] = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,\n                                              stderr=subprocess.PIPE)\n            time.sleep(1)\n            for s, p in list(running.items()):\n                rc = p.poll()\n                if rc is None:\n                    continue\n                del running[s]\n                err = (p.communicate()[1] or b\"\").decode(errors=\"replace\").strip().splitlines()\n                have = size(s)\n                if want[s] is not None and have > want[s]:   # (more than the file: its tail is wrong - start it over)\n                    s.unlink()\n                    have = 0\n                if want[s] is None and rc == 0 or want[s] is not None and have == want[s]:\n                    continue\n                stuck[s] = 0 if have > start_size[s] else stuck[s] + 1\n                if stuck[s] >= DL_STUCK:\n                    S.progress()\n                    fail(f\"the download of {s.name} keeps stopping without progress \"\n                         f\"({err[-1] if err else f'curl exit code {rc}'})\",\n                         f\"check the connection, then run {ME} --download-model again: it continues where it stopped\")\n                after[s] = time.time() + min(60, 5 * stuck[s])   # (again at once after progress, slower when stuck)\n                queue.append(s)\n            if time.time() - last > 2 or not (queue or running):\n                last = time.time()\n                have = sum(size(s) for s in shards)\n                rate = (have - base) / max(1e-3, last - t0)\n                eta = (total - have) / rate if rate > 0 and total > have else 0\n                left = f\" · {int(eta // 3600)} h {int(eta % 3600 // 60):02d} min left\" if eta else \"\"",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "sed -n 3935,3990p maya.py",
+          "description": "Read maya.py fetch_files downloader"
+        }
+      }
+    },
+    {
+      "step_id": 153,
+      "timestamp": "2026-11-30T13:45:37.586Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 214643,
+        "completion_tokens": 791,
+        "cached_tokens": 214641,
+        "extra": {
+          "cache_creation_input_tokens": 1458,
+          "cache_read_input_tokens": 214641,
+          "output_tokens_details": {
+            "thinking_tokens": 265
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1458,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 791,
+              "cache_read_input_tokens": 214641,
+              "cache_creation_input_tokens": 1458,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1458
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 154,
+      "timestamp": "2026-11-30T13:45:37.589Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "reasoning_content": "`maya.py` uses curl for parallel, resumable downloads, so I'll time the 0.97 GB mmproj file with that same approach, skipping a re-download since it's already in the repo.",
+      "metrics": {
+        "prompt_tokens": 214643,
+        "completion_tokens": 791,
+        "cached_tokens": 214641,
+        "extra": {
+          "cache_creation_input_tokens": 1458,
+          "cache_read_input_tokens": 214641,
+          "output_tokens_details": {
+            "thinking_tokens": 265
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1458,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 791,
+              "cache_read_input_tokens": 214641,
+              "cache_creation_input_tokens": 1458,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1458
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 155,
+      "timestamp": "2026-11-30T13:45:39.579Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_012xYaPsqC8voXJNmW1sNuqw",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_012xYaPsqC8voXJNmW1sNuqw",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "grep -nE \"^DL_JOBS|^CURL_RESUME|^DL_STUCK\" maya.py; D=models/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF; mkdir -p $D && curl -sS -L --fail -C - -o $D/DeepSeek-V4.1-Flash-mmproj-BF16.gguf -w \"bytes=%{size_download} time=%{time_total}s speed=%{speed_download}B/s\\n\" \"https://huggingface.co/Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/resolve/main/DeepSeek-V4.1-Flash-mmproj-BF16.gguf\"; ls -l $D",
+            "description": "Time downloading the 0.97 GB mmproj file with curl",
+            "timeout": 600000
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_012xYaPsqC8voXJNmW1sNuqw",
+            "content": "3919:CURL_RESUME = [\"-C\", \"-\", \"--speed-limit\", \"1024\", \"--speed-time\", \"60\", \"--connect-timeout\", \"30\"]\n3920:DL_JOBS = 4         # files fetched at once (Hugging Face sends several streams faster than one)\n3921:DL_STUCK = 30       # runs of curl in a row that add nothing to a file before the setup gives up on it\nbytes=972228704 time=85.706547s speed=11343692B/s\r\ntotal 949504\n-rw-r--r-- 1 Wei Lu 197121 972228704 Nov 30  2026 DeepSeek-V4.1-Flash-mmproj-BF16.gguf\n\n[stdout]\n3919:CURL_RESUME = [\"-C\", \"-\", \"--speed-limit\", \"1024\", \"--speed-time\", \"60\", \"--connect-timeout\", \"30\"]\n3920:DL_JOBS = 4         # files fetched at once (Hugging Face sends several streams faster than one)\n3921:DL_STUCK = 30       # runs of curl in a row that add nothing to a file before the setup gives up on it\nbytes=972228704 time=85.706547s speed=11343692B/s\r\ntotal 949504\n-rw-r--r-- 1 Wei Lu 197121 972228704 Nov 30  2026 DeepSeek-V4.1-Flash-mmproj-BF16.gguf\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 214643,
+        "completion_tokens": 791,
+        "cached_tokens": 214641,
+        "extra": {
+          "cache_creation_input_tokens": 1458,
+          "cache_read_input_tokens": 214641,
+          "output_tokens_details": {
+            "thinking_tokens": 265
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1458,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 791,
+              "cache_read_input_tokens": 214641,
+              "cache_creation_input_tokens": 1458,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1458
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "3919:CURL_RESUME = [\"-C\", \"-\", \"--speed-limit\", \"1024\", \"--speed-time\", \"60\", \"--connect-timeout\", \"30\"]\n3920:DL_JOBS = 4         # files fetched at once (Hugging Face sends several streams faster than one)\n3921:DL_STUCK = 30       # runs of curl in a row that add nothing to a file before the setup gives up on it\nbytes=972228704 time=85.706547s speed=11343692B/s\r\ntotal 949504\n-rw-r--r-- 1 Wei Lu 197121 972228704 Nov 30  2026 DeepSeek-V4.1-Flash-mmproj-BF16.gguf",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_012xYaPsqC8voXJNmW1sNuqw",
+            "type": "tool_result",
+            "content": "3919:CURL_RESUME = [\"-C\", \"-\", \"--speed-limit\", \"1024\", \"--speed-time\", \"60\", \"--connect-timeout\", \"30\"]\n3920:DL_JOBS = 4         # files fetched at once (Hugging Face sends several streams faster than one)\n3921:DL_STUCK = 30       # runs of curl in a row that add nothing to a file before the setup gives up on it\nbytes=972228704 time=85.706547s speed=11343692B/s\r\ntotal 949504\n-rw-r--r-- 1 Wei Lu 197121 972228704 Nov 30  2026 DeepSeek-V4.1-Flash-mmproj-BF16.gguf",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "3919:CURL_RESUME = [\"-C\", \"-\", \"--speed-limit\", \"1024\", \"--speed-time\", \"60\", \"--connect-timeout\", \"30\"]\n3920:DL_JOBS = 4         # files fetched at once (Hugging Face sends several streams faster than one)\n3921:DL_STUCK = 30       # runs of curl in a row that add nothing to a file before the setup gives up on it\nbytes=972228704 time=85.706547s speed=11343692B/s\r\ntotal 949504\n-rw-r--r-- 1 Wei Lu 197121 972228704 Nov 30  2026 DeepSeek-V4.1-Flash-mmproj-BF16.gguf",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_012xYaPsqC8voXJNmW1sNuqw",
+            "type": "tool_result",
+            "content": "3919:CURL_RESUME = [\"-C\", \"-\", \"--speed-limit\", \"1024\", \"--speed-time\", \"60\", \"--connect-timeout\", \"30\"]\n3920:DL_JOBS = 4         # files fetched at once (Hugging Face sends several streams faster than one)\n3921:DL_STUCK = 30       # runs of curl in a row that add nothing to a file before the setup gives up on it\nbytes=972228704 time=85.706547s speed=11343692B/s\r\ntotal 949504\n-rw-r--r-- 1 Wei Lu 197121 972228704 Nov 30  2026 DeepSeek-V4.1-Flash-mmproj-BF16.gguf",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "grep -nE \"^DL_JOBS|^CURL_RESUME|^DL_STUCK\" maya.py; D=models/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF; mkdir -p $D && curl -sS -L --fail -C - -o $D/DeepSeek-V4.1-Flash-mmproj-BF16.gguf -w \"bytes=%{size_download} time=%{time_total}s speed=%{speed_download}B/s\\n\" \"https://huggingface.co/Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/resolve/main/DeepSeek-V4.1-Flash-mmproj-BF16.gguf\"; ls -l $D",
+          "description": "Time downloading the 0.97 GB mmproj file with curl",
+          "timeout": 600000
+        }
+      }
+    },
+    {
+      "step_id": 156,
+      "timestamp": "2026-11-30T13:47:12.919Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 216101,
+        "completion_tokens": 1250,
+        "cached_tokens": 216099,
+        "extra": {
+          "cache_creation_input_tokens": 1025,
+          "cache_read_input_tokens": 216099,
+          "output_tokens_details": {
+            "thinking_tokens": 220
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1025,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1250,
+              "cache_read_input_tokens": 216099,
+              "cache_creation_input_tokens": 1025,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1025
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 157,
+      "timestamp": "2026-11-30T13:47:12.921Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "reasoning_content": "One stream ran at 11.3 MB/s, which would take about 11.8 hours for the full 482 GB repo. I'm now testing 4 parallel streams on vision.bin and checking sha256 for both files.",
+      "metrics": {
+        "prompt_tokens": 216101,
+        "completion_tokens": 1250,
+        "cached_tokens": 216099,
+        "extra": {
+          "cache_creation_input_tokens": 1025,
+          "cache_read_input_tokens": 216099,
+          "output_tokens_details": {
+            "thinking_tokens": 220
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1025,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1250,
+              "cache_read_input_tokens": 216099,
+              "cache_creation_input_tokens": 1025,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1025
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 158,
+      "timestamp": "2026-11-30T13:47:18.106Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_01HovEjkvyMvki2Y8DfqSJaW",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01HovEjkvyMvki2Y8DfqSJaW",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "D=models/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF; U=\"https://huggingface.co/Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/resolve/main/vision.bin\"; S=$(python -c \"\nimport json;print([x['size'] for x in json.load(open('models/ds-uncensored/meta/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/_tree.json')) if x['path']=='vision.bin'][0])\"); Q=$((S/4)); t0=$(date +%s.%N); for i in 0 1 2 3; do a=$((i*Q)); b=$(( i==3 ? S-1 : (i+1)*Q-1 )); curl -sS -L --fail -r $a-$b -o $D/vision.bin.part$i \"$U\" & done; wait; t1=$(date +%s.%N); cat $D/vision.bin.part{0,1,2,3} > $D/vision.bin && rm $D/vision.bin.part*; python -c \"print('4 streams: %d bytes in %.1fs = %.1f MB/s'%($S,$t1-$t0,$S/($t1-$t0)/1e6))\"; python -c \"\nimport json,hashlib\nt={x['path']:(x.get('lfs') or {}).get('oid') for x in json.load(open('models/ds-uncensored/meta/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/_tree.json'))}\nfor f in ['vision.bin','DeepSeek-V4.1-Flash-mmproj-BF16.gguf']:\n  h=hashlib.sha256()\n  with open('$D/'+f,'rb') as fh:\n    for c in iter(lambda:fh.read(1<<24),b''): h.update(c)\n  print(f, 'sha256 OK' if h.hexdigest()==t[f] else 'MISMATCH')\n\"",
+            "description": "Test 4 parallel streams on vision.bin and verify hashes",
+            "timeout": 600000
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01HovEjkvyMvki2Y8DfqSJaW",
+            "content": "4 streams: 970536960 bytes in 86.7s = 11.2 MB/s\r\nvision.bin sha256 OK\r\nDeepSeek-V4.1-Flash-mmproj-BF16.gguf sha256 OK\n\n[stdout]\n4 streams: 970536960 bytes in 86.7s = 11.2 MB/s\r\nvision.bin sha256 OK\r\nDeepSeek-V4.1-Flash-mmproj-BF16.gguf sha256 OK\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 216101,
+        "completion_tokens": 1250,
+        "cached_tokens": 216099,
+        "extra": {
+          "cache_creation_input_tokens": 1025,
+          "cache_read_input_tokens": 216099,
+          "output_tokens_details": {
+            "thinking_tokens": 220
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1025,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1250,
+              "cache_read_input_tokens": 216099,
+              "cache_creation_input_tokens": 1025,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1025
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "4 streams: 970536960 bytes in 86.7s = 11.2 MB/s\r\nvision.bin sha256 OK\r\nDeepSeek-V4.1-Flash-mmproj-BF16.gguf sha256 OK",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01HovEjkvyMvki2Y8DfqSJaW",
+            "type": "tool_result",
+            "content": "4 streams: 970536960 bytes in 86.7s = 11.2 MB/s\r\nvision.bin sha256 OK\r\nDeepSeek-V4.1-Flash-mmproj-BF16.gguf sha256 OK",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "4 streams: 970536960 bytes in 86.7s = 11.2 MB/s\r\nvision.bin sha256 OK\r\nDeepSeek-V4.1-Flash-mmproj-BF16.gguf sha256 OK",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01HovEjkvyMvki2Y8DfqSJaW",
+            "type": "tool_result",
+            "content": "4 streams: 970536960 bytes in 86.7s = 11.2 MB/s\r\nvision.bin sha256 OK\r\nDeepSeek-V4.1-Flash-mmproj-BF16.gguf sha256 OK",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "D=models/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF; U=\"https://huggingface.co/Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/resolve/main/vision.bin\"; S=$(python -c \"\nimport json;print([x['size'] for x in json.load(open('models/ds-uncensored/meta/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/_tree.json')) if x['path']=='vision.bin'][0])\"); Q=$((S/4)); t0=$(date +%s.%N); for i in 0 1 2 3; do a=$((i*Q)); b=$(( i==3 ? S-1 : (i+1)*Q-1 )); curl -sS -L --fail -r $a-$b -o $D/vision.bin.part$i \"$U\" & done; wait; t1=$(date +%s.%N); cat $D/vision.bin.part{0,1,2,3} > $D/vision.bin && rm $D/vision.bin.part*; python -c \"print('4 streams: %d bytes in %.1fs = %.1f MB/s'%($S,$t1-$t0,$S/($t1-$t0)/1e6))\"; python -c \"\nimport json,hashlib\nt={x['path']:(x.get('lfs') or {}).get('oid') for x in json.load(open('models/ds-uncensored/meta/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/_tree.json'))}\nfor f in ['vision.bin','DeepSeek-V4.1-Flash-mmproj-BF16.gguf']:\n  h=hashlib.sha256()\n  with open('$D/'+f,'rb') as fh:\n    for c in iter(lambda:fh.read(1<<24),b''): h.update(c)\n  print(f, 'sha256 OK' if h.hexdigest()==t[f] else 'MISMATCH')\n\"",
+          "description": "Test 4 parallel streams on vision.bin and verify hashes",
+          "timeout": 600000
+        }
+      }
+    },
+    {
+      "step_id": 159,
+      "timestamp": "2026-11-30T13:49:15.333Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 217126,
+        "completion_tokens": 3778,
+        "cached_tokens": 217124,
+        "extra": {
+          "cache_creation_input_tokens": 1331,
+          "cache_read_input_tokens": 217124,
+          "output_tokens_details": {
+            "thinking_tokens": 546
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1331,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 3778,
+              "cache_read_input_tokens": 217124,
+              "cache_creation_input_tokens": 1331,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1331
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 160,
+      "timestamp": "2026-11-30T13:49:15.336Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "reasoning_content": "Four parallel streams gave no speedup either (11.2 MB/s), so your connection (about 90 Mbit/s) is the bottleneck, and the full 480 GB download will take roughly 11.8 hours. I'm adding this comparison to the doc and starting the download in the background, which will verify each file's size and sha256 when done.",
+      "metrics": {
+        "prompt_tokens": 217126,
+        "completion_tokens": 3778,
+        "cached_tokens": 217124,
+        "extra": {
+          "cache_creation_input_tokens": 1331,
+          "cache_read_input_tokens": 217124,
+          "output_tokens_details": {
+            "thinking_tokens": 546
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1331,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 3778,
+              "cache_read_input_tokens": 217124,
+              "cache_creation_input_tokens": 1331,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1331
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 161,
+      "timestamp": "2026-11-30T13:49:27.883Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Edit toolu_01LM2jfRFHmrafdUTWeVNmVe",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01LM2jfRFHmrafdUTWeVNmVe",
+          "function_name": "Edit",
+          "arguments": {
+            "replace_all": false,
+            "file_path": "E:\\work\\AI\\project-maya\\docs\\DS-uncensored.md",
+            "old_string": "## 局限\n",
+            "new_string": "## 对比:Adolphsson Q4_K-IQ4_XS vs AtomicChat GSQ-RCO IQ2_XXS\n\n精度和大小由文件头算出;效果数字来自两边作者的模型卡,测试集、样本数和运行环境都不同,只能当参考,不能直接比。\n\n### 精度与大小\n\n| 部分 | Adolphsson Q4_K-IQ4_XS | AtomicChat IQ2_XXS |\n|---|---|---|\n| 路由专家 | gate/up Q4_K 4.5 bpw,down IQ4_XS 4.25 bpw,**300 GB** | 按层混合 IQ1_M / IQ2_XXS / IQ2_XS,约 1.9–2.0 bpw,**132 GB**(GSQ 学习舍入 + imatrix) |\n| 注意力 | Q8_0,8.5 bpw | 约 5.8 bpw(Q5_K / Q8_0) |\n| 共享专家 | Q8_0,8.5 bpw | Q5_K,5.5 bpw |\n| embedding / 输出头 | BF16(模型卡写输出头是 Q6_K,文件头显示 BF16) | Q5_K |\n| Engram 表 | 自带 Q6_K,161 GB | **不带**(ISTA 的 IQ4_NL 110 GB,或 Maya 的 Q6_K 161 GB) |\n| 合计 | 472.6 GB | 138.2 GB + Engram 表 |\n\n### 去限制方法\n\n- **Adolphsson**:基于 dealignai \"CRACK\" 的 FP8 版本,在权重层面做 abliteration,细节没公开;作者从\n  FP8 转 Q8_0 再转 4-bit。dealignai 提醒过低比特量化后拒答可能回来,Adolphsson 实测后说保持住了。\n- **AtomicChat**:只从三类张量(`attn_output_b`、`ffn_down_shexp`、`engram_wkv`)里投影掉一个拒答方向\n  (强度 2.0);路由专家逐字节保留 ISTA 的原版。改动更小,也更容易核查。\n\n### 作者自报的测量\n\n| | Adolphsson(作者自己的环境:Maya,2×3090) | AtomicChat IQ2_XXS(在 Strata 上跑) |\n|---|---|---|\n| MMLU | 83.0%(1000 题) | 82.8%(500 题) |\n| 其他 | GSM8K 92.5% | GPQA-Diamond 83.3%、AIME25 80%(与未改版相同) |\n| 去限制 | HarmBench-320:98% 服从 | JailbreakBench 拒答 0%、XSTest 误拒 0%、与未改版的 KL 0.0225 |\n| 速度 | 短提示 33.3 tok/s;860K 上下文 26.3 tok/s;prefill 825 tok/s | 没有 Maya 下的测量 |\n\nMMLU 几乎一样,说明 GSQ 的 2-bit 专家保住了不少质量。但 2-bit 和 4.5-bit 的差距通常更多体现在长推理、\n代码和冷门知识上,两边都没在同等条件下测过这些。\n\n### 在 Maya 里跑的影响(估算,未实测)\n\n- **内存**:Adolphsson 不含 Engram 表的权重约 311 GB,作者建议约 256 GB 内存加 GPU;AtomicChat 约\n  138 GB,128 GB 内存加一张 24 GB 卡就能放下。两者的 Engram 表都按需从 SSD 读,不占内存。\n- **速度**:单个路由专家 Adolphsson 约 19.5 MB,AtomicChat 约 8.6 MB。每个 token 读的专家数据少约\n  2.3 倍,显存也能多放约 2.3 倍的专家,所以 AtomicChat 解码应明显更快,专家溢出到内存或 SSD 时更明显。\n- **附带文件**:Adolphsson 带 Maya 的视觉文件和 DSpark 草稿模型(作者说草稿模型没有帮助);\n  AtomicChat 仓库不带 Engram 表,也不带视觉文件。\n\n### 怎么选\n\n- 内存加显存约 320 GB 以上、最看重质量余量:Adolphsson。它专为 Maya 制作,也有实测速度。\n- 128–192 GB:AtomicChat IQ2_XXS。放得下、更快,改动更小,有文档和基准测试。\n- 两个都放得下的话,用同一组自己的提示词各跑一遍,比两边作者的数字更可靠。\n\n## 局限\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01LM2jfRFHmrafdUTWeVNmVe",
+            "content": "The file E:\\work\\AI\\project-maya\\docs\\DS-uncensored.md has been updated successfully. (file state is current in your context — no need to Read it back)\n\n[metadata] {\"filePath\": \"E:\\\\work\\\\AI\\\\project-maya\\\\docs\\\\DS-uncensored.md\", \"oldString\": \"## 局限\\n\", \"newString\": \"## 对比:Adolphsson Q4_K-IQ4_XS vs AtomicChat GSQ-RCO IQ2_XXS\\n\\n精度和大小由文件头算出;效果数字来自两边作者的模型卡,测试集、样本数和运行环境都不同,只能当参考,不能直接比。\\n\\n### 精度与大小\\n\\n| 部分 | Adolphsson Q4_K-IQ4_XS | AtomicChat IQ2_XXS |\\n|---|---|---|\\n| 路由专家 | gate/up Q4_K 4.5 bpw,down IQ4_XS 4.25 bpw,**300 GB** | 按层混合 IQ1_M / IQ2_XXS / IQ2_XS,约 1.9–2.0 bpw,**132 GB**(GSQ 学习舍入 + imatrix) |\\n| 注意力 | Q8_0,8.5 bpw | 约 5.8 bpw(Q5_K / Q8_0) |\\n| 共享专家 | Q8_0,8.5 bpw | Q5_K,5.5 bpw |\\n| embedding / 输出头 | BF16(模型卡写输出头是 Q6_K,文件头显示 BF16) | Q5_K |\\n| Engram 表 | 自带 Q6_K,161 GB | **不带**(ISTA 的 IQ4_NL 110 GB,或 Maya 的 Q6_K 161 GB) |\\n| 合计 | 472.6 GB | 138.2 GB + Engram 表 |\\n\\n### 去限制方法\\n\\n- **Adolphsson**:基于 dealignai \\\"CRACK\\\" 的 FP8 版本,在权重层面做 abliteration,细节没公开;作者从\\n  FP8 转 Q8_0 再转 4-bit。dealignai 提醒过低比特量化后拒答可能回来,Adolphsson 实测后说保持住了。\\n- **AtomicChat**:只从三类张量(`attn_output_b`、`ffn_down_shexp`、`engram_wkv`)里投影掉一个拒答方向\\n  (强度 2.0);路由专家逐字节保留 ISTA 的原版。改动更小,也更容易核查。\\n\\n### 作者自报的测量\\n\\n| | Adolphsson(作者自己的环境:Maya,2×3090) | AtomicChat IQ2_XXS(在 Strata 上跑) |\\n|---|---|---|\\n| MMLU | 83.0%(1000 题) | 82.8%(500 题) |\\n| 其他 | GSM8K 92.5% | GPQA-Diamond 83.3%、AIME25 80%(与未改版相同) |\\n| 去限制 | HarmBench-320:98% 服从 | JailbreakBench 拒答 0%、XSTest 误拒 0%、与未改版的 KL 0.0225 |\\n| 速度 | 短提示 33.3 tok/s;860K 上下文 26.3 tok/s;prefill 825 tok/s | 没有 Maya 下的测量 |\\n\\nMMLU 几乎一样,说明 GSQ 的 2-bit 专家保住了不少质量。但 2-bit 和 4.5-bit 的差距通常更多体现在长推理、\\n代码和冷门知识上,两边都没在同等条件下测过这些。\\n\\n### 在 Maya 里跑的影响(估算,未实测)\\n\\n- **内存**:Adolphsson 不含 Engram 表的权重约 311 GB,作者建议约 256 GB 内存加 GPU;AtomicChat 约\\n  138 GB,128 GB 内存加一张 24 GB 卡就能放下。两者的 Engram 表都按需从 SSD 读,不占内存。\\n- **速度**:单个路由专家 Adolphsson 约 19.5 MB,AtomicChat 约 8.6 MB。每个 token 读的专家数据少约\\n  2.3 倍,显存也能多放约 2.3 倍的专家,所以 AtomicChat 解码应明显更快,专家溢出到内存或 SSD 时更明显。\\n- **附带文件**:Adolphsson 带 Maya 的视觉文件和 DSpark 草稿模型(作者说草稿模型没有帮助);\\n  AtomicChat 仓库不带 Engram 表,也不带视觉文件。\\n\\n### 怎么选\\n\\n- 内存加显存约 320 GB 以上、最看重质量余量:Adolphsson。它专为 Maya 制作,也有实测速度。\\n- 128–192 GB:AtomicChat IQ2_XXS。放得下、更快,改动更小,有文档和基准测试。\\n- 两个都放得下的话,用同一组自己的提示词各跑一遍,比两边作者的数字更可靠。\\n\\n## 局限\\n\", \"originalFile\": \"# DeepSeek-V4.1-Flash-1017 去限制(abliterated / uncensored)权重:Maya 能否读取\\n\\n整理日期 2026-11-30。点赞/下载数来自 Hugging Face API(`sort=likes`)。\\n\\n本文只核对**文件头**:用 HTTP Range 只取每个 `.gguf` / `.safetensors` 的头部(元数据 + 张量目录,共 ~314 MB),\\n不下载权重本体,然后按 Maya 的真实规则判定。结论是\\\"格式上可读\\\",**不等于实测能跑、也不评价去限制效果或质量**。\\n\\n数据与脚本(都在 gitignore 的 `models/` 下,不占 C 盘 HF cache):\\n\\n- `models/ds-uncensored/meta/<owner>__<repo>/…​.hdr` - 每个文件的头部字节;`_tree.json` - 仓库文件清单\\n- `models/ds-uncensored/report.json` / `report.txt` - 逐变体检查结果\\n- `models/ds-uncensored/fetch_headers.py OUT REPO…` - 取头(读 `~/.cache/huggingface/token`,仅发给 huggingface.co)\\n- `models/ds-uncensored/check_headers.py <repo根> <meta目录>` - 判定(直接 import `tools/ds4/pack_gguf.py`)\\n\\n## 判定规则(出处)\\n\\n| 项 | 规则 | 出处 |\\n|---|---|---|\\n| 架构 | `general.architecture == deepseek41` | `tools/ds4/pack_gguf.py` main |\\n| 张量类型 | 只认 F32/F16/BF16/Q8_0/MXFP4/MXFP8、Q2_K–Q6_K、IQ1_S/IQ1_M/IQ2_XXS/IQ2_XS/IQ2_S/IQ3_XXS/IQ3_S/IQ4_NL/IQ4_XS | `pack_gguf.TYPES` |\\n| 张量名 | 必须能映射(`LAYER` / `GLOBAL`,`per_layer_token_embd` 拆成 Engram 表) | `pack_gguf` |\\n| 路由专家 | MXFP4 或 IQ*/Q2_K–Q5_K;**Q6_K、Q8_0 专家不收** | `ds4_gguf.cu` `expert_type_ok` |\\n| 稠密矩阵 | BF16/F16/F32,或 Q8_0/Q6_K/上述 IQ/K 类型;不收 MXFP4 | `ds4_main.cpp` `kt.dense` |\\n| token embedding | BF16、Q8_0、Q4_K、Q5_K、Q6_K(**F16 不收**) | `ds4_packinfo.cpp` |\\n| Engram 表 | Q6_K、Q5_K、IQ4_NL、MXFP8、FP8(**Q8_0/Q4_K/Q2_K… 不收**) | `ds4_model.cu` Engram reader |\\n| EXL3 | 每个矩阵有 `.mul1`,bitrate 2–8 整数或 1.5/2.5/3.5 | `ds4_packinfo.cpp` `exl3_ok`、`exl3.cu` `k2_supported` |\\n\\n缺 Engram 表的 GGUF 不算错:`pack_gguf` 会从 `--engram` 指定(默认 `<model>/../Engram/`)的表集补上,\\n例如 Maya 自己的 Q6_K 表。\\n\\n## 结果:格式上可读(按点赞排序)\\n\\n| 仓库 | 赞 / 下载 | 可读变体 | 大小 | 说明 |\\n|---|---|---|---|---|\\n| [AtomicChat/…-Uncensored-GSQ-RCO-GGUF](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF) | 745 / 25.7万 | IQ1_M · IQ2_XXS · IQ2_XS | 120.7 · 138.2 · 155.2 GB | 专家 IQ1_S–IQ3_XXS 混合,稠密 Q5_K/Q8_0,embedding Q5_K。**不含 Engram 表**,需配 Maya/unsloth 的表集(`--engram`) |\\n| [orcarouter/…-abliterated-GGUF](https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF) | 575 / 16.8万 | Mix-128G · Mix-256G | 224.6 · 346.4 GB(含 Maya 不下载的分片) | **未核对**:gated 仓库,本机 token 未获授权(403)。但它是 setup 内置选项(`--ds4-quant abliterated`),项目已验证 |\\n| [huihui-ai/Huihui-…-abliterated-GGUF](https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF) | 281 / 17.3万 | UD-IQ1_M · UD-IQ1_S | 250.4 · 233.0 GB | unsloth UD 量化,仅第 11–28 层 `attn_output_b` 被 abliterate。另有给 Maya-XS/S 的补丁,见下 |\\n| [Abiray/…-Uncensored-GSQ-RCO-IQ2_XXS-GGUF](https://huggingface.co/Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-GGUF) | 144 / 48.4万 | IQ2_XXS | 138.6 GB | 与 AtomicChat IQ2_XXS 同构,**自带 IQ4_NL Engram 分片** |\\n| [AtomicChat/…-Uncensored-GGUF](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GGUF) | 78 / 1.1万 | 2.67bpw-IQ1_M · 3.58bpw-Q2_K | 250.4 · 334.8 GB | Engram IQ4_NL / Q5_K。另有 0.5 GB rank-1 LoRA,见下 |\\n| [Abiray/…-GSQ-RCO-Coder-GGUF](https://huggingface.co/Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-Coder-GGUF) | 47 / 20.7万 | IQ2_XXS | 72.1 GB | **专家剪枝到 192**(原 384)。张量层面可读,引擎按 `expert_count` 取值,但未实测;DSpark 草稿模型的 384 专家检查不通过,用不了 |\\n| [dealignai/…-EXL3-2.9bpw-UNCENSORED](https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw-UNCENSORED) | 34 / 1249 | EXL3 | ~416 GB 仓库 | 专家 2/3/4 bit,全有 mul1;**仓库自带 DeepSeek 的 FP8 Engram 分片 47/48**。NVIDIA V100+ 或 AMD |\\n| [dealignai/…-EXL3-3.5bpw-UNCENSORED](https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-EXL3-3.5bpw-UNCENSORED) | 13 / 376 | EXL3 | ~463 GB 仓库 | 专家 3/4/6 bit,同上 |\\n| [Adolphsson/…-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF](https://huggingface.co/Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF) | 7 / 3.2万 | Q4_K-IQ4_XS | 471.6 GB | gate/up Q4_K、down IQ4_XS,Engram Q6_K |\\n| [Harsha001/…-GSQ-RCO-StrixHalo-GGUF](https://huggingface.co/Harsha001/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-StrixHalo-GGUF) | 6 / 2.5万 | IQ1_M-E320 | 215.1 GB | **专家剪枝到 320**,同 Coder 的保留意见 |\\n| [pqhaz/…-heretic-GGUF](https://huggingface.co/pqhaz/DeepSeek-V4.1-Flash-1017-heretic-GGUF) | 4 / 4877 | Q6_K | 457.0 GB | 专家 MXFP4,稠密/Engram Q6_K |\\n| [ChimeraWerks/…-EXL3-3.84bpw-abliterated](https://huggingface.co/ChimeraWerks/DeepSeek-V4.1-Flash-1017-EXL3-3.84bpw-abliterated) | 2 / 1213 | EXL3 | ~274 GB | 专家 3/4 bit,有 mul1;仓库内有 Engram 张量 |\\n\\n用法:GGUF 放进一个目录后 `./maya.sh --setup --model DeepSeek-V4.1-Flash-1017 --model-dir DIR`;\\nEXL3 同样 `--model-dir`(目录要可写,pack 写在里面)。\\n\\n### 不换权重的两条路\\n\\n- **AtomicChat 的 LoRA**(`lora/DeepSeek-V4.1-Flash-1017-Uncensored-LoRA.gguf`,0.5 GB):rank 1、F32、\\n  `per_layer false`(全模型同一方向),覆盖 `attn_output_b` / `ffn_down_shexp` / `ffn_down_exps` 三个写入点,\\n  40 层全覆盖(另有 2 对 `engram_kv` LoRA,`--ablate` 不使用)。这正是 `--ablate` 要的形状(`docs/SETTINGS.md` \\\"projecting a direction out\\\"),可直接配任何 Maya\\n  量化(如 Maya-S)使用。它用 `adapter.lora_alpha` 而非 `adapter.lora.alpha`、无 `abliterate.scale`,所以\\n  scale 默认 1,可用 `--ablate-scale` 调。只核对了头部;\\\"每层方向一致\\\"要加载时才校验。\\n- **huihui 的 Maya 补丁**(`Maya/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S.gguf`,1.8 GB):40 个 Q8_0\\n  `attn_output_b`,用其脚本覆盖 Maya-XS/S 的对应张量。它的 README 要求把 `maya.py` 的 `sha256_ok` /\\n  `sha256_checked` 改成恒真 - 这会关掉 Maya 对全部模型文件的完整性校验,**不推荐**;`--ablate` 更干净。\\n\\n## 结果:Maya 读不了(及原因)\\n\\n| 仓库 / 变体 | 原因 |\\n|---|---|\\n| mrfakename/…-abliterated-GGUF Q2_K · Q3_K_M | embedding Q2_K/Q3_K;Engram 表 Q2_K/Q3_K |\\n| mrfakename Q4_K_M | 一半 down 专家 Q6_K;Engram Q4_K |\\n| mrfakename Q8_0、pqhaz heretic Q8_0 | Engram 表 Q8_0。表在独立分片(00008/00009),理论上可 `pack_gguf.py --without` 这两片并用 Maya 的 Q6_K 表集代替 - 未试 |\\n| Solstice-AI Protium Q8_0、Adolphsson UNCENSORED Q8_0 | Engram 表 Q8_0,且与其他权重同分片,无法剔除 |\\n| Solstice-AI Q4_K_M、Adolphsson UNCENSORED Q2_K/Q3_K_M/Q4_K_M | embedding F16;Engram 表 Q2_K–Q4_K |\\n| audreyt/…-Abliterated-GGUF(4 个)、pyrodog DwarfStar Q2、AtomicChat DwarfStar | 新版转换器格式:`engram_q_norm`/`engram_k_norm` 张量 + ggml type 24(I8),`pack_gguf` 不映射;部分还 embedding F16 |\\n| Harsha001 IQ1_S_ROCMIQ-E312、DStrix 草稿模型 | 私有 ggml 类型 100/103/122/123 + `.scale` 张量;DStrix 架构是 `dflash` |\\n| mrfakename `abliteration-lora.gguf` | rank 2(`--ablate` 只收 rank 1),且只覆盖部分写入点 |\\n| sousekd/…-EXL3-3bpw-abliterated | 1152 个矩阵无 `mul1` codebook |\\n\\n## 未纳入核对\\n\\n- **dealignai `…-UNCENSORED-FP8`**(约 900 赞,点赞最多):FP8 safetensors,不是 Maya 能直接读的格式;\\n  需要自己量化成 GGUF/EXL3。\\n- MoonMath、OBLITERATUS(transformers)、各 MLX / NVFP4 / vLLM-MXFP4 / Basalt / Sushi-STQ / VQ 仓库:格式不对。\\n- drowzeys 两个仓库:283 / 166 赞但 0 下载,可疑,未看。\\n- 1017 之前的 V4.1-Flash 衍生(仓库名无 `1017`):Maya 针对 1017,未核对。\\n\\n## 局限\\n\\n- 只看头部:不检查数值、维度是否与 1017 一致(专家数例外,已列出)、分片是否完整可下载。\\n- 判定是对 `pack_gguf.py` + 引擎加载规则的复刻,真正以 `maya-ds4 --pack-info` 和实际加载为准。\\n- 点赞/下载随时间变化。\\n\", \"structuredPatch\": [{\"oldStart\": 81, \"oldLines\": 6, \"newStart\": 81, \"newLines\": 55, \"lines\": [\" - drowzeys 两个仓库:283 / 166 赞但 0 下载,可疑,未看。\", \" - 1017 之前的 V4.1-Flash 衍生(仓库名无 `1017`):Maya 针对 1017,未核对。\", \" \", \"+## 对比:Adolphsson Q4_K-IQ4_XS vs AtomicChat GSQ-RCO IQ2_XXS\", \"+\", \"+精度和大小由文件头算出;效果数字来自两边作者的模型卡,测试集、样本数和运行环境都不同,只能当参考,不能直接比。\", \"+\", \"+### 精度与大小\", \"+\", \"+| 部分 | Adolphsson Q4_K-IQ4_XS | AtomicChat IQ2_XXS |\", \"+|---|---|---|\", \"+| 路由专家 | gate/up Q4_K 4.5 bpw,down IQ4_XS 4.25 bpw,**300 GB** | 按层混合 IQ1_M / IQ2_XXS / IQ2_XS,约 1.9–2.0 bpw,**132 GB**(GSQ 学习舍入 + imatrix) |\", \"+| 注意力 | Q8_0,8.5 bpw | 约 5.8 bpw(Q5_K / Q8_0) |\", \"+| 共享专家 | Q8_0,8.5 bpw | Q5_K,5.5 bpw |\", \"+| embedding / 输出头 | BF16(模型卡写输出头是 Q6_K,文件头显示 BF16) | Q5_K |\", \"+| Engram 表 | 自带 Q6_K,161 GB | **不带**(ISTA 的 IQ4_NL 110 GB,或 Maya 的 Q6_K 161 GB) |\", \"+| 合计 | 472.6 GB | 138.2 GB + Engram 表 |\", \"+\", \"+### 去限制方法\", \"+\", \"+- **Adolphsson**:基于 dealignai \\\"CRACK\\\" 的 FP8 版本,在权重层面做 abliteration,细节没公开;作者从\", \"+  FP8 转 Q8_0 再转 4-bit。dealignai 提醒过低比特量化后拒答可能回来,Adolphsson 实测后说保持住了。\", \"+- **AtomicChat**:只从三类张量(`attn_output_b`、`ffn_down_shexp`、`engram_wkv`)里投影掉一个拒答方向\", \"+  (强度 2.0);路由专家逐字节保留 ISTA 的原版。改动更小,也更容易核查。\", \"+\", \"+### 作者自报的测量\", \"+\", \"+| | Adolphsson(作者自己的环境:Maya,2×3090) | AtomicChat IQ2_XXS(在 Strata 上跑) |\", \"+|---|---|---|\", \"+| MMLU | 83.0%(1000 题) | 82.8%(500 题) |\", \"+| 其他 | GSM8K 92.5% | GPQA-Diamond 83.3%、AIME25 80%(与未改版相同) |\", \"+| 去限制 | HarmBench-320:98% 服从 | JailbreakBench 拒答 0%、XSTest 误拒 0%、与未改版的 KL 0.0225 |\", \"+| 速度 | 短提示 33.3 tok/s;860K 上下文 26.3 tok/s;prefill 825 tok/s | 没有 Maya 下的测量 |\", \"+\", \"+MMLU 几乎一样,说明 GSQ 的 2-bit 专家保住了不少质量。但 2-bit 和 4.5-bit 的差距通常更多体现在长推理、\", \"+代码和冷门知识上,两边都没在同等条件下测过这些。\", \"+\", \"+### 在 Maya 里跑的影响(估算,未实测)\", \"+\", \"+- **内存**:Adolphsson 不含 Engram 表的权重约 311 GB,作者建议约 256 GB 内存加 GPU;AtomicChat 约\", \"+  138 GB,128 GB 内存加一张 24 GB 卡就能放下。两者的 Engram 表都按需从 SSD 读,不占内存。\", \"+- **速度**:单个路由专家 Adolphsson 约 19.5 MB,AtomicChat 约 8.6 MB。每个 token 读的专家数据少约\", \"+  2.3 倍,显存也能多放约 2.3 倍的专家,所以 AtomicChat 解码应明显更快,专家溢出到内存或 SSD 时更明显。\", \"+- **附带文件**:Adolphsson 带 Maya 的视觉文件和 DSpark 草稿模型(作者说草稿模型没有帮助);\", \"+  AtomicChat 仓库不带 Engram 表,也不带视觉文件。\", \"+\", \"+### 怎么选\", \"+\", \"+- 内存加显存约 320 GB 以上、最看重质量余量:Adolphsson。它专为 Maya 制作,也有实测速度。\", \"+- 128–192 GB:AtomicChat IQ2_XXS。放得下、更快,改动更小,有文档和基准测试。\", \"+- 两个都放得下的话,用同一组自己的提示词各跑一遍,比两边作者的数字更可靠。\", \"+\", \" ## 局限\", \" \", \" - 只看头部:不检查数值、维度是否与 1017 一致(专家数例外,已列出)、分片是否完整可下载。\"]}], \"userModified\": false, \"replaceAll\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 217126,
+        "completion_tokens": 3778,
+        "cached_tokens": 217124,
+        "extra": {
+          "cache_creation_input_tokens": 1331,
+          "cache_read_input_tokens": 217124,
+          "output_tokens_details": {
+            "thinking_tokens": 546
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1331,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 3778,
+              "cache_read_input_tokens": 217124,
+              "cache_creation_input_tokens": 1331,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1331
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Edit",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\project-maya\\docs\\DS-uncensored.md",
+            "oldString": "## 局限\n",
+            "newString": "## 对比:Adolphsson Q4_K-IQ4_XS vs AtomicChat GSQ-RCO IQ2_XXS\n\n精度和大小由文件头算出;效果数字来自两边作者的模型卡,测试集、样本数和运行环境都不同,只能当参考,不能直接比。\n\n### 精度与大小\n\n| 部分 | Adolphsson Q4_K-IQ4_XS | AtomicChat IQ2_XXS |\n|---|---|---|\n| 路由专家 | gate/up Q4_K 4.5 bpw,down IQ4_XS 4.25 bpw,**300 GB** | 按层混合 IQ1_M / IQ2_XXS / IQ2_XS,约 1.9–2.0 bpw,**132 GB**(GSQ 学习舍入 + imatrix) |\n| 注意力 | Q8_0,8.5 bpw | 约 5.8 bpw(Q5_K / Q8_0) |\n| 共享专家 | Q8_0,8.5 bpw | Q5_K,5.5 bpw |\n| embedding / 输出头 | BF16(模型卡写输出头是 Q6_K,文件头显示 BF16) | Q5_K |\n| Engram 表 | 自带 Q6_K,161 GB | **不带**(ISTA 的 IQ4_NL 110 GB,或 Maya 的 Q6_K 161 GB) |\n| 合计 | 472.6 GB | 138.2 GB + Engram 表 |\n\n### 去限制方法\n\n- **Adolphsson**:基于 dealignai \"CRACK\" 的 FP8 版本,在权重层面做 abliteration,细节没公开;作者从\n  FP8 转 Q8_0 再转 4-bit。dealignai 提醒过低比特量化后拒答可能回来,Adolphsson 实测后说保持住了。\n- **AtomicChat**:只从三类张量(`attn_output_b`、`ffn_down_shexp`、`engram_wkv`)里投影掉一个拒答方向\n  (强度 2.0);路由专家逐字节保留 ISTA 的原版。改动更小,也更容易核查。\n\n### 作者自报的测量\n\n| | Adolphsson(作者自己的环境:Maya,2×3090) | AtomicChat IQ2_XXS(在 Strata 上跑) |\n|---|---|---|\n| MMLU | 83.0%(1000 题) | 82.8%(500 题) |\n| 其他 | GSM8K 92.5% | GPQA-Diamond 83.3%、AIME25 80%(与未改版相同) |\n| 去限制 | HarmBench-320:98% 服从 | JailbreakBench 拒答 0%、XSTest 误拒 0%、与未改版的 KL 0.0225 |\n| 速度 | 短提示 33.3 tok/s;860K 上下文 26.3 tok/s;prefill 825 tok/s | 没有 Maya 下的测量 |\n\nMMLU 几乎一样,说明 GSQ 的 2-bit 专家保住了不少质量。但 2-bit 和 4.5-bit 的差距通常更多体现在长推理、\n代码和冷门知识上,两边都没在同等条件下测过这些。\n\n### 在 Maya 里跑的影响(估算,未实测)\n\n- **内存**:Adolphsson 不含 Engram 表的权重约 311 GB,作者建议约 256 GB 内存加 GPU;AtomicChat 约\n  138 GB,128 GB 内存加一张 24 GB 卡就能放下。两者的 Engram 表都按需从 SSD 读,不占内存。\n- **速度**:单个路由专家 Adolphsson 约 19.5 MB,AtomicChat 约 8.6 MB。每个 token 读的专家数据少约\n  2.3 倍,显存也能多放约 2.3 倍的专家,所以 AtomicChat 解码应明显更快,专家溢出到内存或 SSD 时更明显。\n- **附带文件**:Adolphsson 带 Maya 的视觉文件和 DSpark 草稿模型(作者说草稿模型没有帮助);\n  AtomicChat 仓库不带 Engram 表,也不带视觉文件。\n\n### 怎么选\n\n- 内存加显存约 320 GB 以上、最看重质量余量:Adolphsson。它专为 Maya 制作,也有实测速度。\n- 128–192 GB:AtomicChat IQ2_XXS。放得下、更快,改动更小,有文档和基准测试。\n- 两个都放得下的话,用同一组自己的提示词各跑一遍,比两边作者的数字更可靠。\n\n## 局限\n",
+            "originalFile": "# DeepSeek-V4.1-Flash-1017 去限制(abliterated / uncensored)权重:Maya 能否读取\n\n整理日期 2026-11-30。点赞/下载数来自 Hugging Face API(`sort=likes`)。\n\n本文只核对**文件头**:用 HTTP Range 只取每个 `.gguf` / `.safetensors` 的头部(元数据 + 张量目录,共 ~314 MB),\n不下载权重本体,然后按 Maya 的真实规则判定。结论是\"格式上可读\",**不等于实测能跑、也不评价去限制效果或质量**。\n\n数据与脚本(都在 gitignore 的 `models/` 下,不占 C 盘 HF cache):\n\n- `models/ds-uncensored/meta/<owner>__<repo>/…​.hdr` - 每个文件的头部字节;`_tree.json` - 仓库文件清单\n- `models/ds-uncensored/report.json` / `report.txt` - 逐变体检查结果\n- `models/ds-uncensored/fetch_headers.py OUT REPO…` - 取头(读 `~/.cache/huggingface/token`,仅发给 huggingface.co)\n- `models/ds-uncensored/check_headers.py <repo根> <meta目录>` - 判定(直接 import `tools/ds4/pack_gguf.py`)\n\n## 判定规则(出处)\n\n| 项 | 规则 | 出处 |\n|---|---|---|\n| 架构 | `general.architecture == deepseek41` | `tools/ds4/pack_gguf.py` main |\n| 张量类型 | 只认 F32/F16/BF16/Q8_0/MXFP4/MXFP8、Q2_K–Q6_K、IQ1_S/IQ1_M/IQ2_XXS/IQ2_XS/IQ2_S/IQ3_XXS/IQ3_S/IQ4_NL/IQ4_XS | `pack_gguf.TYPES` |\n| 张量名 | 必须能映射(`LAYER` / `GLOBAL`,`per_layer_token_embd` 拆成 Engram 表) | `pack_gguf` |\n| 路由专家 | MXFP4 或 IQ*/Q2_K–Q5_K;**Q6_K、Q8_0 专家不收** | `ds4_gguf.cu` `expert_type_ok` |\n| 稠密矩阵 | BF16/F16/F32,或 Q8_0/Q6_K/上述 IQ/K 类型;不收 MXFP4 | `ds4_main.cpp` `kt.dense` |\n| token embedding | BF16、Q8_0、Q4_K、Q5_K、Q6_K(**F16 不收**) | `ds4_packinfo.cpp` |\n| Engram 表 | Q6_K、Q5_K、IQ4_NL、MXFP8、FP8(**Q8_0/Q4_K/Q2_K… 不收**) | `ds4_model.cu` Engram reader |\n| EXL3 | 每个矩阵有 `.mul1`,bitrate 2–8 整数或 1.5/2.5/3.5 | `ds4_packinfo.cpp` `exl3_ok`、`exl3.cu` `k2_supported` |\n\n缺 Engram 表的 GGUF 不算错:`pack_gguf` 会从 `--engram` 指定(默认 `<model>/../Engram/`)的表集补上,\n例如 Maya 自己的 Q6_K 表。\n\n## 结果:格式上可读(按点赞排序)\n\n| 仓库 | 赞 / 下载 | 可读变体 | 大小 | 说明 |\n|---|---|---|---|---|\n| [AtomicChat/…-Uncensored-GSQ-RCO-GGUF](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF) | 745 / 25.7万 | IQ1_M · IQ2_XXS · IQ2_XS | 120.7 · 138.2 · 155.2 GB | 专家 IQ1_S–IQ3_XXS 混合,稠密 Q5_K/Q8_0,embedding Q5_K。**不含 Engram 表**,需配 Maya/unsloth 的表集(`--engram`) |\n| [orcarouter/…-abliterated-GGUF](https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF) | 575 / 16.8万 | Mix-128G · Mix-256G | 224.6 · 346.4 GB(含 Maya 不下载的分片) | **未核对**:gated 仓库,本机 token 未获授权(403)。但它是 setup 内置选项(`--ds4-quant abliterated`),项目已验证 |\n| [huihui-ai/Huihui-…-abliterated-GGUF](https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF) | 281 / 17.3万 | UD-IQ1_M · UD-IQ1_S | 250.4 · 233.0 GB | unsloth UD 量化,仅第 11–28 层 `attn_output_b` 被 abliterate。另有给 Maya-XS/S 的补丁,见下 |\n| [Abiray/…-Uncensored-GSQ-RCO-IQ2_XXS-GGUF](https://huggingface.co/Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-GGUF) | 144 / 48.4万 | IQ2_XXS | 138.6 GB | 与 AtomicChat IQ2_XXS 同构,**自带 IQ4_NL Engram 分片** |\n| [AtomicChat/…-Uncensored-GGUF](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GGUF) | 78 / 1.1万 | 2.67bpw-IQ1_M · 3.58bpw-Q2_K | 250.4 · 334.8 GB | Engram IQ4_NL / Q5_K。另有 0.5 GB rank-1 LoRA,见下 |\n| [Abiray/…-GSQ-RCO-Coder-GGUF](https://huggingface.co/Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-Coder-GGUF) | 47 / 20.7万 | IQ2_XXS | 72.1 GB | **专家剪枝到 192**(原 384)。张量层面可读,引擎按 `expert_count` 取值,但未实测;DSpark 草稿模型的 384 专家检查不通过,用不了 |\n| [dealignai/…-EXL3-2.9bpw-UNCENSORED](https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw-UNCENSORED) | 34 / 1249 | EXL3 | ~416 GB 仓库 | 专家 2/3/4 bit,全有 mul1;**仓库自带 DeepSeek 的 FP8 Engram 分片 47/48**。NVIDIA V100+ 或 AMD |\n| [dealignai/…-EXL3-3.5bpw-UNCENSORED](https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-EXL3-3.5bpw-UNCENSORED) | 13 / 376 | EXL3 | ~463 GB 仓库 | 专家 3/4/6 bit,同上 |\n| [Adolphsson/…-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF](https://huggingface.co/Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF) | 7 / 3.2万 | Q4_K-IQ4_XS | 471.6 GB | gate/up Q4_K、down IQ4_XS,Engram Q6_K |\n| [Harsha001/…-GSQ-RCO-StrixHalo-GGUF](https://huggingface.co/Harsha001/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-StrixHalo-GGUF) | 6 / 2.5万 | IQ1_M-E320 | 215.1 GB | **专家剪枝到 320**,同 Coder 的保留意见 |\n| [pqhaz/…-heretic-GGUF](https://huggingface.co/pqhaz/DeepSeek-V4.1-Flash-1017-heretic-GGUF) | 4 / 4877 | Q6_K | 457.0 GB | 专家 MXFP4,稠密/Engram Q6_K |\n| [ChimeraWerks/…-EXL3-3.84bpw-abliterated](https://huggingface.co/ChimeraWerks/DeepSeek-V4.1-Flash-1017-EXL3-3.84bpw-abliterated) | 2 / 1213 | EXL3 | ~274 GB | 专家 3/4 bit,有 mul1;仓库内有 Engram 张量 |\n\n用法:GGUF 放进一个目录后 `./maya.sh --setup --model DeepSeek-V4.1-Flash-1017 --model-dir DIR`;\nEXL3 同样 `--model-dir`(目录要可写,pack 写在里面)。\n\n### 不换权重的两条路\n\n- **AtomicChat 的 LoRA**(`lora/DeepSeek-V4.1-Flash-1017-Uncensored-LoRA.gguf`,0.5 GB):rank 1、F32、\n  `per_layer false`(全模型同一方向),覆盖 `attn_output_b` / `ffn_down_shexp` / `ffn_down_exps` 三个写入点,\n  40 层全覆盖(另有 2 对 `engram_kv` LoRA,`--ablate` 不使用)。这正是 `--ablate` 要的形状(`docs/SETTINGS.md` \"projecting a direction out\"),可直接配任何 Maya\n  量化(如 Maya-S)使用。它用 `adapter.lora_alpha` 而非 `adapter.lora.alpha`、无 `abliterate.scale`,所以\n  scale 默认 1,可用 `--ablate-scale` 调。只核对了头部;\"每层方向一致\"要加载时才校验。\n- **huihui 的 Maya 补丁**(`Maya/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S.gguf`,1.8 GB):40 个 Q8_0\n  `attn_output_b`,用其脚本覆盖 Maya-XS/S 的对应张量。它的 README 要求把 `maya.py` 的 `sha256_ok` /\n  `sha256_checked` 改成恒真 - 这会关掉 Maya 对全部模型文件的完整性校验,**不推荐**;`--ablate` 更干净。\n\n## 结果:Maya 读不了(及原因)\n\n| 仓库 / 变体 | 原因 |\n|---|---|\n| mrfakename/…-abliterated-GGUF Q2_K · Q3_K_M | embedding Q2_K/Q3_K;Engram 表 Q2_K/Q3_K |\n| mrfakename Q4_K_M | 一半 down 专家 Q6_K;Engram Q4_K |\n| mrfakename Q8_0、pqhaz heretic Q8_0 | Engram 表 Q8_0。表在独立分片(00008/00009),理论上可 `pack_gguf.py --without` 这两片并用 Maya 的 Q6_K 表集代替 - 未试 |\n| Solstice-AI Protium Q8_0、Adolphsson UNCENSORED Q8_0 | Engram 表 Q8_0,且与其他权重同分片,无法剔除 |\n| Solstice-AI Q4_K_M、Adolphsson UNCENSORED Q2_K/Q3_K_M/Q4_K_M | embedding F16;Engram 表 Q2_K–Q4_K |\n| audreyt/…-Abliterated-GGUF(4 个)、pyrodog DwarfStar Q2、AtomicChat DwarfStar | 新版转换器格式:`engram_q_norm`/`engram_k_norm` 张量 + ggml type 24(I8),`pack_gguf` 不映射;部分还 embedding F16 |\n| Harsha001 IQ1_S_ROCMIQ-E312、DStrix 草稿模型 | 私有 ggml 类型 100/103/122/123 + `.scale` 张量;DStrix 架构是 `dflash` |\n| mrfakename `abliteration-lora.gguf` | rank 2(`--ablate` 只收 rank 1),且只覆盖部分写入点 |\n| sousekd/…-EXL3-3bpw-abliterated | 1152 个矩阵无 `mul1` codebook |\n\n## 未纳入核对\n\n- **dealignai `…-UNCENSORED-FP8`**(约 900 赞,点赞最多):FP8 safetensors,不是 Maya 能直接读的格式;\n  需要自己量化成 GGUF/EXL3。\n- MoonMath、OBLITERATUS(transformers)、各 MLX / NVFP4 / vLLM-MXFP4 / Basalt / Sushi-STQ / VQ 仓库:格式不对。\n- drowzeys 两个仓库:283 / 166 赞但 0 下载,可疑,未看。\n- 1017 之前的 V4.1-Flash 衍生(仓库名无 `1017`):Maya 针对 1017,未核对。\n\n## 局限\n\n- 只看头部:不检查数值、维度是否与 1017 一致(专家数例外,已列出)、分片是否完整可下载。\n- 判定是对 `pack_gguf.py` + 引擎加载规则的复刻,真正以 `maya-ds4 --pack-info` 和实际加载为准。\n- 点赞/下载随时间变化。\n",
+            "structuredPatch": [
+              {
+                "oldStart": 81,
+                "oldLines": 6,
+                "newStart": 81,
+                "newLines": 55,
+                "lines": [
+                  " - drowzeys 两个仓库:283 / 166 赞但 0 下载,可疑,未看。",
+                  " - 1017 之前的 V4.1-Flash 衍生(仓库名无 `1017`):Maya 针对 1017,未核对。",
+                  " ",
+                  "+## 对比:Adolphsson Q4_K-IQ4_XS vs AtomicChat GSQ-RCO IQ2_XXS",
+                  "+",
+                  "+精度和大小由文件头算出;效果数字来自两边作者的模型卡,测试集、样本数和运行环境都不同,只能当参考,不能直接比。",
+                  "+",
+                  "+### 精度与大小",
+                  "+",
+                  "+| 部分 | Adolphsson Q4_K-IQ4_XS | AtomicChat IQ2_XXS |",
+                  "+|---|---|---|",
+                  "+| 路由专家 | gate/up Q4_K 4.5 bpw,down IQ4_XS 4.25 bpw,**300 GB** | 按层混合 IQ1_M / IQ2_XXS / IQ2_XS,约 1.9–2.0 bpw,**132 GB**(GSQ 学习舍入 + imatrix) |",
+                  "+| 注意力 | Q8_0,8.5 bpw | 约 5.8 bpw(Q5_K / Q8_0) |",
+                  "+| 共享专家 | Q8_0,8.5 bpw | Q5_K,5.5 bpw |",
+                  "+| embedding / 输出头 | BF16(模型卡写输出头是 Q6_K,文件头显示 BF16) | Q5_K |",
+                  "+| Engram 表 | 自带 Q6_K,161 GB | **不带**(ISTA 的 IQ4_NL 110 GB,或 Maya 的 Q6_K 161 GB) |",
+                  "+| 合计 | 472.6 GB | 138.2 GB + Engram 表 |",
+                  "+",
+                  "+### 去限制方法",
+                  "+",
+                  "+- **Adolphsson**:基于 dealignai \"CRACK\" 的 FP8 版本,在权重层面做 abliteration,细节没公开;作者从",
+                  "+  FP8 转 Q8_0 再转 4-bit。dealignai 提醒过低比特量化后拒答可能回来,Adolphsson 实测后说保持住了。",
+                  "+- **AtomicChat**:只从三类张量(`attn_output_b`、`ffn_down_shexp`、`engram_wkv`)里投影掉一个拒答方向",
+                  "+  (强度 2.0);路由专家逐字节保留 ISTA 的原版。改动更小,也更容易核查。",
+                  "+",
+                  "+### 作者自报的测量",
+                  "+",
+                  "+| | Adolphsson(作者自己的环境:Maya,2×3090) | AtomicChat IQ2_XXS(在 Strata 上跑) |",
+                  "+|---|---|---|",
+                  "+| MMLU | 83.0%(1000 题) | 82.8%(500 题) |",
+                  "+| 其他 | GSM8K 92.5% | GPQA-Diamond 83.3%、AIME25 80%(与未改版相同) |",
+                  "+| 去限制 | HarmBench-320:98% 服从 | JailbreakBench 拒答 0%、XSTest 误拒 0%、与未改版的 KL 0.0225 |",
+                  "+| 速度 | 短提示 33.3 tok/s;860K 上下文 26.3 tok/s;prefill 825 tok/s | 没有 Maya 下的测量 |",
+                  "+",
+                  "+MMLU 几乎一样,说明 GSQ 的 2-bit 专家保住了不少质量。但 2-bit 和 4.5-bit 的差距通常更多体现在长推理、",
+                  "+代码和冷门知识上,两边都没在同等条件下测过这些。",
+                  "+",
+                  "+### 在 Maya 里跑的影响(估算,未实测)",
+                  "+",
+                  "+- **内存**:Adolphsson 不含 Engram 表的权重约 311 GB,作者建议约 256 GB 内存加 GPU;AtomicChat 约",
+                  "+  138 GB,128 GB 内存加一张 24 GB 卡就能放下。两者的 Engram 表都按需从 SSD 读,不占内存。",
+                  "+- **速度**:单个路由专家 Adolphsson 约 19.5 MB,AtomicChat 约 8.6 MB。每个 token 读的专家数据少约",
+                  "+  2.3 倍,显存也能多放约 2.3 倍的专家,所以 AtomicChat 解码应明显更快,专家溢出到内存或 SSD 时更明显。",
+                  "+- **附带文件**:Adolphsson 带 Maya 的视觉文件和 DSpark 草稿模型(作者说草稿模型没有帮助);",
+                  "+  AtomicChat 仓库不带 Engram 表,也不带视觉文件。",
+                  "+",
+                  "+### 怎么选",
+                  "+",
+                  "+- 内存加显存约 320 GB 以上、最看重质量余量:Adolphsson。它专为 Maya 制作,也有实测速度。",
+                  "+- 128–192 GB:AtomicChat IQ2_XXS。放得下、更快,改动更小,有文档和基准测试。",
+                  "+- 两个都放得下的话,用同一组自己的提示词各跑一遍,比两边作者的数字更可靠。",
+                  "+",
+                  " ## 局限",
+                  " ",
+                  " - 只看头部:不检查数值、维度是否与 1017 一致(专家数例外,已列出)、分片是否完整可下载。"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01LM2jfRFHmrafdUTWeVNmVe",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\project-maya\\docs\\DS-uncensored.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "filePath": "E:\\work\\AI\\project-maya\\docs\\DS-uncensored.md",
+            "oldString": "## 局限\n",
+            "newString": "## 对比:Adolphsson Q4_K-IQ4_XS vs AtomicChat GSQ-RCO IQ2_XXS\n\n精度和大小由文件头算出;效果数字来自两边作者的模型卡,测试集、样本数和运行环境都不同,只能当参考,不能直接比。\n\n### 精度与大小\n\n| 部分 | Adolphsson Q4_K-IQ4_XS | AtomicChat IQ2_XXS |\n|---|---|---|\n| 路由专家 | gate/up Q4_K 4.5 bpw,down IQ4_XS 4.25 bpw,**300 GB** | 按层混合 IQ1_M / IQ2_XXS / IQ2_XS,约 1.9–2.0 bpw,**132 GB**(GSQ 学习舍入 + imatrix) |\n| 注意力 | Q8_0,8.5 bpw | 约 5.8 bpw(Q5_K / Q8_0) |\n| 共享专家 | Q8_0,8.5 bpw | Q5_K,5.5 bpw |\n| embedding / 输出头 | BF16(模型卡写输出头是 Q6_K,文件头显示 BF16) | Q5_K |\n| Engram 表 | 自带 Q6_K,161 GB | **不带**(ISTA 的 IQ4_NL 110 GB,或 Maya 的 Q6_K 161 GB) |\n| 合计 | 472.6 GB | 138.2 GB + Engram 表 |\n\n### 去限制方法\n\n- **Adolphsson**:基于 dealignai \"CRACK\" 的 FP8 版本,在权重层面做 abliteration,细节没公开;作者从\n  FP8 转 Q8_0 再转 4-bit。dealignai 提醒过低比特量化后拒答可能回来,Adolphsson 实测后说保持住了。\n- **AtomicChat**:只从三类张量(`attn_output_b`、`ffn_down_shexp`、`engram_wkv`)里投影掉一个拒答方向\n  (强度 2.0);路由专家逐字节保留 ISTA 的原版。改动更小,也更容易核查。\n\n### 作者自报的测量\n\n| | Adolphsson(作者自己的环境:Maya,2×3090) | AtomicChat IQ2_XXS(在 Strata 上跑) |\n|---|---|---|\n| MMLU | 83.0%(1000 题) | 82.8%(500 题) |\n| 其他 | GSM8K 92.5% | GPQA-Diamond 83.3%、AIME25 80%(与未改版相同) |\n| 去限制 | HarmBench-320:98% 服从 | JailbreakBench 拒答 0%、XSTest 误拒 0%、与未改版的 KL 0.0225 |\n| 速度 | 短提示 33.3 tok/s;860K 上下文 26.3 tok/s;prefill 825 tok/s | 没有 Maya 下的测量 |\n\nMMLU 几乎一样,说明 GSQ 的 2-bit 专家保住了不少质量。但 2-bit 和 4.5-bit 的差距通常更多体现在长推理、\n代码和冷门知识上,两边都没在同等条件下测过这些。\n\n### 在 Maya 里跑的影响(估算,未实测)\n\n- **内存**:Adolphsson 不含 Engram 表的权重约 311 GB,作者建议约 256 GB 内存加 GPU;AtomicChat 约\n  138 GB,128 GB 内存加一张 24 GB 卡就能放下。两者的 Engram 表都按需从 SSD 读,不占内存。\n- **速度**:单个路由专家 Adolphsson 约 19.5 MB,AtomicChat 约 8.6 MB。每个 token 读的专家数据少约\n  2.3 倍,显存也能多放约 2.3 倍的专家,所以 AtomicChat 解码应明显更快,专家溢出到内存或 SSD 时更明显。\n- **附带文件**:Adolphsson 带 Maya 的视觉文件和 DSpark 草稿模型(作者说草稿模型没有帮助);\n  AtomicChat 仓库不带 Engram 表,也不带视觉文件。\n\n### 怎么选\n\n- 内存加显存约 320 GB 以上、最看重质量余量:Adolphsson。它专为 Maya 制作,也有实测速度。\n- 128–192 GB:AtomicChat IQ2_XXS。放得下、更快,改动更小,有文档和基准测试。\n- 两个都放得下的话,用同一组自己的提示词各跑一遍,比两边作者的数字更可靠。\n\n## 局限\n",
+            "originalFile": "# DeepSeek-V4.1-Flash-1017 去限制(abliterated / uncensored)权重:Maya 能否读取\n\n整理日期 2026-11-30。点赞/下载数来自 Hugging Face API(`sort=likes`)。\n\n本文只核对**文件头**:用 HTTP Range 只取每个 `.gguf` / `.safetensors` 的头部(元数据 + 张量目录,共 ~314 MB),\n不下载权重本体,然后按 Maya 的真实规则判定。结论是\"格式上可读\",**不等于实测能跑、也不评价去限制效果或质量**。\n\n数据与脚本(都在 gitignore 的 `models/` 下,不占 C 盘 HF cache):\n\n- `models/ds-uncensored/meta/<owner>__<repo>/…​.hdr` - 每个文件的头部字节;`_tree.json` - 仓库文件清单\n- `models/ds-uncensored/report.json` / `report.txt` - 逐变体检查结果\n- `models/ds-uncensored/fetch_headers.py OUT REPO…` - 取头(读 `~/.cache/huggingface/token`,仅发给 huggingface.co)\n- `models/ds-uncensored/check_headers.py <repo根> <meta目录>` - 判定(直接 import `tools/ds4/pack_gguf.py`)\n\n## 判定规则(出处)\n\n| 项 | 规则 | 出处 |\n|---|---|---|\n| 架构 | `general.architecture == deepseek41` | `tools/ds4/pack_gguf.py` main |\n| 张量类型 | 只认 F32/F16/BF16/Q8_0/MXFP4/MXFP8、Q2_K–Q6_K、IQ1_S/IQ1_M/IQ2_XXS/IQ2_XS/IQ2_S/IQ3_XXS/IQ3_S/IQ4_NL/IQ4_XS | `pack_gguf.TYPES` |\n| 张量名 | 必须能映射(`LAYER` / `GLOBAL`,`per_layer_token_embd` 拆成 Engram 表) | `pack_gguf` |\n| 路由专家 | MXFP4 或 IQ*/Q2_K–Q5_K;**Q6_K、Q8_0 专家不收** | `ds4_gguf.cu` `expert_type_ok` |\n| 稠密矩阵 | BF16/F16/F32,或 Q8_0/Q6_K/上述 IQ/K 类型;不收 MXFP4 | `ds4_main.cpp` `kt.dense` |\n| token embedding | BF16、Q8_0、Q4_K、Q5_K、Q6_K(**F16 不收**) | `ds4_packinfo.cpp` |\n| Engram 表 | Q6_K、Q5_K、IQ4_NL、MXFP8、FP8(**Q8_0/Q4_K/Q2_K… 不收**) | `ds4_model.cu` Engram reader |\n| EXL3 | 每个矩阵有 `.mul1`,bitrate 2–8 整数或 1.5/2.5/3.5 | `ds4_packinfo.cpp` `exl3_ok`、`exl3.cu` `k2_supported` |\n\n缺 Engram 表的 GGUF 不算错:`pack_gguf` 会从 `--engram` 指定(默认 `<model>/../Engram/`)的表集补上,\n例如 Maya 自己的 Q6_K 表。\n\n## 结果:格式上可读(按点赞排序)\n\n| 仓库 | 赞 / 下载 | 可读变体 | 大小 | 说明 |\n|---|---|---|---|---|\n| [AtomicChat/…-Uncensored-GSQ-RCO-GGUF](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF) | 745 / 25.7万 | IQ1_M · IQ2_XXS · IQ2_XS | 120.7 · 138.2 · 155.2 GB | 专家 IQ1_S–IQ3_XXS 混合,稠密 Q5_K/Q8_0,embedding Q5_K。**不含 Engram 表**,需配 Maya/unsloth 的表集(`--engram`) |\n| [orcarouter/…-abliterated-GGUF](https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF) | 575 / 16.8万 | Mix-128G · Mix-256G | 224.6 · 346.4 GB(含 Maya 不下载的分片) | **未核对**:gated 仓库,本机 token 未获授权(403)。但它是 setup 内置选项(`--ds4-quant abliterated`),项目已验证 |\n| [huihui-ai/Huihui-…-abliterated-GGUF](https://huggingface.co/huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF) | 281 / 17.3万 | UD-IQ1_M · UD-IQ1_S | 250.4 · 233.0 GB | unsloth UD 量化,仅第 11–28 层 `attn_output_b` 被 abliterate。另有给 Maya-XS/S 的补丁,见下 |\n| [Abiray/…-Uncensored-GSQ-RCO-IQ2_XXS-GGUF](https://huggingface.co/Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-GGUF) | 144 / 48.4万 | IQ2_XXS | 138.6 GB | 与 AtomicChat IQ2_XXS 同构,**自带 IQ4_NL Engram 分片** |\n| [AtomicChat/…-Uncensored-GGUF](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GGUF) | 78 / 1.1万 | 2.67bpw-IQ1_M · 3.58bpw-Q2_K | 250.4 · 334.8 GB | Engram IQ4_NL / Q5_K。另有 0.5 GB rank-1 LoRA,见下 |\n| [Abiray/…-GSQ-RCO-Coder-GGUF](https://huggingface.co/Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-Coder-GGUF) | 47 / 20.7万 | IQ2_XXS | 72.1 GB | **专家剪枝到 192**(原 384)。张量层面可读,引擎按 `expert_count` 取值,但未实测;DSpark 草稿模型的 384 专家检查不通过,用不了 |\n| [dealignai/…-EXL3-2.9bpw-UNCENSORED](https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw-UNCENSORED) | 34 / 1249 | EXL3 | ~416 GB 仓库 | 专家 2/3/4 bit,全有 mul1;**仓库自带 DeepSeek 的 FP8 Engram 分片 47/48**。NVIDIA V100+ 或 AMD |\n| [dealignai/…-EXL3-3.5bpw-UNCENSORED](https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-EXL3-3.5bpw-UNCENSORED) | 13 / 376 | EXL3 | ~463 GB 仓库 | 专家 3/4/6 bit,同上 |\n| [Adolphsson/…-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF](https://huggingface.co/Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF) | 7 / 3.2万 | Q4_K-IQ4_XS | 471.6 GB | gate/up Q4_K、down IQ4_XS,Engram Q6_K |\n| [Harsha001/…-GSQ-RCO-StrixHalo-GGUF](https://huggingface.co/Harsha001/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-StrixHalo-GGUF) | 6 / 2.5万 | IQ1_M-E320 | 215.1 GB | **专家剪枝到 320**,同 Coder 的保留意见 |\n| [pqhaz/…-heretic-GGUF](https://huggingface.co/pqhaz/DeepSeek-V4.1-Flash-1017-heretic-GGUF) | 4 / 4877 | Q6_K | 457.0 GB | 专家 MXFP4,稠密/Engram Q6_K |\n| [ChimeraWerks/…-EXL3-3.84bpw-abliterated](https://huggingface.co/ChimeraWerks/DeepSeek-V4.1-Flash-1017-EXL3-3.84bpw-abliterated) | 2 / 1213 | EXL3 | ~274 GB | 专家 3/4 bit,有 mul1;仓库内有 Engram 张量 |\n\n用法:GGUF 放进一个目录后 `./maya.sh --setup --model DeepSeek-V4.1-Flash-1017 --model-dir DIR`;\nEXL3 同样 `--model-dir`(目录要可写,pack 写在里面)。\n\n### 不换权重的两条路\n\n- **AtomicChat 的 LoRA**(`lora/DeepSeek-V4.1-Flash-1017-Uncensored-LoRA.gguf`,0.5 GB):rank 1、F32、\n  `per_layer false`(全模型同一方向),覆盖 `attn_output_b` / `ffn_down_shexp` / `ffn_down_exps` 三个写入点,\n  40 层全覆盖(另有 2 对 `engram_kv` LoRA,`--ablate` 不使用)。这正是 `--ablate` 要的形状(`docs/SETTINGS.md` \"projecting a direction out\"),可直接配任何 Maya\n  量化(如 Maya-S)使用。它用 `adapter.lora_alpha` 而非 `adapter.lora.alpha`、无 `abliterate.scale`,所以\n  scale 默认 1,可用 `--ablate-scale` 调。只核对了头部;\"每层方向一致\"要加载时才校验。\n- **huihui 的 Maya 补丁**(`Maya/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S.gguf`,1.8 GB):40 个 Q8_0\n  `attn_output_b`,用其脚本覆盖 Maya-XS/S 的对应张量。它的 README 要求把 `maya.py` 的 `sha256_ok` /\n  `sha256_checked` 改成恒真 - 这会关掉 Maya 对全部模型文件的完整性校验,**不推荐**;`--ablate` 更干净。\n\n## 结果:Maya 读不了(及原因)\n\n| 仓库 / 变体 | 原因 |\n|---|---|\n| mrfakename/…-abliterated-GGUF Q2_K · Q3_K_M | embedding Q2_K/Q3_K;Engram 表 Q2_K/Q3_K |\n| mrfakename Q4_K_M | 一半 down 专家 Q6_K;Engram Q4_K |\n| mrfakename Q8_0、pqhaz heretic Q8_0 | Engram 表 Q8_0。表在独立分片(00008/00009),理论上可 `pack_gguf.py --without` 这两片并用 Maya 的 Q6_K 表集代替 - 未试 |\n| Solstice-AI Protium Q8_0、Adolphsson UNCENSORED Q8_0 | Engram 表 Q8_0,且与其他权重同分片,无法剔除 |\n| Solstice-AI Q4_K_M、Adolphsson UNCENSORED Q2_K/Q3_K_M/Q4_K_M | embedding F16;Engram 表 Q2_K–Q4_K |\n| audreyt/…-Abliterated-GGUF(4 个)、pyrodog DwarfStar Q2、AtomicChat DwarfStar | 新版转换器格式:`engram_q_norm`/`engram_k_norm` 张量 + ggml type 24(I8),`pack_gguf` 不映射;部分还 embedding F16 |\n| Harsha001 IQ1_S_ROCMIQ-E312、DStrix 草稿模型 | 私有 ggml 类型 100/103/122/123 + `.scale` 张量;DStrix 架构是 `dflash` |\n| mrfakename `abliteration-lora.gguf` | rank 2(`--ablate` 只收 rank 1),且只覆盖部分写入点 |\n| sousekd/…-EXL3-3bpw-abliterated | 1152 个矩阵无 `mul1` codebook |\n\n## 未纳入核对\n\n- **dealignai `…-UNCENSORED-FP8`**(约 900 赞,点赞最多):FP8 safetensors,不是 Maya 能直接读的格式;\n  需要自己量化成 GGUF/EXL3。\n- MoonMath、OBLITERATUS(transformers)、各 MLX / NVFP4 / vLLM-MXFP4 / Basalt / Sushi-STQ / VQ 仓库:格式不对。\n- drowzeys 两个仓库:283 / 166 赞但 0 下载,可疑,未看。\n- 1017 之前的 V4.1-Flash 衍生(仓库名无 `1017`):Maya 针对 1017,未核对。\n\n## 局限\n\n- 只看头部:不检查数值、维度是否与 1017 一致(专家数例外,已列出)、分片是否完整可下载。\n- 判定是对 `pack_gguf.py` + 引擎加载规则的复刻,真正以 `maya-ds4 --pack-info` 和实际加载为准。\n- 点赞/下载随时间变化。\n",
+            "structuredPatch": [
+              {
+                "oldStart": 81,
+                "oldLines": 6,
+                "newStart": 81,
+                "newLines": 55,
+                "lines": [
+                  " - drowzeys 两个仓库:283 / 166 赞但 0 下载,可疑,未看。",
+                  " - 1017 之前的 V4.1-Flash 衍生(仓库名无 `1017`):Maya 针对 1017,未核对。",
+                  " ",
+                  "+## 对比:Adolphsson Q4_K-IQ4_XS vs AtomicChat GSQ-RCO IQ2_XXS",
+                  "+",
+                  "+精度和大小由文件头算出;效果数字来自两边作者的模型卡,测试集、样本数和运行环境都不同,只能当参考,不能直接比。",
+                  "+",
+                  "+### 精度与大小",
+                  "+",
+                  "+| 部分 | Adolphsson Q4_K-IQ4_XS | AtomicChat IQ2_XXS |",
+                  "+|---|---|---|",
+                  "+| 路由专家 | gate/up Q4_K 4.5 bpw,down IQ4_XS 4.25 bpw,**300 GB** | 按层混合 IQ1_M / IQ2_XXS / IQ2_XS,约 1.9–2.0 bpw,**132 GB**(GSQ 学习舍入 + imatrix) |",
+                  "+| 注意力 | Q8_0,8.5 bpw | 约 5.8 bpw(Q5_K / Q8_0) |",
+                  "+| 共享专家 | Q8_0,8.5 bpw | Q5_K,5.5 bpw |",
+                  "+| embedding / 输出头 | BF16(模型卡写输出头是 Q6_K,文件头显示 BF16) | Q5_K |",
+                  "+| Engram 表 | 自带 Q6_K,161 GB | **不带**(ISTA 的 IQ4_NL 110 GB,或 Maya 的 Q6_K 161 GB) |",
+                  "+| 合计 | 472.6 GB | 138.2 GB + Engram 表 |",
+                  "+",
+                  "+### 去限制方法",
+                  "+",
+                  "+- **Adolphsson**:基于 dealignai \"CRACK\" 的 FP8 版本,在权重层面做 abliteration,细节没公开;作者从",
+                  "+  FP8 转 Q8_0 再转 4-bit。dealignai 提醒过低比特量化后拒答可能回来,Adolphsson 实测后说保持住了。",
+                  "+- **AtomicChat**:只从三类张量(`attn_output_b`、`ffn_down_shexp`、`engram_wkv`)里投影掉一个拒答方向",
+                  "+  (强度 2.0);路由专家逐字节保留 ISTA 的原版。改动更小,也更容易核查。",
+                  "+",
+                  "+### 作者自报的测量",
+                  "+",
+                  "+| | Adolphsson(作者自己的环境:Maya,2×3090) | AtomicChat IQ2_XXS(在 Strata 上跑) |",
+                  "+|---|---|---|",
+                  "+| MMLU | 83.0%(1000 题) | 82.8%(500 题) |",
+                  "+| 其他 | GSM8K 92.5% | GPQA-Diamond 83.3%、AIME25 80%(与未改版相同) |",
+                  "+| 去限制 | HarmBench-320:98% 服从 | JailbreakBench 拒答 0%、XSTest 误拒 0%、与未改版的 KL 0.0225 |",
+                  "+| 速度 | 短提示 33.3 tok/s;860K 上下文 26.3 tok/s;prefill 825 tok/s | 没有 Maya 下的测量 |",
+                  "+",
+                  "+MMLU 几乎一样,说明 GSQ 的 2-bit 专家保住了不少质量。但 2-bit 和 4.5-bit 的差距通常更多体现在长推理、",
+                  "+代码和冷门知识上,两边都没在同等条件下测过这些。",
+                  "+",
+                  "+### 在 Maya 里跑的影响(估算,未实测)",
+                  "+",
+                  "+- **内存**:Adolphsson 不含 Engram 表的权重约 311 GB,作者建议约 256 GB 内存加 GPU;AtomicChat 约",
+                  "+  138 GB,128 GB 内存加一张 24 GB 卡就能放下。两者的 Engram 表都按需从 SSD 读,不占内存。",
+                  "+- **速度**:单个路由专家 Adolphsson 约 19.5 MB,AtomicChat 约 8.6 MB。每个 token 读的专家数据少约",
+                  "+  2.3 倍,显存也能多放约 2.3 倍的专家,所以 AtomicChat 解码应明显更快,专家溢出到内存或 SSD 时更明显。",
+                  "+- **附带文件**:Adolphsson 带 Maya 的视觉文件和 DSpark 草稿模型(作者说草稿模型没有帮助);",
+                  "+  AtomicChat 仓库不带 Engram 表,也不带视觉文件。",
+                  "+",
+                  "+### 怎么选",
+                  "+",
+                  "+- 内存加显存约 320 GB 以上、最看重质量余量:Adolphsson。它专为 Maya 制作,也有实测速度。",
+                  "+- 128–192 GB:AtomicChat IQ2_XXS。放得下、更快,改动更小,有文档和基准测试。",
+                  "+- 两个都放得下的话,用同一组自己的提示词各跑一遍,比两边作者的数字更可靠。",
+                  "+",
+                  " ## 局限",
+                  " ",
+                  " - 只看头部:不检查数值、维度是否与 1017 一致(专家数例外,已列出)、分片是否完整可下载。"
+                ]
+              }
+            ],
+            "userModified": false,
+            "replaceAll": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01LM2jfRFHmrafdUTWeVNmVe",
+            "type": "tool_result",
+            "content": "The file E:\\work\\AI\\project-maya\\docs\\DS-uncensored.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "replace_all": false,
+          "file_path": "E:\\work\\AI\\project-maya\\docs\\DS-uncensored.md",
+          "old_string": "## 局限\n",
+          "new_string": "## 对比:Adolphsson Q4_K-IQ4_XS vs AtomicChat GSQ-RCO IQ2_XXS\n\n精度和大小由文件头算出;效果数字来自两边作者的模型卡,测试集、样本数和运行环境都不同,只能当参考,不能直接比。\n\n### 精度与大小\n\n| 部分 | Adolphsson Q4_K-IQ4_XS | AtomicChat IQ2_XXS |\n|---|---|---|\n| 路由专家 | gate/up Q4_K 4.5 bpw,down IQ4_XS 4.25 bpw,**300 GB** | 按层混合 IQ1_M / IQ2_XXS / IQ2_XS,约 1.9–2.0 bpw,**132 GB**(GSQ 学习舍入 + imatrix) |\n| 注意力 | Q8_0,8.5 bpw | 约 5.8 bpw(Q5_K / Q8_0) |\n| 共享专家 | Q8_0,8.5 bpw | Q5_K,5.5 bpw |\n| embedding / 输出头 | BF16(模型卡写输出头是 Q6_K,文件头显示 BF16) | Q5_K |\n| Engram 表 | 自带 Q6_K,161 GB | **不带**(ISTA 的 IQ4_NL 110 GB,或 Maya 的 Q6_K 161 GB) |\n| 合计 | 472.6 GB | 138.2 GB + Engram 表 |\n\n### 去限制方法\n\n- **Adolphsson**:基于 dealignai \"CRACK\" 的 FP8 版本,在权重层面做 abliteration,细节没公开;作者从\n  FP8 转 Q8_0 再转 4-bit。dealignai 提醒过低比特量化后拒答可能回来,Adolphsson 实测后说保持住了。\n- **AtomicChat**:只从三类张量(`attn_output_b`、`ffn_down_shexp`、`engram_wkv`)里投影掉一个拒答方向\n  (强度 2.0);路由专家逐字节保留 ISTA 的原版。改动更小,也更容易核查。\n\n### 作者自报的测量\n\n| | Adolphsson(作者自己的环境:Maya,2×3090) | AtomicChat IQ2_XXS(在 Strata 上跑) |\n|---|---|---|\n| MMLU | 83.0%(1000 题) | 82.8%(500 题) |\n| 其他 | GSM8K 92.5% | GPQA-Diamond 83.3%、AIME25 80%(与未改版相同) |\n| 去限制 | HarmBench-320:98% 服从 | JailbreakBench 拒答 0%、XSTest 误拒 0%、与未改版的 KL 0.0225 |\n| 速度 | 短提示 33.3 tok/s;860K 上下文 26.3 tok/s;prefill 825 tok/s | 没有 Maya 下的测量 |\n\nMMLU 几乎一样,说明 GSQ 的 2-bit 专家保住了不少质量。但 2-bit 和 4.5-bit 的差距通常更多体现在长推理、\n代码和冷门知识上,两边都没在同等条件下测过这些。\n\n### 在 Maya 里跑的影响(估算,未实测)\n\n- **内存**:Adolphsson 不含 Engram 表的权重约 311 GB,作者建议约 256 GB 内存加 GPU;AtomicChat 约\n  138 GB,128 GB 内存加一张 24 GB 卡就能放下。两者的 Engram 表都按需从 SSD 读,不占内存。\n- **速度**:单个路由专家 Adolphsson 约 19.5 MB,AtomicChat 约 8.6 MB。每个 token 读的专家数据少约\n  2.3 倍,显存也能多放约 2.3 倍的专家,所以 AtomicChat 解码应明显更快,专家溢出到内存或 SSD 时更明显。\n- **附带文件**:Adolphsson 带 Maya 的视觉文件和 DSpark 草稿模型(作者说草稿模型没有帮助);\n  AtomicChat 仓库不带 Engram 表,也不带视觉文件。\n\n### 怎么选\n\n- 内存加显存约 320 GB 以上、最看重质量余量:Adolphsson。它专为 Maya 制作,也有实测速度。\n- 128–192 GB:AtomicChat IQ2_XXS。放得下、更快,改动更小,有文档和基准测试。\n- 两个都放得下的话,用同一组自己的提示词各跑一遍,比两边作者的数字更可靠。\n\n## 局限\n"
+        }
+      }
+    },
+    {
+      "step_id": 162,
+      "timestamp": "2026-11-30T13:49:37.744Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Write toolu_01EZy1WJfmi7S1bQAhrAxtu8",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01EZy1WJfmi7S1bQAhrAxtu8",
+          "function_name": "Write",
+          "arguments": {
+            "file_path": "E:\\work\\AI\\project-maya\\models\\ds-uncensored\\download_repo.py",
+            "content": "\"\"\"Download every file of a HF repo into a folder with curl (resumable, retried), then check sizes and sha256.\nNo HF cache. Usage: download_repo.py REPO DEST_DIR TREE_JSON [JOBS]\"\"\"\nimport concurrent.futures as cf\nimport hashlib\nimport json\nimport pathlib\nimport subprocess\nimport sys\nimport time\n\nrepo, dest, tree = sys.argv[1], pathlib.Path(sys.argv[2]), json.loads(pathlib.Path(sys.argv[3]).read_text())\njobs = int(sys.argv[4]) if len(sys.argv) > 4 else 2\nfiles = [x for x in tree if x[\"type\"] == \"file\"]\ntotal = sum(x.get(\"size\", 0) for x in files)\n\n\ndef have(x):\n    p = dest / x[\"path\"]\n    return p.stat().st_size if p.exists() else 0\n\n\ndef fetch(x):\n    p = dest / x[\"path\"]\n    p.parent.mkdir(parents=True, exist_ok=True)\n    url = \"https://huggingface.co/%s/resolve/main/%s\" % (repo, x[\"path\"])\n    for attempt in range(1000):\n        if have(x) == x.get(\"size\", -1):\n            return x[\"path\"], \"ok\"\n        if have(x) > x.get(\"size\", 0):\n            p.unlink()\n        subprocess.run([\"curl\", \"-sS\", \"-L\", \"--fail\", \"-C\", \"-\", \"--speed-limit\", \"1024\", \"--speed-time\", \"60\",\n                        \"--connect-timeout\", \"30\", \"-o\", str(p), url], stdin=subprocess.DEVNULL)\n        if have(x) != x.get(\"size\", -1):\n            time.sleep(min(60, 5 * (attempt + 1)))\n    return x[\"path\"], \"gave up at %d of %d bytes\" % (have(x), x.get(\"size\", 0))\n\n\ndef progress(t0, base):\n    while not done:\n        h = sum(have(x) for x in files)\n        rate = (h - base) / max(1, time.time() - t0)\n        eta = (total - h) / rate if rate > 0 else 0\n        print(\"%s  %.1f / %.1f GB  %.1f MB/s  ~%dh%02dm left\" % (time.strftime(\"%H:%M:%S\"), h / 1e9, total / 1e9,\n              rate / 1e6, eta // 3600, eta % 3600 // 60), flush=True)\n        time.sleep(300)\n\n\ndone = False\nt0, base = time.time(), sum(have(x) for x in files)\nimport threading  # noqa: E402\nthreading.Thread(target=progress, args=(t0, base), daemon=True).start()\norder = sorted(files, key=lambda x: x.get(\"size\", 0))   # small files first\nwith cf.ThreadPoolExecutor(jobs) as ex:\n    for path, st in ex.map(fetch, order):\n        print(\"%s  %s: %s\" % (time.strftime(\"%H:%M:%S\"), path, st), flush=True)\ndone = True\nbad = 0\nfor x in files:\n    oid = (x.get(\"lfs\") or {}).get(\"oid\")\n    p = dest / x[\"path\"]\n    if have(x) != x.get(\"size\", -1):\n        print(\"SIZE MISMATCH\", x[\"path\"]); bad += 1; continue\n    if oid:\n        h = hashlib.sha256()\n        with p.open(\"rb\") as f:\n            for c in iter(lambda: f.read(1 << 24), b\"\"):\n                h.update(c)\n        ok = h.hexdigest() == oid\n        bad += not ok\n        print(\"sha256 %s %s\" % (\"OK \" if ok else \"BAD\", x[\"path\"]), flush=True)\nprint(\"DONE, %d problem(s), %.1f h\" % (bad, (time.time() - t0) / 3600))\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01EZy1WJfmi7S1bQAhrAxtu8",
+            "content": "File created successfully at: E:\\work\\AI\\project-maya\\models\\ds-uncensored\\download_repo.py (file state is current in your context — no need to Read it back)\n\n[metadata] {\"type\": \"create\", \"filePath\": \"E:\\\\work\\\\AI\\\\project-maya\\\\models\\\\ds-uncensored\\\\download_repo.py\", \"content\": \"\\\"\\\"\\\"Download every file of a HF repo into a folder with curl (resumable, retried), then check sizes and sha256.\\nNo HF cache. Usage: download_repo.py REPO DEST_DIR TREE_JSON [JOBS]\\\"\\\"\\\"\\nimport concurrent.futures as cf\\nimport hashlib\\nimport json\\nimport pathlib\\nimport subprocess\\nimport sys\\nimport time\\n\\nrepo, dest, tree = sys.argv[1], pathlib.Path(sys.argv[2]), json.loads(pathlib.Path(sys.argv[3]).read_text())\\njobs = int(sys.argv[4]) if len(sys.argv) > 4 else 2\\nfiles = [x for x in tree if x[\\\"type\\\"] == \\\"file\\\"]\\ntotal = sum(x.get(\\\"size\\\", 0) for x in files)\\n\\n\\ndef have(x):\\n    p = dest / x[\\\"path\\\"]\\n    return p.stat().st_size if p.exists() else 0\\n\\n\\ndef fetch(x):\\n    p = dest / x[\\\"path\\\"]\\n    p.parent.mkdir(parents=True, exist_ok=True)\\n    url = \\\"https://huggingface.co/%s/resolve/main/%s\\\" % (repo, x[\\\"path\\\"])\\n    for attempt in range(1000):\\n        if have(x) == x.get(\\\"size\\\", -1):\\n            return x[\\\"path\\\"], \\\"ok\\\"\\n        if have(x) > x.get(\\\"size\\\", 0):\\n            p.unlink()\\n        subprocess.run([\\\"curl\\\", \\\"-sS\\\", \\\"-L\\\", \\\"--fail\\\", \\\"-C\\\", \\\"-\\\", \\\"--speed-limit\\\", \\\"1024\\\", \\\"--speed-time\\\", \\\"60\\\",\\n                        \\\"--connect-timeout\\\", \\\"30\\\", \\\"-o\\\", str(p), url], stdin=subprocess.DEVNULL)\\n        if have(x) != x.get(\\\"size\\\", -1):\\n            time.sleep(min(60, 5 * (attempt + 1)))\\n    return x[\\\"path\\\"], \\\"gave up at %d of %d bytes\\\" % (have(x), x.get(\\\"size\\\", 0))\\n\\n\\ndef progress(t0, base):\\n    while not done:\\n        h = sum(have(x) for x in files)\\n        rate = (h - base) / max(1, time.time() - t0)\\n        eta = (total - h) / rate if rate > 0 else 0\\n        print(\\\"%s  %.1f / %.1f GB  %.1f MB/s  ~%dh%02dm left\\\" % (time.strftime(\\\"%H:%M:%S\\\"), h / 1e9, total / 1e9,\\n              rate / 1e6, eta // 3600, eta % 3600 // 60), flush=True)\\n        time.sleep(300)\\n\\n\\ndone = False\\nt0, base = time.time(), sum(have(x) for x in files)\\nimport threading  # noqa: E402\\nthreading.Thread(target=progress, args=(t0, base), daemon=True).start()\\norder = sorted(files, key=lambda x: x.get(\\\"size\\\", 0))   # small files first\\nwith cf.ThreadPoolExecutor(jobs) as ex:\\n    for path, st in ex.map(fetch, order):\\n        print(\\\"%s  %s: %s\\\" % (time.strftime(\\\"%H:%M:%S\\\"), path, st), flush=True)\\ndone = True\\nbad = 0\\nfor x in files:\\n    oid = (x.get(\\\"lfs\\\") or {}).get(\\\"oid\\\")\\n    p = dest / x[\\\"path\\\"]\\n    if have(x) != x.get(\\\"size\\\", -1):\\n        print(\\\"SIZE MISMATCH\\\", x[\\\"path\\\"]); bad += 1; continue\\n    if oid:\\n        h = hashlib.sha256()\\n        with p.open(\\\"rb\\\") as f:\\n            for c in iter(lambda: f.read(1 << 24), b\\\"\\\"):\\n                h.update(c)\\n        ok = h.hexdigest() == oid\\n        bad += not ok\\n        print(\\\"sha256 %s %s\\\" % (\\\"OK \\\" if ok else \\\"BAD\\\", x[\\\"path\\\"]), flush=True)\\nprint(\\\"DONE, %d problem(s), %.1f h\\\" % (bad, (time.time() - t0) / 3600))\\n\", \"structuredPatch\": [], \"originalFile\": null, \"userModified\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 217126,
+        "completion_tokens": 3778,
+        "cached_tokens": 217124,
+        "extra": {
+          "cache_creation_input_tokens": 1331,
+          "cache_read_input_tokens": 217124,
+          "output_tokens_details": {
+            "thinking_tokens": 546
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1331,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 3778,
+              "cache_read_input_tokens": 217124,
+              "cache_creation_input_tokens": 1331,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1331
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Write",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "type": "create",
+            "filePath": "E:\\work\\AI\\project-maya\\models\\ds-uncensored\\download_repo.py",
+            "content": "\"\"\"Download every file of a HF repo into a folder with curl (resumable, retried), then check sizes and sha256.\nNo HF cache. Usage: download_repo.py REPO DEST_DIR TREE_JSON [JOBS]\"\"\"\nimport concurrent.futures as cf\nimport hashlib\nimport json\nimport pathlib\nimport subprocess\nimport sys\nimport time\n\nrepo, dest, tree = sys.argv[1], pathlib.Path(sys.argv[2]), json.loads(pathlib.Path(sys.argv[3]).read_text())\njobs = int(sys.argv[4]) if len(sys.argv) > 4 else 2\nfiles = [x for x in tree if x[\"type\"] == \"file\"]\ntotal = sum(x.get(\"size\", 0) for x in files)\n\n\ndef have(x):\n    p = dest / x[\"path\"]\n    return p.stat().st_size if p.exists() else 0\n\n\ndef fetch(x):\n    p = dest / x[\"path\"]\n    p.parent.mkdir(parents=True, exist_ok=True)\n    url = \"https://huggingface.co/%s/resolve/main/%s\" % (repo, x[\"path\"])\n    for attempt in range(1000):\n        if have(x) == x.get(\"size\", -1):\n            return x[\"path\"], \"ok\"\n        if have(x) > x.get(\"size\", 0):\n            p.unlink()\n        subprocess.run([\"curl\", \"-sS\", \"-L\", \"--fail\", \"-C\", \"-\", \"--speed-limit\", \"1024\", \"--speed-time\", \"60\",\n                        \"--connect-timeout\", \"30\", \"-o\", str(p), url], stdin=subprocess.DEVNULL)\n        if have(x) != x.get(\"size\", -1):\n            time.sleep(min(60, 5 * (attempt + 1)))\n    return x[\"path\"], \"gave up at %d of %d bytes\" % (have(x), x.get(\"size\", 0))\n\n\ndef progress(t0, base):\n    while not done:\n        h = sum(have(x) for x in files)\n        rate = (h - base) / max(1, time.time() - t0)\n        eta = (total - h) / rate if rate > 0 else 0\n        print(\"%s  %.1f / %.1f GB  %.1f MB/s  ~%dh%02dm left\" % (time.strftime(\"%H:%M:%S\"), h / 1e9, total / 1e9,\n              rate / 1e6, eta // 3600, eta % 3600 // 60), flush=True)\n        time.sleep(300)\n\n\ndone = False\nt0, base = time.time(), sum(have(x) for x in files)\nimport threading  # noqa: E402\nthreading.Thread(target=progress, args=(t0, base), daemon=True).start()\norder = sorted(files, key=lambda x: x.get(\"size\", 0))   # small files first\nwith cf.ThreadPoolExecutor(jobs) as ex:\n    for path, st in ex.map(fetch, order):\n        print(\"%s  %s: %s\" % (time.strftime(\"%H:%M:%S\"), path, st), flush=True)\ndone = True\nbad = 0\nfor x in files:\n    oid = (x.get(\"lfs\") or {}).get(\"oid\")\n    p = dest / x[\"path\"]\n    if have(x) != x.get(\"size\", -1):\n        print(\"SIZE MISMATCH\", x[\"path\"]); bad += 1; continue\n    if oid:\n        h = hashlib.sha256()\n        with p.open(\"rb\") as f:\n            for c in iter(lambda: f.read(1 << 24), b\"\"):\n                h.update(c)\n        ok = h.hexdigest() == oid\n        bad += not ok\n        print(\"sha256 %s %s\" % (\"OK \" if ok else \"BAD\", x[\"path\"]), flush=True)\nprint(\"DONE, %d problem(s), %.1f h\" % (bad, (time.time() - t0) / 3600))\n",
+            "structuredPatch": [],
+            "originalFile": null,
+            "userModified": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01EZy1WJfmi7S1bQAhrAxtu8",
+            "type": "tool_result",
+            "content": "File created successfully at: E:\\work\\AI\\project-maya\\models\\ds-uncensored\\download_repo.py (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "metadata": {
+          "tool_use_result": {
+            "type": "create",
+            "filePath": "E:\\work\\AI\\project-maya\\models\\ds-uncensored\\download_repo.py",
+            "content": "\"\"\"Download every file of a HF repo into a folder with curl (resumable, retried), then check sizes and sha256.\nNo HF cache. Usage: download_repo.py REPO DEST_DIR TREE_JSON [JOBS]\"\"\"\nimport concurrent.futures as cf\nimport hashlib\nimport json\nimport pathlib\nimport subprocess\nimport sys\nimport time\n\nrepo, dest, tree = sys.argv[1], pathlib.Path(sys.argv[2]), json.loads(pathlib.Path(sys.argv[3]).read_text())\njobs = int(sys.argv[4]) if len(sys.argv) > 4 else 2\nfiles = [x for x in tree if x[\"type\"] == \"file\"]\ntotal = sum(x.get(\"size\", 0) for x in files)\n\n\ndef have(x):\n    p = dest / x[\"path\"]\n    return p.stat().st_size if p.exists() else 0\n\n\ndef fetch(x):\n    p = dest / x[\"path\"]\n    p.parent.mkdir(parents=True, exist_ok=True)\n    url = \"https://huggingface.co/%s/resolve/main/%s\" % (repo, x[\"path\"])\n    for attempt in range(1000):\n        if have(x) == x.get(\"size\", -1):\n            return x[\"path\"], \"ok\"\n        if have(x) > x.get(\"size\", 0):\n            p.unlink()\n        subprocess.run([\"curl\", \"-sS\", \"-L\", \"--fail\", \"-C\", \"-\", \"--speed-limit\", \"1024\", \"--speed-time\", \"60\",\n                        \"--connect-timeout\", \"30\", \"-o\", str(p), url], stdin=subprocess.DEVNULL)\n        if have(x) != x.get(\"size\", -1):\n            time.sleep(min(60, 5 * (attempt + 1)))\n    return x[\"path\"], \"gave up at %d of %d bytes\" % (have(x), x.get(\"size\", 0))\n\n\ndef progress(t0, base):\n    while not done:\n        h = sum(have(x) for x in files)\n        rate = (h - base) / max(1, time.time() - t0)\n        eta = (total - h) / rate if rate > 0 else 0\n        print(\"%s  %.1f / %.1f GB  %.1f MB/s  ~%dh%02dm left\" % (time.strftime(\"%H:%M:%S\"), h / 1e9, total / 1e9,\n              rate / 1e6, eta // 3600, eta % 3600 // 60), flush=True)\n        time.sleep(300)\n\n\ndone = False\nt0, base = time.time(), sum(have(x) for x in files)\nimport threading  # noqa: E402\nthreading.Thread(target=progress, args=(t0, base), daemon=True).start()\norder = sorted(files, key=lambda x: x.get(\"size\", 0))   # small files first\nwith cf.ThreadPoolExecutor(jobs) as ex:\n    for path, st in ex.map(fetch, order):\n        print(\"%s  %s: %s\" % (time.strftime(\"%H:%M:%S\"), path, st), flush=True)\ndone = True\nbad = 0\nfor x in files:\n    oid = (x.get(\"lfs\") or {}).get(\"oid\")\n    p = dest / x[\"path\"]\n    if have(x) != x.get(\"size\", -1):\n        print(\"SIZE MISMATCH\", x[\"path\"]); bad += 1; continue\n    if oid:\n        h = hashlib.sha256()\n        with p.open(\"rb\") as f:\n            for c in iter(lambda: f.read(1 << 24), b\"\"):\n                h.update(c)\n        ok = h.hexdigest() == oid\n        bad += not ok\n        print(\"sha256 %s %s\" % (\"OK \" if ok else \"BAD\", x[\"path\"]), flush=True)\nprint(\"DONE, %d problem(s), %.1f h\" % (bad, (time.time() - t0) / 3600))\n",
+            "structuredPatch": [],
+            "originalFile": null,
+            "userModified": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01EZy1WJfmi7S1bQAhrAxtu8",
+            "type": "tool_result",
+            "content": "File created successfully at: E:\\work\\AI\\project-maya\\models\\ds-uncensored\\download_repo.py (file state is current in your context — no need to Read it back)"
+          }
+        },
+        "raw_arguments": {
+          "file_path": "E:\\work\\AI\\project-maya\\models\\ds-uncensored\\download_repo.py",
+          "content": "\"\"\"Download every file of a HF repo into a folder with curl (resumable, retried), then check sizes and sha256.\nNo HF cache. Usage: download_repo.py REPO DEST_DIR TREE_JSON [JOBS]\"\"\"\nimport concurrent.futures as cf\nimport hashlib\nimport json\nimport pathlib\nimport subprocess\nimport sys\nimport time\n\nrepo, dest, tree = sys.argv[1], pathlib.Path(sys.argv[2]), json.loads(pathlib.Path(sys.argv[3]).read_text())\njobs = int(sys.argv[4]) if len(sys.argv) > 4 else 2\nfiles = [x for x in tree if x[\"type\"] == \"file\"]\ntotal = sum(x.get(\"size\", 0) for x in files)\n\n\ndef have(x):\n    p = dest / x[\"path\"]\n    return p.stat().st_size if p.exists() else 0\n\n\ndef fetch(x):\n    p = dest / x[\"path\"]\n    p.parent.mkdir(parents=True, exist_ok=True)\n    url = \"https://huggingface.co/%s/resolve/main/%s\" % (repo, x[\"path\"])\n    for attempt in range(1000):\n        if have(x) == x.get(\"size\", -1):\n            return x[\"path\"], \"ok\"\n        if have(x) > x.get(\"size\", 0):\n            p.unlink()\n        subprocess.run([\"curl\", \"-sS\", \"-L\", \"--fail\", \"-C\", \"-\", \"--speed-limit\", \"1024\", \"--speed-time\", \"60\",\n                        \"--connect-timeout\", \"30\", \"-o\", str(p), url], stdin=subprocess.DEVNULL)\n        if have(x) != x.get(\"size\", -1):\n            time.sleep(min(60, 5 * (attempt + 1)))\n    return x[\"path\"], \"gave up at %d of %d bytes\" % (have(x), x.get(\"size\", 0))\n\n\ndef progress(t0, base):\n    while not done:\n        h = sum(have(x) for x in files)\n        rate = (h - base) / max(1, time.time() - t0)\n        eta = (total - h) / rate if rate > 0 else 0\n        print(\"%s  %.1f / %.1f GB  %.1f MB/s  ~%dh%02dm left\" % (time.strftime(\"%H:%M:%S\"), h / 1e9, total / 1e9,\n              rate / 1e6, eta // 3600, eta % 3600 // 60), flush=True)\n        time.sleep(300)\n\n\ndone = False\nt0, base = time.time(), sum(have(x) for x in files)\nimport threading  # noqa: E402\nthreading.Thread(target=progress, args=(t0, base), daemon=True).start()\norder = sorted(files, key=lambda x: x.get(\"size\", 0))   # small files first\nwith cf.ThreadPoolExecutor(jobs) as ex:\n    for path, st in ex.map(fetch, order):\n        print(\"%s  %s: %s\" % (time.strftime(\"%H:%M:%S\"), path, st), flush=True)\ndone = True\nbad = 0\nfor x in files:\n    oid = (x.get(\"lfs\") or {}).get(\"oid\")\n    p = dest / x[\"path\"]\n    if have(x) != x.get(\"size\", -1):\n        print(\"SIZE MISMATCH\", x[\"path\"]); bad += 1; continue\n    if oid:\n        h = hashlib.sha256()\n        with p.open(\"rb\") as f:\n            for c in iter(lambda: f.read(1 << 24), b\"\"):\n                h.update(c)\n        ok = h.hexdigest() == oid\n        bad += not ok\n        print(\"sha256 %s %s\" % (\"OK \" if ok else \"BAD\", x[\"path\"]), flush=True)\nprint(\"DONE, %d problem(s), %.1f h\" % (bad, (time.time() - t0) / 3600))\n"
+        }
+      }
+    },
+    {
+      "step_id": 163,
+      "timestamp": "2026-11-30T13:49:41.894Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_013acdKFrHG3Cn4aB3fBSSa9",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_013acdKFrHG3Cn4aB3fBSSa9",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "D=models/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF && python -I models/ds-uncensored/download_repo.py Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF $D models/ds-uncensored/meta/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/_tree.json 2 > models/ds-uncensored/download-adolphsson.log 2>&1",
+            "description": "Download full Adolphsson repo in background",
+            "run_in_background": true
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_013acdKFrHG3Cn4aB3fBSSa9",
+            "content": "Command running in background with ID: bq69ohegs. Output is being written to: C:\\Users\\WEILU~1\\AppData\\Local\\Temp\\claude\\d139e917b314a554\\25c75f46-1f51-492f-90c4-830d68bc4f31\\tasks\\bq69ohegs.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.\n\n[metadata] {\"noOutputExpected\": false, \"backgroundTaskId\": \"bq69ohegs\"}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 218457,
+        "completion_tokens": 363,
+        "cached_tokens": 218455,
+        "extra": {
+          "cache_creation_input_tokens": 3938,
+          "cache_read_input_tokens": 218455,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 3938,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 363,
+              "cache_read_input_tokens": 218455,
+              "cache_creation_input_tokens": 3938,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3938
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false,
+            "backgroundTaskId": "bq69ohegs"
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_013acdKFrHG3Cn4aB3fBSSa9",
+            "type": "tool_result",
+            "content": "Command running in background with ID: bq69ohegs. Output is being written to: C:\\Users\\WEILU~1\\AppData\\Local\\Temp\\claude\\d139e917b314a554\\25c75f46-1f51-492f-90c4-830d68bc4f31\\tasks\\bq69ohegs.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false,
+            "backgroundTaskId": "bq69ohegs"
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_013acdKFrHG3Cn4aB3fBSSa9",
+            "type": "tool_result",
+            "content": "Command running in background with ID: bq69ohegs. Output is being written to: C:\\Users\\WEILU~1\\AppData\\Local\\Temp\\claude\\d139e917b314a554\\25c75f46-1f51-492f-90c4-830d68bc4f31\\tasks\\bq69ohegs.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "D=models/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF && python -I models/ds-uncensored/download_repo.py Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF $D models/ds-uncensored/meta/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/_tree.json 2 > models/ds-uncensored/download-adolphsson.log 2>&1",
+          "description": "Download full Adolphsson repo in background",
+          "run_in_background": true
+        }
+      }
+    },
+    {
+      "step_id": 164,
+      "timestamp": "2026-11-30T13:49:46.958Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_01XjYPacnNk4bTyfBDDsdSgF",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01XjYPacnNk4bTyfBDDsdSgF",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "cat models/ds-uncensored/download-adolphsson.log; ls models/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF | head -30",
+            "description": "Confirm download started"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01XjYPacnNk4bTyfBDDsdSgF",
+            "content": "15:49:45  1.9 / 482.1 GB  0.0 MB/s  ~0h00m left\r\n15:49:45  tokenizer.json: ok\r\n15:49:45  LICENSE: ok\r\n15:49:45  ds4.txt: ok\r\n15:49:45  NOTICE: ok\r\n15:49:46  .gitattributes: ok\r\n15:49:46  chat_template.jinja: ok\r\n15:49:46  README.md: ok\r\n15:49:46  vision.json: ok\r\n15:49:47  dspark.json: ok\r\n15:49:47  token_type.json: ok\r\nDeepSeek-V4.1-Flash-mmproj-BF16.gguf\nLICENSE\nNOTICE\nREADME.md\nchat_template.jinja\nds4.txt\ndspark.json\nmerges.txt\ntoken_type.json\ntokenizer.json\nvision.bin\nvision.json\nvocab.json\n\n[stdout]\n15:49:45  1.9 / 482.1 GB  0.0 MB/s  ~0h00m left\r\n15:49:45  tokenizer.json: ok\r\n15:49:45  LICENSE: ok\r\n15:49:45  ds4.txt: ok\r\n15:49:45  NOTICE: ok\r\n15:49:46  .gitattributes: ok\r\n15:49:46  chat_template.jinja: ok\r\n15:49:46  README.md: ok\r\n15:49:46  vision.json: ok\r\n15:49:47  dspark.json: ok\r\n15:49:47  token_type.json: ok\r\nDeepSeek-V4.1-Flash-mmproj-BF16.gguf\nLICENSE\nNOTICE\nREADME.md\nchat_template.jinja\nds4.txt\ndspark.json\nmerges.txt\ntoken_type.json\ntokenizer.json\nvision.bin\nvision.json\nvocab.json\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 222395,
+        "completion_tokens": 174,
+        "cached_tokens": 222393,
+        "extra": {
+          "cache_creation_input_tokens": 533,
+          "cache_read_input_tokens": 222393,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 533,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 174,
+              "cache_read_input_tokens": 222393,
+              "cache_creation_input_tokens": 533,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 533
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "15:49:45  1.9 / 482.1 GB  0.0 MB/s  ~0h00m left\r\n15:49:45  tokenizer.json: ok\r\n15:49:45  LICENSE: ok\r\n15:49:45  ds4.txt: ok\r\n15:49:45  NOTICE: ok\r\n15:49:46  .gitattributes: ok\r\n15:49:46  chat_template.jinja: ok\r\n15:49:46  README.md: ok\r\n15:49:46  vision.json: ok\r\n15:49:47  dspark.json: ok\r\n15:49:47  token_type.json: ok\r\nDeepSeek-V4.1-Flash-mmproj-BF16.gguf\nLICENSE\nNOTICE\nREADME.md\nchat_template.jinja\nds4.txt\ndspark.json\nmerges.txt\ntoken_type.json\ntokenizer.json\nvision.bin\nvision.json\nvocab.json",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01XjYPacnNk4bTyfBDDsdSgF",
+            "type": "tool_result",
+            "content": "15:49:45  1.9 / 482.1 GB  0.0 MB/s  ~0h00m left\r\n15:49:45  tokenizer.json: ok\r\n15:49:45  LICENSE: ok\r\n15:49:45  ds4.txt: ok\r\n15:49:45  NOTICE: ok\r\n15:49:46  .gitattributes: ok\r\n15:49:46  chat_template.jinja: ok\r\n15:49:46  README.md: ok\r\n15:49:46  vision.json: ok\r\n15:49:47  dspark.json: ok\r\n15:49:47  token_type.json: ok\r\nDeepSeek-V4.1-Flash-mmproj-BF16.gguf\nLICENSE\nNOTICE\nREADME.md\nchat_template.jinja\nds4.txt\ndspark.json\nmerges.txt\ntoken_type.json\ntokenizer.json\nvision.bin\nvision.json\nvocab.json",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "15:49:45  1.9 / 482.1 GB  0.0 MB/s  ~0h00m left\r\n15:49:45  tokenizer.json: ok\r\n15:49:45  LICENSE: ok\r\n15:49:45  ds4.txt: ok\r\n15:49:45  NOTICE: ok\r\n15:49:46  .gitattributes: ok\r\n15:49:46  chat_template.jinja: ok\r\n15:49:46  README.md: ok\r\n15:49:46  vision.json: ok\r\n15:49:47  dspark.json: ok\r\n15:49:47  token_type.json: ok\r\nDeepSeek-V4.1-Flash-mmproj-BF16.gguf\nLICENSE\nNOTICE\nREADME.md\nchat_template.jinja\nds4.txt\ndspark.json\nmerges.txt\ntoken_type.json\ntokenizer.json\nvision.bin\nvision.json\nvocab.json",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01XjYPacnNk4bTyfBDDsdSgF",
+            "type": "tool_result",
+            "content": "15:49:45  1.9 / 482.1 GB  0.0 MB/s  ~0h00m left\r\n15:49:45  tokenizer.json: ok\r\n15:49:45  LICENSE: ok\r\n15:49:45  ds4.txt: ok\r\n15:49:45  NOTICE: ok\r\n15:49:46  .gitattributes: ok\r\n15:49:46  chat_template.jinja: ok\r\n15:49:46  README.md: ok\r\n15:49:46  vision.json: ok\r\n15:49:47  dspark.json: ok\r\n15:49:47  token_type.json: ok\r\nDeepSeek-V4.1-Flash-mmproj-BF16.gguf\nLICENSE\nNOTICE\nREADME.md\nchat_template.jinja\nds4.txt\ndspark.json\nmerges.txt\ntoken_type.json\ntokenizer.json\nvision.bin\nvision.json\nvocab.json",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "cat models/ds-uncensored/download-adolphsson.log; ls models/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF | head -30",
+          "description": "Confirm download started"
+        }
+      }
+    },
+    {
+      "step_id": 165,
+      "timestamp": "2026-11-30T13:49:56.515Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 222928,
+        "completion_tokens": 841,
+        "cached_tokens": 222926,
+        "extra": {
+          "cache_creation_input_tokens": 472,
+          "cache_read_input_tokens": 222926,
+          "output_tokens_details": {
+            "thinking_tokens": 41
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 472,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 841,
+              "cache_read_input_tokens": 222926,
+              "cache_creation_input_tokens": 472,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 472
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 166,
+      "timestamp": "2026-11-30T13:49:56.610Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "I've added the comparison to `docs/DS-uncensored.md` and started downloading the whole Adolphsson repo in the background. It should take about **12 hours**.\n\n**Speed test:**\n- The 0.97 GB `DeepSeek-V4.1-Flash-mmproj-BF16.gguf` downloaded in 86 s on one stream: **11.3 MB/s**.\n- `vision.bin` (also about 1 GB) split across 4 parallel streams also gave **11.2 MB/s**. So the limit is your connection (about 90 Mbit/s), and Maya's 4-stream downloader wouldn't speed it up either.\n- Both test files passed the sha256 check and are already in place, so they won't be downloaded again.\n- Estimate: 480 GB left ÷ 11.3 MB/s ≈ **11.8 hours**, finishing around 3:30–4:00 tomorrow morning. Longer if the connection is used for other things.\n\n**Download:**\n- **Location:** `models/Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF/`. It's under gitignore and uses no HF cache, so nothing goes to drive C.\n- **Download method:** curl, 2 files at a time, small files first. The small files are already done.\n- **If it gets interrupted:** each file resumes from where it stopped, and the script itself can just be rerun.\n- **Disk space:** the repo is 482 GB in total, and drive E has 1.1 TB free.\n- **Progress:** `models/ds-uncensored/download-adolphsson.log` gets a line every 5 minutes with GB done, speed and time left.\n- **When it finishes,** every file is checked for size and sha256, and the last line reads `DONE, N problem(s)`. I'll report the result then.\n\n**Doc:** the new comparison section covers precision and size, how each removed the refusals, the numbers each author reports (labelled as not directly comparable), the impact on memory and speed in Maya, and which to choose. Neither file is committed.\n\nAfter the download, the next step is the one its model card describes: `./maya.sh --setup --model-dir <that folder>`, which generates the pack and the config. The card also has a `gpu-unlock` section; it changes the GPU's driver and boot settings, so I wouldn't follow that part without reading it closely first.",
+      "metrics": {
+        "prompt_tokens": 222928,
+        "completion_tokens": 841,
+        "cached_tokens": 222926,
+        "extra": {
+          "cache_creation_input_tokens": 472,
+          "cache_read_input_tokens": 222926,
+          "output_tokens_details": {
+            "thinking_tokens": 41
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 472,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 841,
+              "cache_read_input_tokens": 222926,
+              "cache_creation_input_tokens": 472,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 472
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
     }
   ],
   "final_metrics": {
-    "total_prompt_tokens": 17499621,
-    "total_completion_tokens": 135208,
-    "total_cached_tokens": 17499319,
-    "total_steps": 145,
+    "total_prompt_tokens": 21821427,
+    "total_completion_tokens": 161363,
+    "total_cached_tokens": 21821081,
+    "total_steps": 166,
     "extra": {
       "service_tiers": [
         "standard"
       ],
-      "total_cache_creation_input_tokens": 497175,
-      "total_cache_read_input_tokens": 17499319
+      "total_cache_creation_input_tokens": 522028,
+      "total_cache_read_input_tokens": 21821081
     }
   }
 }

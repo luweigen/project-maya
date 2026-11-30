@@ -81,6 +81,55 @@ EXL3 同样 `--model-dir`(目录要可写,pack 写在里面)。
 - drowzeys 两个仓库:283 / 166 赞但 0 下载,可疑,未看。
 - 1017 之前的 V4.1-Flash 衍生(仓库名无 `1017`):Maya 针对 1017,未核对。
 
+## 对比:Adolphsson Q4_K-IQ4_XS vs AtomicChat GSQ-RCO IQ2_XXS
+
+精度和大小由文件头算出;效果数字来自两边作者的模型卡,测试集、样本数和运行环境都不同,只能当参考,不能直接比。
+
+### 精度与大小
+
+| 部分 | Adolphsson Q4_K-IQ4_XS | AtomicChat IQ2_XXS |
+|---|---|---|
+| 路由专家 | gate/up Q4_K 4.5 bpw,down IQ4_XS 4.25 bpw,**300 GB** | 按层混合 IQ1_M / IQ2_XXS / IQ2_XS,约 1.9–2.0 bpw,**132 GB**(GSQ 学习舍入 + imatrix) |
+| 注意力 | Q8_0,8.5 bpw | 约 5.8 bpw(Q5_K / Q8_0) |
+| 共享专家 | Q8_0,8.5 bpw | Q5_K,5.5 bpw |
+| embedding / 输出头 | BF16(模型卡写输出头是 Q6_K,文件头显示 BF16) | Q5_K |
+| Engram 表 | 自带 Q6_K,161 GB | **不带**(ISTA 的 IQ4_NL 110 GB,或 Maya 的 Q6_K 161 GB) |
+| 合计 | 472.6 GB | 138.2 GB + Engram 表 |
+
+### 去限制方法
+
+- **Adolphsson**:基于 dealignai "CRACK" 的 FP8 版本,在权重层面做 abliteration,细节没公开;作者从
+  FP8 转 Q8_0 再转 4-bit。dealignai 提醒过低比特量化后拒答可能回来,Adolphsson 实测后说保持住了。
+- **AtomicChat**:只从三类张量(`attn_output_b`、`ffn_down_shexp`、`engram_wkv`)里投影掉一个拒答方向
+  (强度 2.0);路由专家逐字节保留 ISTA 的原版。改动更小,也更容易核查。
+
+### 作者自报的测量
+
+| | Adolphsson(作者自己的环境:Maya,2×3090) | AtomicChat IQ2_XXS(在 Strata 上跑) |
+|---|---|---|
+| MMLU | 83.0%(1000 题) | 82.8%(500 题) |
+| 其他 | GSM8K 92.5% | GPQA-Diamond 83.3%、AIME25 80%(与未改版相同) |
+| 去限制 | HarmBench-320:98% 服从 | JailbreakBench 拒答 0%、XSTest 误拒 0%、与未改版的 KL 0.0225 |
+| 速度 | 短提示 33.3 tok/s;860K 上下文 26.3 tok/s;prefill 825 tok/s | 没有 Maya 下的测量 |
+
+MMLU 几乎一样,说明 GSQ 的 2-bit 专家保住了不少质量。但 2-bit 和 4.5-bit 的差距通常更多体现在长推理、
+代码和冷门知识上,两边都没在同等条件下测过这些。
+
+### 在 Maya 里跑的影响(估算,未实测)
+
+- **内存**:Adolphsson 不含 Engram 表的权重约 311 GB,作者建议约 256 GB 内存加 GPU;AtomicChat 约
+  138 GB,128 GB 内存加一张 24 GB 卡就能放下。两者的 Engram 表都按需从 SSD 读,不占内存。
+- **速度**:单个路由专家 Adolphsson 约 19.5 MB,AtomicChat 约 8.6 MB。每个 token 读的专家数据少约
+  2.3 倍,显存也能多放约 2.3 倍的专家,所以 AtomicChat 解码应明显更快,专家溢出到内存或 SSD 时更明显。
+- **附带文件**:Adolphsson 带 Maya 的视觉文件和 DSpark 草稿模型(作者说草稿模型没有帮助);
+  AtomicChat 仓库不带 Engram 表,也不带视觉文件。
+
+### 怎么选
+
+- 内存加显存约 320 GB 以上、最看重质量余量:Adolphsson。它专为 Maya 制作,也有实测速度。
+- 128–192 GB:AtomicChat IQ2_XXS。放得下、更快,改动更小,有文档和基准测试。
+- 两个都放得下的话,用同一组自己的提示词各跑一遍,比两边作者的数字更可靠。
+
 ## 局限
 
 - 只看头部:不检查数值、维度是否与 1017 一致(专家数例外,已列出)、分片是否完整可下载。
