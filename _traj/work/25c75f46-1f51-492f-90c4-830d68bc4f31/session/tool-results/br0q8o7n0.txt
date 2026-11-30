@@ -1,0 +1,374 @@
+314M	models/ds-uncensored/meta
+
+[exited with code 0]
+# Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-Coder-GGUF
+  [NO] DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-Coder-IQ2_XXS files=5 72.1GB arch=deepseek41
+      experts: {'down IQ1_M': 28, 'down IQ2_XS': 4, 'down IQ2_XXS': 8, 'gate IQ1_M': 16, 'gate IQ2_XS': 7, 'gate IQ2_XXS': 17, 'up IQ1_M': 16, 'up IQ2_XS': 7, 'up IQ2_XXS': 17}
+      dense: {'Q5_K': 243, 'Q8_0': 80, 'BF16': 67, 'F32': 82}
+      embedding: Q5_K
+      PROBLEM: 5 of 6 shards present in the repo folder
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DeepSeek-V4.1-Flash-Engram-IQ4_NL files=1 110.6GB arch=None
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (1): per_layer_token_embd.weight x1
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] mmproj-DeepSeek-V4.1-Flash-1017-BF16 files=1 1.0GB arch=clip
+      PROBLEM: architecture 'clip', pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (298): v.blk.N.lnN.weight x64, v.blk.N.attn_out.bias x32, v.blk.N.attn_out.weight x32, v.blk.N.attn_qkv.bias x32, v.blk.N.attn_qkv.weight x32, v.blk.N.ffn_gate.weight x32, v.blk.N.ffn_up.weight x32, v.blk.N.ffn_down.weight x32
+      note: non-standard metadata keys: clip.has_vision_encoder, clip.projector_type, clip.use_silu, clip.vision.attention.head_count, clip.vision.attention.layer_norm_epsilon, clip.vision.block_count, clip.vision.embedding_length, clip.vision.feed_forward_length, clip.vision.image_mean, clip.vision.image_min_p
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+# Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-GGUF
+  [NO] DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS files=5 138.6GB arch=deepseek41
+      experts: {'down IQ1_M': 28, 'down IQ2_XS': 4, 'down IQ2_XXS': 8, 'gate IQ1_M': 16, 'gate IQ2_XS': 7, 'gate IQ2_XXS': 17, 'up IQ1_M': 16, 'up IQ2_XS': 7, 'up IQ2_XXS': 17}
+      dense: {'Q5_K': 176, 'Q8_0': 107, 'Q6_K': 40, 'BF16': 67, 'F32': 82}
+      embedding: Q5_K
+      PROBLEM: 5 of 6 shards present in the repo folder
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DeepSeek-V4.1-Flash-Engram-IQ4_NL files=1 110.6GB arch=None
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (1): per_layer_token_embd.weight x1
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] mmproj-DeepSeek-V4.1-Flash-1017-BF16 files=1 1.0GB arch=clip
+      PROBLEM: architecture 'clip', pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (298): v.blk.N.lnN.weight x64, v.blk.N.attn_out.bias x32, v.blk.N.attn_out.weight x32, v.blk.N.attn_qkv.bias x32, v.blk.N.attn_qkv.weight x32, v.blk.N.ffn_gate.weight x32, v.blk.N.ffn_up.weight x32, v.blk.N.ffn_down.weight x32
+      note: non-standard metadata keys: clip.has_vision_encoder, clip.projector_type, clip.use_silu, clip.vision.attention.head_count, clip.vision.attention.layer_norm_epsilon, clip.vision.block_count, clip.vision.embedding_length, clip.vision.feed_forward_length, clip.vision.image_mean, clip.vision.image_min_p
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+# Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF
+  [OK] DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS files=11 471.6GB arch=deepseek41
+      experts: {'down IQ4_XS': 40, 'gate Q4_K': 40, 'up Q4_K': 40}
+      dense: {'BF16': 49, 'Q8_0': 337, 'F32': 88}
+      embedding: BF16
+      engram_tables: {'Q6_K': 2}
+  [NO] DeepSeek-V4.1-Flash-mmproj-BF16 files=1 1.0GB arch=clip
+      PROBLEM: architecture 'clip', pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (299): v.blk.N.lnN.weight x64, v.blk.N.attn_out.bias x32, v.blk.N.attn_out.weight x32, v.blk.N.attn_qkv.bias x32, v.blk.N.attn_qkv.weight x32, v.blk.N.ffn_gate.weight x32, v.blk.N.ffn_up.weight x32, v.blk.N.ffn_down.weight x32
+      note: non-standard metadata keys: clip.has_vision_encoder, clip.projector_type, clip.use_silu, clip.vision.attention.head_count, clip.vision.attention.layer_norm_epsilon, clip.vision.block_count, clip.vision.dsv4.max_n_token, clip.vision.dsv4.max_wh_ratio, clip.vision.embedding_length, clip.vision.feed_fo
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+# Adolphsson/DeepSeek-V4.1-Flash-UNCENSORED-GGUF
+  [NO] DeepSeek-V4.1-Flash-mmproj-BF16 files=1 1.0GB arch=clip
+      PROBLEM: architecture 'clip', pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (299): v.blk.N.lnN.weight x64, v.blk.N.attn_out.bias x32, v.blk.N.attn_out.weight x32, v.blk.N.attn_qkv.bias x32, v.blk.N.attn_qkv.weight x32, v.blk.N.ffn_gate.weight x32, v.blk.N.ffn_up.weight x32, v.blk.N.ffn_down.weight x32
+      note: non-standard metadata keys: clip.has_vision_encoder, clip.projector_type, clip.use_silu, clip.vision.attention.head_count, clip.vision.attention.layer_norm_epsilon, clip.vision.block_count, clip.vision.dsv4.max_n_token, clip.vision.dsv4.max_wh_ratio, clip.vision.embedding_length, clip.vision.feed_fo
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DeepSeek-V4.1-Flash-UNCENSORED-Q2_K files=6 270.6GB arch=deepseek41
+      experts: {'down Q3_K': 40, 'gate Q2_K': 40, 'up Q2_K': 40}
+      dense: {'F16': 1, 'Q8_0': 307, 'Q4_K': 120, 'BF16': 44, 'Q6_K': 2}
+      embedding: F16
+      engram_tables: {'Q2_K': 2}
+      PROBLEM: token embedding in F16 (BF16, Q8_0, Q4_K, Q5_K or Q6_K)
+      PROBLEM: Engram tables in ['Q2_K']
+  [NO] DeepSeek-V4.1-Flash-UNCENSORED-Q3_K_M files=9 351.7GB arch=deepseek41
+      experts: {'down Q4_K': 40, 'gate Q3_K': 40, 'up Q3_K': 40}
+      dense: {'F16': 1, 'Q8_0': 307, 'Q5_K': 120, 'BF16': 44, 'Q6_K': 2}
+      embedding: F16
+      engram_tables: {'Q3_K': 2}
+      PROBLEM: token embedding in F16 (BF16, Q8_0, Q4_K, Q5_K or Q6_K)
+      PROBLEM: Engram tables in ['Q3_K']
+  [NO] DeepSeek-V4.1-Flash-UNCENSORED-Q4_K_M files=3 426.1GB arch=deepseek41
+      experts: {'down Q4_K': 40, 'gate Q4_K': 40, 'up Q4_K': 40}
+      dense: {'F16': 1, 'Q8_0': 307, 'Q6_K': 122, 'BF16': 44}
+      embedding: F16
+      engram_tables: {'Q4_K': 2}
+      PROBLEM: token embedding in F16 (BF16, Q8_0, Q4_K, Q5_K or Q6_K)
+      PROBLEM: Engram tables in ['Q4_K']
+  [OK] DeepSeek-V4.1-Flash-UNCENSORED-Q8_0 files=4 508.0GB arch=deepseek41
+      experts: {'down MXFP4': 40, 'gate MXFP4': 40, 'up MXFP4': 40}
+      dense: {'Q8_0': 330, 'BF16': 64, 'F32': 80}
+      embedding: BF16
+      engram_tables: {'Q8_0': 2}
+# AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-DwarfStar-GGUF
+  [NO] DeepSeek-V4.1-Flash-1017-Uncensored-IQ2_XXS-Q2_K-imatrix files=1 365.7GB arch=deepseek41
+      experts: {'down Q2_K': 40, 'gate IQ2_XXS': 40, 'up IQ2_XXS': 40}
+      dense: {'Q8_0': 321, 'F16': 109, 'F32': 40}
+      embedding: F16
+      PROBLEM: tensor types pack_gguf does not read: {'type 24': 2}
+      PROBLEM: tensors pack_gguf does not map (4): blk.N.engram_q_norm.weight x2, blk.N.engram_k_norm.weight x2
+      PROBLEM: token embedding in F16 (BF16, Q8_0, Q4_K, Q5_K or Q6_K)
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+# AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GGUF
+  [NO] DeepSeek-V4.1-Flash-1017-Uncensored-2.67bpw-IQ1_M/DeepSeek-V4.1-Flash-1017-Uncensored-2.67bpw-IQ1_M files=6 250.4GB arch=deepseek41
+      experts: {'down IQ1_S': 5, 'down IQ2_S': 10, 'down IQ2_XS': 10, 'down IQ2_XXS': 15, 'gate IQ1_S': 20, 'gate IQ2_XS': 2, 'gate IQ2_XXS': 18, 'up IQ1_S': 20, 'up IQ2_XS': 2, 'up IQ2_XXS': 18}
+      dense: {'Q6_K': 203, 'Q8_0': 81, 'F32': 122, 'BF16': 27, 'Q5_K': 39}
+      embedding: Q8_0
+      PROBLEM: tensors pack_gguf does not map (1): per_layer_token_embd.weight x1
+      note: non-standard metadata keys: atomic.abliterate.directions_sha256, atomic.abliterate.layers, atomic.abliterate.per_layer, atomic.abliterate.row, atomic.abliterate.scale, atomic.abliterate.sets, atomic.abliterate.writers
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DeepSeek-V4.1-Flash-1017-Uncensored-3.58bpw-Q2_K/DeepSeek-V4.1-Flash-1017-Uncensored-3.58bpw-Q2_K files=8 334.8GB arch=deepseek41
+      experts: {'down IQ2_XXS': 3, 'down IQ3_S': 10, 'down IQ3_XXS': 20, 'down MXFP4': 7, 'gate IQ2_S': 10, 'gate IQ2_XS': 2, 'gate IQ2_XXS': 13, 'gate IQ3_XXS': 15, 'up IQ2_S': 10, 'up IQ2_XS': 2, 'up IQ2_XXS': 13, 'up IQ3_XXS': 15}
+      dense: {'Q6_K': 107, 'Q8_0': 216, 'F32': 122, 'BF16': 27}
+      embedding: Q8_0
+      PROBLEM: tensors pack_gguf does not map (1): per_layer_token_embd.weight x1
+      note: non-standard metadata keys: atomic.abliterate.directions_sha256, atomic.abliterate.layers, atomic.abliterate.per_layer, atomic.abliterate.row, atomic.abliterate.scale, atomic.abliterate.sets, atomic.abliterate.writers
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] lora/DeepSeek-V4.1-Flash-1017-Uncensored-LoRA files=1 0.5GB arch=deepseek41
+      PROBLEM: tensors pack_gguf does not map (244): blk.N.attn_output_b.weight.lora_a x40, blk.N.attn_output_b.weight.lora_b x40, blk.N.ffn_down_exps.weight.lora_a x40, blk.N.ffn_down_exps.weight.lora_b x40, blk.N.ffn_down_shexp.weight.lora_a x40, blk.N.ffn_down_shexp.weight.lora_b x40, blk.N.engram_kv.weight.lor
+      note: non-standard metadata keys: adapter.lora_alpha, adapter.type, atomic.abliterate.base, atomic.abliterate.directions, atomic.abliterate.directions_path, atomic.abliterate.directions_sha256, atomic.abliterate.layer_weights, atomic.abliterate.layers, atomic.abliterate.per_layer, atomic.abliterate.rank, 
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+# AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF
+  [NO] DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ1_M files=4 120.7GB arch=deepseek41
+      experts: {'down IQ1_M': 9, 'down IQ1_S': 27, 'down IQ2_S': 2, 'down IQ2_XXS': 2, 'gate IQ1_M': 3, 'gate IQ1_S': 28, 'gate IQ2_XXS': 9, 'up IQ1_M': 3, 'up IQ1_S': 28, 'up IQ2_XXS': 9}
+      dense: {'Q8_0': 80, 'Q5_K': 243, 'BF16': 71, 'F32': 80}
+      embedding: Q5_K
+      PROBLEM: tensor types pack_gguf does not read: {'type 26': 1, 'type 27': 3}
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XS files=4 155.2GB arch=deepseek41
+      experts: {'down IQ2_S': 10, 'down IQ2_XS': 11, 'down IQ2_XXS': 18, 'down IQ3_XXS': 1, 'gate IQ2_S': 3, 'gate IQ2_XS': 8, 'gate IQ2_XXS': 29, 'up IQ2_S': 3, 'up IQ2_XS': 8, 'up IQ2_XXS': 29}
+      dense: {'Q8_0': 80, 'Q5_K': 243, 'BF16': 71, 'F32': 80}
+      embedding: Q5_K
+      PROBLEM: tensor types pack_gguf does not read: {'type 26': 1, 'type 27': 3}
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS files=4 138.2GB arch=deepseek41
+      experts: {'down IQ1_M': 28, 'down IQ2_XS': 4, 'down IQ2_XXS': 8, 'gate IQ1_M': 16, 'gate IQ2_XS': 7, 'gate IQ2_XXS': 17, 'up IQ1_M': 16, 'up IQ2_XS': 7, 'up IQ2_XXS': 17}
+      dense: {'Q8_0': 80, 'Q5_K': 243, 'BF16': 71, 'F32': 80}
+      embedding: Q5_K
+      PROBLEM: tensor types pack_gguf does not read: {'type 26': 1, 'type 27': 3}
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+# audreyt/DeepSeek-V4.1-Flash-Abliterated-GGUF
+  [NO] DeepSeek-V4.1-Flash-1017-Maya-XS-Abliterated files=1 365.7GB arch=deepseek41
+      experts: {'down IQ1_S': 40, 'gate IQ1_S': 40, 'up IQ1_S': 40}
+      dense: {'Q8_0': 338, 'F16': 92, 'F32': 40}
+      embedding: Q8_0
+      PROBLEM: tensor types pack_gguf does not read: {'type 24': 2}
+      PROBLEM: tensors pack_gguf does not map (4): blk.N.engram_q_norm.weight x2, blk.N.engram_k_norm.weight x2
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DeepSeek-V4.1-Flash-Abliterated-Q1 files=1 365.7GB arch=deepseek41
+      experts: {'down IQ1_S': 40, 'gate IQ1_S': 40, 'up IQ1_S': 40}
+      dense: {'Q6_K': 165, 'F16': 107, 'Q8_0': 119, 'F32': 40, 'Q5_K': 39}
+      embedding: Q6_K
+      PROBLEM: tensor types pack_gguf does not read: {'type 24': 2}
+      PROBLEM: tensors pack_gguf does not map (4): blk.N.engram_q_norm.weight x2, blk.N.engram_k_norm.weight x2
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DeepSeek-V4.1-Flash-Abliterated-Q2-imatrix files=1 365.7GB arch=deepseek41
+      experts: {'down Q2_K': 40, 'gate IQ2_XXS': 40, 'up IQ2_XXS': 40}
+      dense: {'Q8_0': 321, 'F16': 109, 'F32': 40}
+      embedding: F16
+      PROBLEM: tensor types pack_gguf does not read: {'type 24': 2}
+      PROBLEM: tensors pack_gguf does not map (4): blk.N.engram_q_norm.weight x2, blk.N.engram_k_norm.weight x2
+      PROBLEM: token embedding in F16 (BF16, Q8_0, Q4_K, Q5_K or Q6_K)
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DeepSeek-V4.1-Flash-Abliterated-Q2 files=1 365.7GB arch=deepseek41
+      experts: {'down Q2_K': 40, 'gate IQ2_XXS': 40, 'up IQ2_XXS': 40}
+      dense: {'Q8_0': 321, 'F16': 109, 'F32': 40}
+      embedding: F16
+      PROBLEM: tensor types pack_gguf does not read: {'type 24': 2}
+      PROBLEM: tensors pack_gguf does not map (4): blk.N.engram_q_norm.weight x2, blk.N.engram_k_norm.weight x2
+      PROBLEM: token embedding in F16 (BF16, Q8_0, Q4_K, Q5_K or Q6_K)
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+# ChimeraWerks/DeepSeek-V4.1-Flash-1017-EXL3-3.84bpw-abliterated
+  [OK] EXL3 files=35 NoneGB arch=deepseek_v41
+      exl3_bits: {'expert 4': 37632, 'dense 6': 618, 'dense 8': 4, 'expert 3': 9600, 'dense 4': 46}
+      other_dtypes: {'BF16': 455, 'F32': 388, 'F16': 53}
+      quant: {'quant_method': 'exl3', 'head_bits': 6, 'calibration': {'rows': 256, 'cols': 2048}}
+      note: Engram tensors in repo: 12 (else DeepSeek's shards 47/48 needed)
+# dealignai/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw-UNCENSORED
+  [OK] EXL3 files=45 NoneGB arch=deepseek_v41
+      exl3_bits: {'expert 3': 40320, 'dense 5': 522, 'dense 6': 49, 'dense 8': 4, 'dense 4': 39, 'expert 2': 5760, 'expert 4': 1152}
+      other_dtypes: {'BF16': 509, 'F16': 96, 'F32': 344, 'F8_E4M3': 4, 'F8_E8M0': 4}
+      quant: {'quant_method': 'exl3', 'head_bits': 6, 'calibration': {'rows': 250, 'cols': 2048}}
+      note: Engram tensors in repo: 20 (else DeepSeek's shards 47/48 needed)
+# dealignai/DeepSeek-V4.1-Flash-1017-EXL3-3.5bpw-UNCENSORED
+  [OK] EXL3 files=46 NoneGB arch=deepseek_v41
+      exl3_bits: {'expert 4': 23040, 'dense 6': 610, 'dense 8': 4, 'expert 3': 23040, 'expert 6': 1152}
+      other_dtypes: {'BF16': 509, 'F16': 96, 'F32': 344, 'F8_E4M3': 4, 'F8_E8M0': 4}
+      quant: {'quant_method': 'exl3', 'head_bits': 6, 'calibration': {'rows': 250, 'cols': 2048}}
+      note: Engram tensors in repo: 20 (else DeepSeek's shards 47/48 needed)
+# Harsha001/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-StrixHalo-GGUF
+  [NO] DStrix/DeepSeek-V4.1-Flash-1017-DStrix-IQ2_XXS_ROCMIQ files=1 4.8GB arch=dflash
+      experts: {'down IQ3_XXS': 3}
+      dense: {'Q8_0': 15, 'F32': 9}
+      PROBLEM: architecture 'dflash', pack_gguf takes deepseek41 only
+      PROBLEM: tensor types pack_gguf does not read: {'type 103': 9, 'type 122': 6}
+      PROBLEM: tensors pack_gguf does not map (20): blk.N.ffn_down_shexp.scale x3, blk.N.ffn_gate_exps.scale x3, blk.N.ffn_gate_shexp.scale x3, blk.N.ffn_up_exps.scale x3, blk.N.ffn_up_shexp.scale x3, markov_wN.weight x2, conf_proj.weight x1, enc.output_norm.weight x1
+      note: non-standard metadata keys: dflash.attention.compress_ratios, dflash.attention.head_count, dflash.attention.head_count_kv, dflash.attention.key_length, dflash.attention.layer_norm_rms_epsilon, dflash.attention.output_group_count, dflash.attention.output_lora_rank, dflash.attention.q_lora_rank, dflas
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DStrix/DeepSeek-V4.1-Flash-1017-DStrix-Q4_0_STRIX files=1 8.3GB arch=dflash
+      dense: {'Q8_0': 15, 'F32': 9}
+      PROBLEM: architecture 'dflash', pack_gguf takes deepseek41 only
+      PROBLEM: tensor types pack_gguf does not read: {'type 100': 9, 'type 103': 9}
+      PROBLEM: tensors pack_gguf does not map (23): blk.N.ffn_down_exps.scale x3, blk.N.ffn_down_shexp.scale x3, blk.N.ffn_gate_exps.scale x3, blk.N.ffn_gate_shexp.scale x3, blk.N.ffn_up_exps.scale x3, blk.N.ffn_up_shexp.scale x3, markov_wN.weight x2, conf_proj.weight x1
+      note: non-standard metadata keys: dflash.attention.compress_ratios, dflash.attention.head_count, dflash.attention.head_count_kv, dflash.attention.key_length, dflash.attention.layer_norm_rms_epsilon, dflash.attention.output_group_count, dflash.attention.output_lora_rank, dflash.attention.q_lora_rank, dflas
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DStrix/DeepSeek-V4.1-Flash-1017-DStrix-Q8_0_ROCMFPX files=1 14.7GB arch=dflash
+      dense: {'Q8_0': 15, 'F32': 9}
+      PROBLEM: architecture 'dflash', pack_gguf takes deepseek41 only
+      PROBLEM: tensor types pack_gguf does not read: {'type 103': 18}
+      PROBLEM: tensors pack_gguf does not map (23): blk.N.ffn_down_exps.scale x3, blk.N.ffn_down_shexp.scale x3, blk.N.ffn_gate_exps.scale x3, blk.N.ffn_gate_shexp.scale x3, blk.N.ffn_up_exps.scale x3, blk.N.ffn_up_shexp.scale x3, markov_wN.weight x2, conf_proj.weight x1
+      note: non-standard metadata keys: dflash.attention.compress_ratios, dflash.attention.head_count, dflash.attention.head_count_kv, dflash.attention.key_length, dflash.attention.layer_norm_rms_epsilon, dflash.attention.output_group_count, dflash.attention.output_lora_rank, dflash.attention.q_lora_rank, dflas
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] IQ1_M-E320/DeepSeek-V4.1-Flash-1017-Uncensored-StrixHalo-IQ1_M-E320 files=4 215.1GB arch=deepseek41
+      experts: {'down IQ1_M': 9, 'down IQ1_S': 27, 'down IQ2_S': 2, 'down IQ2_XXS': 2, 'gate IQ1_M': 3, 'gate IQ1_S': 28, 'gate IQ2_XXS': 9, 'up IQ1_M': 3, 'up IQ1_S': 28, 'up IQ2_XXS': 9}
+      dense: {'Q8_0': 430, 'F32': 42}
+      embedding: Q8_0
+      PROBLEM: tensors pack_gguf does not map (1): per_layer_token_embd.weight x1
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] IQ1_S_ROCMIQ-E312/DeepSeek-V4.1-Flash-1017-Uncensored-StrixHalo-IQ1_S_ROCMIQ-E312 files=4 215.1GB arch=deepseek41
+      dense: {'Q8_0': 430, 'F32': 42}
+      embedding: Q8_0
+      PROBLEM: tensor types pack_gguf does not read: {'type 122': 40, 'type 123': 80}
+      PROBLEM: tensors pack_gguf does not map (121): blk.N.ffn_down_exps.scale x40, blk.N.ffn_gate_exps.scale x40, blk.N.ffn_up_exps.scale x40, per_layer_token_embd.weight x1
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+# huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF
+  [NO] Maya/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S files=1 1.8GB arch=deepseek41
+      dense: {'Q8_0': 40}
+      PROBLEM: 1 of 5 shards present in the repo folder
+      note: non-standard metadata keys: maya.engram, maya.recipe
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] mmproj-BF16 files=1 1.0GB arch=clip
+      PROBLEM: architecture 'clip', pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (298): v.blk.N.lnN.weight x64, v.blk.N.attn_out.bias x32, v.blk.N.attn_out.weight x32, v.blk.N.attn_qkv.bias x32, v.blk.N.attn_qkv.weight x32, v.blk.N.ffn_gate.weight x32, v.blk.N.ffn_up.weight x32, v.blk.N.ffn_down.weight x32
+      note: non-standard metadata keys: clip.has_vision_encoder, clip.projector_type, clip.use_silu, clip.vision.attention.head_count, clip.vision.attention.layer_norm_epsilon, clip.vision.block_count, clip.vision.embedding_length, clip.vision.feed_forward_length, clip.vision.image_mean, clip.vision.image_min_p
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] patch-Strata-GSQ-RCO-Coder/patch-Strata-GSQ-RCO-Coder/Huihui-DeepSeek-V4.1-Flash-1017-patch-GSQ-RCO-Coder-IQ2_XXS files=1 1.5GB arch=None
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (80): blk.N.attn_output_b.weight_N x40, blk.N.ffn_down_shexp.weight_N x40
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] patch-unsloth-Q2/patch-unsloth-Q2_1/Huihui-DeepSeek-V4.1-Flash-1017-patch-Q2-1 files=1 3.7GB arch=None
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (147): blk.N.attn_output_b.weight_N x80, blk.N.ffn_down_shexp.weight_N x67
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] patch-unsloth-Q2/patch-unsloth-Q2_2/Huihui-DeepSeek-V4.1-Flash-1017-patch-Q2-2-0 files=1 26.4GB arch=None
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (48): blk.N.ffn_down_exps.weight_N x20, blk.N.attn_output_b.weight_N x14, blk.N.ffn_down_shexp.weight_N x14
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] patch-unsloth-Q2/patch-unsloth-Q2_2/Huihui-DeepSeek-V4.1-Flash-1017-patch-Q2-2-1 files=1 36.9GB arch=None
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (56): blk.N.ffn_down_exps.weight_N x28, blk.N.attn_output_b.weight_N x14, blk.N.ffn_down_shexp.weight_N x14
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] patch-unsloth-Q2/patch-unsloth-Q2_2/Huihui-DeepSeek-V4.1-Flash-1017-patch-Q2-2-2 files=1 41.7GB arch=None
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (49): blk.N.ffn_down_exps.weight_N x28, blk.N.attn_output_b.weight_N x14, blk.N.ffn_down_shexp.weight_N x7
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] patch-unsloth-Q2/patch-unsloth-Q2_2/Huihui-DeepSeek-V4.1-Flash-1017-patch-Q2-2-3 files=1 44.7GB arch=None
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (50): blk.N.ffn_down_exps.weight_N x28, blk.N.attn_output_b.weight_N x14, blk.N.ffn_down_shexp.weight_N x8
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] patch-unsloth-Q2/patch-unsloth-Q2_2/Huihui-DeepSeek-V4.1-Flash-1017-patch-Q2-2-4 files=1 34.2GB arch=None
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (51): blk.N.ffn_down_exps.weight_N x23, blk.N.attn_output_b.weight_N x14, blk.N.ffn_down_shexp.weight_N x14
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] patch-unsloth-Q2/patch-unsloth-Q2_2/Huihui-DeepSeek-V4.1-Flash-1017-patch-Q2-2-5 files=1 28.7GB arch=None
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (40): blk.N.ffn_down_exps.weight_N x20, blk.N.attn_output_b.weight_N x10, blk.N.ffn_down_shexp.weight_N x10
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] Strata-deepseek-v4.1-flash-IST-DAS/DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS files=1 1.2GB arch=deepseek41
+      dense: {'Q5_K': 40}
+      PROBLEM: 1 of 4 shards present in the repo folder
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] UD-IQ1_M/DeepSeek-V4.1-Flash-1017-UD-IQ1_M files=5 250.4GB arch=deepseek41
+      experts: {'down IQ1_S': 5, 'down IQ2_S': 10, 'down IQ2_XS': 10, 'down IQ2_XXS': 15, 'gate IQ1_S': 20, 'gate IQ2_XS': 2, 'gate IQ2_XXS': 18, 'up IQ1_S': 20, 'up IQ2_XS': 2, 'up IQ2_XXS': 18}
+      dense: {'Q6_K': 203, 'Q8_0': 81, 'F32': 122, 'BF16': 27, 'Q5_K': 39}
+      embedding: Q8_0
+      PROBLEM: tensors pack_gguf does not map (1): per_layer_token_embd.weight x1
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] UD-IQ1_S/DeepSeek-V4.1-Flash-1017-UD-IQ1_S files=5 233.0GB arch=deepseek41
+      experts: {'down IQ1_S': 20, 'down IQ2_XXS': 20, 'gate IQ1_S': 34, 'gate IQ2_XXS': 6, 'up IQ1_S': 34, 'up IQ2_XXS': 6}
+      dense: {'Q6_K': 219, 'F32': 122, 'BF16': 27, 'Q8_0': 39, 'Q5_K': 65}
+      embedding: Q6_K
+      PROBLEM: tensors pack_gguf does not map (1): per_layer_token_embd.weight x1
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] unsloth/patch-UD-IQ1_M/DeepSeek-V4.1-Flash-1017-UD-IQ1_M-patch files=1 0.6GB arch=None
+      dense: {'Q6_K': 18}
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] unsloth/patch-UD-IQ1_S/DeepSeek-V4.1-Flash-1017-UD-IQ1_S-patch files=1 0.6GB arch=None
+      dense: {'Q6_K': 16, 'Q5_K': 2}
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] unsloth/patch-UD-IQ2_XXS/DeepSeek-V4.1-Flash-1017-UD-IQ2_XXS-patch files=1 0.8GB arch=None
+      dense: {'Q8_0': 16, 'Q6_K': 2}
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] unsloth/patch-UD-IQ3_S/DeepSeek-V4.1-Flash-1017-UD-IQ3_S-patch files=1 0.8GB arch=None
+      dense: {'Q8_0': 18}
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] unsloth/patch-UD-IQ3_XXS/DeepSeek-V4.1-Flash-1017-UD-IQ3_XXS-patch files=1 0.8GB arch=None
+      dense: {'Q8_0': 18}
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] unsloth/patch-UD-Q2_K_XL/DeepSeek-V4.1-Flash-1017-UD-Q2_K_XL-patch files=1 0.8GB arch=None
+      dense: {'Q6_K': 2, 'Q8_0': 16}
+      PROBLEM: architecture None, pack_gguf takes deepseek41 only
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+# mrfakename/DeepSeek-V4.1-Flash-1017-abliterated-GGUF
+  [NO] abliteration-lora files=1 0.0GB arch=deepseek41
+      PROBLEM: tensors pack_gguf does not map (124): blk.N.attn_output_b.weight.lora_a x32, blk.N.attn_output_b.weight.lora_b x32, blk.N.ffn_down_shexp.weight.lora_a x30, blk.N.ffn_down_shexp.weight.lora_b x30
+      note: non-standard metadata keys: adapter.lora.alpha, adapter.type
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] Q2_K/DeepSeek-V4.1-Flash-1017-Q2_K files=10 264.5GB arch=deepseek41
+      experts: {'down Q3_K': 40, 'gate Q2_K': 40, 'up Q2_K': 40}
+      dense: {'Q2_K': 389, 'BF16': 44, 'Q3_K': 40, 'Q6_K': 1}
+      embedding: Q2_K
+      engram_tables: {'Q2_K': 2}
+      PROBLEM: token embedding in Q2_K (BF16, Q8_0, Q4_K, Q5_K or Q6_K)
+      PROBLEM: Engram tables in ['Q2_K']
+  [NO] Q3_K_M/DeepSeek-V4.1-Flash-1017-Q3_K_M files=10 347.3GB arch=deepseek41
+      experts: {'down Q4_K': 38, 'down Q5_K': 2, 'gate Q3_K': 40, 'up Q3_K': 40}
+      dense: {'Q3_K': 389, 'BF16': 44, 'Q5_K': 2, 'Q4_K': 38, 'Q6_K': 1}
+      embedding: Q3_K
+      engram_tables: {'Q3_K': 2}
+      PROBLEM: token embedding in Q3_K (BF16, Q8_0, Q4_K, Q5_K or Q6_K)
+      PROBLEM: Engram tables in ['Q3_K']
+  [NO] Q4_K_M/DeepSeek-V4.1-Flash-1017-Q4_K_M files=10 444.7GB arch=deepseek41
+      experts: {'down Q4_K': 20, 'down Q6_K': 20, 'gate Q4_K': 40, 'up Q4_K': 40}
+      dense: {'Q4_K': 409, 'BF16': 44, 'Q6_K': 21}
+      embedding: Q4_K
+      engram_tables: {'Q4_K': 2}
+      PROBLEM: routed experts in ['Q6_K'] (ds4 kernels take MXFP4 / IQ* / Q2_K-Q5_K)
+      PROBLEM: Engram tables in ['Q4_K']
+  [OK] Q8_0/DeepSeek-V4.1-Flash-1017-Q8_0 files=10 508.0GB arch=deepseek41
+      experts: {'down MXFP4': 40, 'gate MXFP4': 40, 'up MXFP4': 40}
+      dense: {'Q8_0': 330, 'BF16': 64, 'F32': 80}
+      embedding: BF16
+      engram_tables: {'Q8_0': 2}
+# orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF
+# pqhaz/DeepSeek-V4.1-Flash-1017-heretic-GGUF
+  [OK] Q6_K/DeepSeek-V4.1-Flash-1017-heretic-Q6_K files=11 457.0GB arch=deepseek41
+      experts: {'down MXFP4': 40, 'gate MXFP4': 40, 'up MXFP4': 40}
+      dense: {'Q6_K': 430, 'BF16': 44}
+      embedding: Q6_K
+      engram_tables: {'Q6_K': 2}
+  [OK] Q8_0/DeepSeek-V4.1-Flash-1017-heretic-Q8_0 files=10 508.0GB arch=deepseek41
+      experts: {'down MXFP4': 40, 'gate MXFP4': 40, 'up MXFP4': 40}
+      dense: {'Q8_0': 330, 'BF16': 64, 'F32': 80}
+      embedding: BF16
+      engram_tables: {'Q8_0': 2}
+# pyrodog/DeepSeek-V4.1-Flash-UNCENSORED-DwarfStar-Q2
+  [NO] DeepSeek-V4.1-Flash-UNCENSORED-Q2-bootstrap files=1 365.7GB arch=deepseek41
+      experts: {'down Q2_K': 40, 'gate IQ2_XXS': 40, 'up IQ2_XXS': 40}
+      dense: {'Q8_0': 321, 'F16': 109, 'F32': 40}
+      embedding: F16
+      PROBLEM: tensor types pack_gguf does not read: {'type 24': 2}
+      PROBLEM: tensors pack_gguf does not map (4): blk.N.engram_q_norm.weight x2, blk.N.engram_k_norm.weight x2
+      PROBLEM: token embedding in F16 (BF16, Q8_0, Q4_K, Q5_K or Q6_K)
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DeepSeek-V4.1-Flash-UNCENSORED-Vision-BF16 files=1 1.0GB arch=deepseek4-vision
+      PROBLEM: architecture 'deepseek4-vision', pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (266): vision.blocks.N.mlp.wN.weight x64, vision.blocks.N.normN.weight x64, vision.blocks.N.attn.wo.bias x32, vision.blocks.N.attn.wo.weight x32, vision.blocks.N.attn.wqkv.bias x32, vision.blocks.N.attn.wqkv.weight x32, aligner.wN.bias x2, aligner.wN.weight x2
+      note: non-standard metadata keys: deepseek4-vision.attention.head_count, deepseek4-vision.attention.layer_norm_rms_epsilon, deepseek4-vision.block_count, deepseek4-vision.checkpoint_variant, deepseek4-vision.downsample_ratio, deepseek4-vision.embedding_length, deepseek4-vision.feed_forward_length, deepsee
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+# Solstice-AI/DeepSeek-V4.1-Flash-UNCENSORED-Protium-GGUF
+  [NO] DeepSeek-V4.1-Flash-mmproj-BF16 files=1 1.0GB arch=clip
+      PROBLEM: architecture 'clip', pack_gguf takes deepseek41 only
+      PROBLEM: tensors pack_gguf does not map (299): v.blk.N.lnN.weight x64, v.blk.N.attn_out.bias x32, v.blk.N.attn_out.weight x32, v.blk.N.attn_qkv.bias x32, v.blk.N.attn_qkv.weight x32, v.blk.N.ffn_gate.weight x32, v.blk.N.ffn_up.weight x32, v.blk.N.ffn_down.weight x32
+      note: non-standard metadata keys: clip.has_vision_encoder, clip.projector_type, clip.use_silu, clip.vision.attention.head_count, clip.vision.attention.layer_norm_epsilon, clip.vision.block_count, clip.vision.dsv4.max_n_token, clip.vision.dsv4.max_wh_ratio, clip.vision.embedding_length, clip.vision.feed_fo
+      note: no Engram tables: takes Maya's / unsloth's set (--engram)
+  [NO] DeepSeek-V4.1-Flash-UNCENSORED-Q4_K_M files=3 426.1GB arch=deepseek41
+      experts: {'down Q4_K': 40, 'gate Q4_K': 40, 'up Q4_K': 40}
+      dense: {'F16': 1, 'Q8_0': 307, 'Q6_K': 122, 'BF16': 44}
+      embedding: F16
+      engram_tables: {'Q4_K': 2}
+      PROBLEM: token embedding in F16 (BF16, Q8_0, Q4_K, Q5_K or Q6_K)
+      PROBLEM: Engram tables in ['Q4_K']
+  [OK] DeepSeek-V4.1-Flash-UNCENSORED-Q8_0 files=4 508.0GB arch=deepseek41
+      experts: {'down MXFP4': 40, 'gate MXFP4': 40, 'up MXFP4': 40}
+      dense: {'Q8_0': 330, 'BF16': 64, 'F32': 80}
+      embedding: BF16
+      engram_tables: {'Q8_0': 2}
+# sousekd/DeepSeek-V4.1-Flash-1017-EXL3-3bpw-abliterated
+  [NO] EXL3 files=54 NoneGB arch=deepseek_v41
+      exl3_bits: {'expert 3': 47232}
+      other_dtypes: {'F32': 387, 'BF16': 520, 'F8_E8M0': 1507, 'F8_E4M3': 355, 'I8': 1152, 'I32': 1152, 'F16': 2, 'U8': 2}
+      quant: {'quant_method': 'exl3', 'bits': 3}
+      PROBLEM: 1152 matrices without mul1 (ds4 needs the mul1 codebook)
+      note: Engram tensors in repo: 12 (else DeepSeek's shards 47/48 needed)

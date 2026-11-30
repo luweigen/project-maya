@@ -1,0 +1,19 @@
+412
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/Mix-128G/DeepSeek-V4.1-Flash-1017-abliterated-Mix-128G-00001-of-00005.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/Mix-128G/DeepSeek-V4.1-Flash-1017-abliterated-Mix-128G-00002-of-00005.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/Mix-128G/DeepSeek-V4.1-Flash-1017-abliterated-Mix-128G-00003-of-00005.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/Mix-128G/DeepSeek-V4.1-Flash-1017-abliterated-Mix-128G-00004-of-00005.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/Mix-128G/DeepSeek-V4.1-Flash-1017-abliterated-Mix-128G-00005-of-00005.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/Mix-256G/DeepSeek-V4.1-Flash-1017-abliterated-Mix-256G-00001-of-00007.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/Mix-256G/DeepSeek-V4.1-Flash-1017-abliterated-Mix-256G-00002-of-00007.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/Mix-256G/DeepSeek-V4.1-Flash-1017-abliterated-Mix-256G-00003-of-00007.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/Mix-256G/DeepSeek-V4.1-Flash-1017-abliterated-Mix-256G-00004-of-00007.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/Mix-256G/DeepSeek-V4.1-Flash-1017-abliterated-Mix-256G-00005-of-00007.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/Mix-256G/DeepSeek-V4.1-Flash-1017-abliterated-Mix-256G-00006-of-00007.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/Mix-256G/DeepSeek-V4.1-Flash-1017-abliterated-Mix-256G-00007-of-00007.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/imatrix.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/mmproj-DeepSeek-V4.1-Flash-1017-abliterated-BF16.gguf HTTP Error 403: Forbidden
+ERR orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/mmproj-DeepSeek-V4.1-Flash-1017-abliterated-F16.gguf HTTP Error 403: Forbidden
+314M	models/ds-uncensored/meta
+
+[exited with code 0]

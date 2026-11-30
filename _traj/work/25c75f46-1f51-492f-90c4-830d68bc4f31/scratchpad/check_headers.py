@@ -21,7 +21,7 @@ EXPERT_OK = {"MXFP4", "Q2_K", "Q3_K", "Q4_K", "Q5_K", "IQ2_XXS", "IQ2_XS", "IQ3_
 # ds4_main.cpp kt.dense: not MXFP4, iq::mv_supported (Q8_0, Q6_K + the expert types); vectors in float
 DENSE_OK = (EXPERT_OK - {"MXFP4"}) | {"Q8_0", "Q6_K", "BF16", "F16", "F32"}
 EMBED_OK = {"BF16", "Q8_0", "Q4_K", "Q5_K", "Q6_K"}          # ds4_packinfo.cpp
-ENGRAM_TABLE_OK = {"MXFP8", "Q6_K", "Q5_K", "IQ4_NL", "Q8_0", "BF16"}   # pack_gguf docstring (+ plain)
+ENGRAM_TABLE_OK = {"MXFP8", "Q6_K", "Q5_K", "IQ4_NL"}   # ds4_model.cu Engram reader (+ F8_E4M3 safetensors)
 STD_KV = ("general.", "deepseek41.", "tokenizer.", "split.", "quantize.", "GGUF.")
 
 
@@ -41,7 +41,7 @@ def gguf_variants(rd: pathlib.Path):
     return groups
 
 
-def check_gguf(files):
+def check_gguf(files, side=()):
     r = {"files": len(files), "size_gb": round(sum(s for _, _, s in files) / 1e9, 1), "problems": [], "notes": []}
     gs = []
     for rel, p, size in files:
@@ -63,6 +63,10 @@ def check_gguf(files):
     if arch != "deepseek41":
         r["problems"].append("architecture %r, pack_gguf takes deepseek41 only" % arch)
     split = int(kv.get("split.count", 1))
+    extra = [(rel, g) for rel, g in side if int(g.kv.get("split.count", 0)) == split and split > 1]
+    if extra:
+        r["notes"].append("shard(s) from side file(s): " + ", ".join(rel for rel, _ in extra))
+        gs = gs + extra
     if split != len(gs):
         r["problems"].append("%d of %d shards present in the repo folder" % (len(gs), split))
     odd = sorted({k for _, g in gs for k in g.kv if not k.startswith(STD_KV)})
@@ -71,6 +75,9 @@ def check_gguf(files):
     for k in ("general.base_model.0.repo_url", "general.base_model.0.name", "quantize.imatrix.dataset"):
         if k in kv:
             r.setdefault("lineage", {})[k] = kv[k]
+    pg.ple_to_engram(kv)
+    for _, g in gs:
+        g.tensors = [t for t in g.tensors if t[0] not in pg.HASH_TENSORS]
     exp, dense, emb, eng = collections.Counter(), collections.Counter(), None, collections.Counter()
     unknown, badtype = [], collections.Counter()
     have_engram = False
@@ -92,12 +99,12 @@ def check_gguf(files):
                     continue
             m = re.match(r"blk\.(\d+)\.(.+)$", name)
             short = m.group(2) if m else name
-            if not ((m and short in pg.LAYER) or name in pg.GLOBAL):
+            if not ((m and short in pg.LAYER) or name in pg.GLOBAL or name == "per_layer_token_embd.weight"):
                 unknown.append(name)
                 continue
             if short.endswith("_exps.weight"):
                 exp[(short.split("_")[1], tn)] += 1
-            elif short.startswith("engram_embd"):
+            elif short.startswith("engram_embd") or name == "per_layer_token_embd.weight":
                 eng[tn] += 1
                 have_engram = True
             elif name == "token_embd.weight":
@@ -125,7 +132,15 @@ def check_gguf(files):
     if not have_engram:
         r["notes"].append("no Engram tables: takes Maya's / unsloth's set (--engram)")
     elif any(t not in ENGRAM_TABLE_OK for t in eng):
-        r["problems"].append("Engram tables in %s" % sorted(eng))
+        own = []
+        for rel, g in gs:
+            names = [t[0] for t in g.tensors]
+            if names and any("engram_embd" in n or n == "per_layer_token_embd.weight" for n in names):
+                own.append((rel, all("engram" in n or n == "per_layer_token_embd.weight" for n in names)))
+        sep = own and all(o for _, o in own)
+        r["problems"].append("Engram tables in %s (engine reads Q6_K/Q5_K/IQ4_NL/MXFP8/FP8)%s" % (sorted(eng),
+            "; tables in their own shard(s) %s -> pack_gguf --without them + Maya's Q6_K set" % [x for x, _ in own]
+            if sep else "; tables share shards with other weights"))
     r["verdict"] = "OK" if not r["problems"] else "NO"
     return r
 
@@ -186,8 +201,26 @@ out = {}
 for rd in sorted(x for x in meta.iterdir() if x.is_dir()):
     repo = rd.name.replace("__", "/", 1)
     ent = {}
-    for base, files in gguf_variants(rd).items():
-        ent[base] = check_gguf(files)
+    groups = gguf_variants(rd)
+    side, main = [], {}
+    for base, files in groups.items():
+        hs = []
+        for rel, p, size in files:
+            try:
+                g = Hdr(p); g.real_size = size; hs.append((rel, g))
+            except BaseException:  # noqa: BLE001
+                pass
+        archs = {g.kv.get("general.architecture") for _, g in hs}
+        is_imx = any(t[0].endswith(".in_sum2") for _, g in hs for t in g.tensors)
+        if archs & {"clip"} or is_imx or not hs:
+            ent.setdefault("_side", []).append(base + " (%s)" % (archs - {None} or {"no arch"}).pop())
+        elif archs <= {None, "deepseek41-engram"} or (len(hs) == 1 and "engram" in base.lower()):
+            side += hs
+            ent.setdefault("_side", []).append(base + " (Engram tables)")
+        else:
+            main[base] = files
+    for base, files in main.items():
+        ent[base] = check_gguf(files, side)
     ex = check_exl3(rd)
     if ex:
         ent["EXL3"] = ex
