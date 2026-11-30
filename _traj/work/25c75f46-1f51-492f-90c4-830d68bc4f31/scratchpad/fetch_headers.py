@@ -25,7 +25,7 @@ def gguf_header_len(buf):
 
         def rd(fmt):
             nonlocal p
-            n = struct.calcsize(fmt)
+            n = struct.calcsize("<" + fmt)
             if p + n > len(buf):
                 raise EOFError
             v = struct.unpack_from("<" + fmt, buf, p)
@@ -111,7 +111,7 @@ def main():
                         if h is not None:
                             data = data[:h]
                             break
-                        if len(data) < size or size > (256 << 20):
+                        if len(data) < size or size >= (64 << 20):
                             raise RuntimeError("header not found in %d bytes" % len(data))
                         size *= 4
                 dst.write_bytes(data)

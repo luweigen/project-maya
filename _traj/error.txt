@@ -13,3 +13,6 @@ an editor opened by 'git commit'. Please make sure all processes
 are terminated then try again. If it still fails, a git process
 may have crashed in this repository earlier:
 remove the file manually to continue.
+===== 2026-11-30 15:09:38 session=25c75f46-1f51-492f-90c4-830d68bc4f31 source=ext_snapshot =====
+ext_snapshot 失败
+RuntimeError: update-ref ext: fatal: update_ref failed for ref 'refs/agent/session/25c75f46-1f51-492f-90c4-830d68bc4f31/ext': cannot lock ref 'refs/agent/session/25c75f46-1f51-492f-90c4-830d68bc4f31/ext': is at eaaf8f9bac6a3626cbf724a58a8c3f3a308f98a7 but expected f930445c61c64cdb6e3109397a09331b4ba0e0bc
