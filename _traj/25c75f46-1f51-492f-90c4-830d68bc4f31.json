@@ -8765,19 +8765,681 @@
         "cwd": "E:\\work\\AI\\project-maya",
         "is_sidechain": false
       }
+    },
+    {
+      "step_id": 124,
+      "timestamp": "2026-11-30T13:33:10.246Z",
+      "source": "user",
+      "message": "Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF的Engram Q6_K能配AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF用吗",
+      "extra": {
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 125,
+      "timestamp": "2026-11-30T13:33:16.201Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 184222,
+        "completion_tokens": 1272,
+        "cached_tokens": 184218,
+        "extra": {
+          "cache_creation_input_tokens": 118,
+          "cache_read_input_tokens": 184218,
+          "output_tokens_details": {
+            "thinking_tokens": 436
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 118,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 4,
+              "output_tokens": 1272,
+              "cache_read_input_tokens": 184218,
+              "cache_creation_input_tokens": 118,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 118
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 126,
+      "timestamp": "2026-11-30T13:33:22.012Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_013crv29jVFqdcDWtQNYFCDT",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_013crv29jVFqdcDWtQNYFCDT",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "python -I models/ds-uncensored/fetch_headers.py models/ds-uncensored/meta peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF 2>&1 | grep -iE \"engram|ERR\" | head; python -I - <<'EOF'\nimport sys,pathlib,json\nsys.path.insert(0,'tools/ds4'); import pack_gguf as pg\nclass H(pg.Gguf):\n    def _type43(self,a): pass\nM=pathlib.Path('models/ds-uncensored/meta')\ndef scan(repo, pat='*'):\n    tree={x['path']:x.get('size',0) for x in json.loads((M/repo/'_tree.json').read_text())}\n    for p in sorted((M/repo).rglob(pat+'.gguf.hdr')):\n        g=H(p); rel=p.relative_to(M/repo).as_posix()[:-4]\n        eg=[(t[0],pg.TYPES.get(t[1],(t[1],))[0],t[2]) for t in g.tensors if 'engram' in t[0] or 'per_layer' in t[0]]\n        ekv={k:(v if not isinstance(v,list) else (len(v),v[:3])) for k,v in g.kv.items() if '.engram.' in k or '.ple.' in k}\n        if eg or ekv:\n            print('##',repo.split('__')[0],rel,'%.1f GB'%(tree.get(rel,0)/1e9),'tensors',len(g.tensors))\n            for e in eg: print('   ',e)\n            for k,v in ekv.items(): print('    kv',k,v)\nscan('Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF')\nscan('AtomicChat__DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF','*IQ2_XXS*')\nscan('peasantsmith__DeepSeek-V4.1-Flash-1017-Maya-GGUF')\nEOF",
+            "description": "Compare Engram tensors/metadata: Adolphsson, AtomicChat, Maya's own"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_013crv29jVFqdcDWtQNYFCDT",
+            "content": "ok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/README.md 196 B\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/model-00047-of-00048.safetensors 664 B\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/model-00048-of-00048.safetensors 672 B\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00001-of-00011.gguf 10.5 GB tensors 37\r\n    kv deepseek41.engram.head_count 8\r\n    kv deepseek41.engram.key_length 256\r\n    kv deepseek41.engram.max_ngram_size 4\r\n    kv deepseek41.engram.layer_ids (2, [1, 14])\r\n    kv deepseek41.engram.multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.engram.primes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.offsets (48, [0, 16000057, 32000136])\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n    kv deepseek41.engram.pad_id 2\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00003-of-00011.gguf 48.7 GB tensors 164\r\n    ('blk.1.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_wkv.weight', 'Q8_0', [6144, 25600])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00007-of-00011.gguf 48.7 GB tensors 163\r\n    ('blk.14.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_wkv.weight', 'Q8_0', [6144, 25600])\r\n## AtomicChat DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00001-of-00004.gguf 39.1 GB tensors 42\r\n    ('engram_token_map.weight', 26, [129280])\r\n    ('engram_primes.weight', 27, [24, 2])\r\n    ('engram_offsets.weight', 27, [24, 2])\r\n    ('engram_multipliers.weight', 27, [4, 2])\r\n    kv deepseek41.engram.present True\r\n    kv deepseek41.engram.layer_ids (2, [1, 14])\r\n    kv deepseek41.engram.num_embeddings (2, [384006168, 384016682])\r\n    kv deepseek41.engram.source 1bae0e1088993b9b82de08f59de5be5a34e42170\r\n    kv deepseek41.engram.file DeepSeek-V4.1-Flash-Engram-IQ4_NL.gguf\r\n## AtomicChat DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00004-of-00004.gguf 20.5 GB tensors 896\r\n    ('blk.1.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_wkv.weight', 'Q5_K', [6144, 25600])\r\n    ('blk.14.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_wkv.weight', 'Q5_K', [6144, 25600])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00001-of-00006.gguf 47.9 GB tensors 33\r\n    kv deepseek41.engram.layers (2, [1, 14])\r\n    kv deepseek41.engram.num_embeddings (2, [384006168, 384016682])\r\n    kv deepseek41.engram.max_ngram_size 4\r\n    kv deepseek41.engram.vocab_size 16000000\r\n    kv deepseek41.engram.head_count 8\r\n    kv deepseek41.engram.head_dim 256\r\n    kv deepseek41.engram.pad_token_id 2\r\n    kv deepseek41.engram.compressed_vocab_size 99092\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n    kv deepseek41.engram.multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.engram.primes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.offsets (48, [0, 16000057, 32000136])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00004-of-00006.gguf 35.5 GB tensors 939\r\n    ('blk.1.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.1.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n    ('blk.14.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.14.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00004-of-00005.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00005-of-00005.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-v2-IQ1_S-00001-of-00003.gguf 48.0 GB tensors 52\r\n    kv deepseek41.ple.layers (2, [1, 14])\r\n    kv deepseek41.ple.ngram_size 4\r\n    kv deepseek41.ple.heads_per_ngram 8\r\n    kv deepseek41.ple.layer_multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.ple.head_offsets (48, [0, 16000057, 32000136])\r\n    kv deepseek41.ple.head_vocab_sizes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.vocab_size 16000000\r\n    kv deepseek41.engram.pad_token_id 2\r\n    kv deepseek41.engram.compressed_vocab_size 99092\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-v2-IQ1_S-00003-of-00003.gguf 21.4 GB tensors 938\r\n    ('blk.1.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.1.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n    ('blk.14.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.14.engram_kv.weight', 'Q8_0', [6144, 25600])\n\n[stdout]\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/README.md 196 B\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/model-00047-of-00048.safetensors 664 B\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/model-00048-of-00048.safetensors 672 B\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00001-of-00011.gguf 10.5 GB tensors 37\r\n    kv deepseek41.engram.head_count 8\r\n    kv deepseek41.engram.key_length 256\r\n    kv deepseek41.engram.max_ngram_size 4\r\n    kv deepseek41.engram.layer_ids (2, [1, 14])\r\n    kv deepseek41.engram.multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.engram.primes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.offsets (48, [0, 16000057, 32000136])\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n    kv deepseek41.engram.pad_id 2\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00003-of-00011.gguf 48.7 GB tensors 164\r\n    ('blk.1.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_wkv.weight', 'Q8_0', [6144, 25600])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00007-of-00011.gguf 48.7 GB tensors 163\r\n    ('blk.14.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_wkv.weight', 'Q8_0', [6144, 25600])\r\n## AtomicChat DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00001-of-00004.gguf 39.1 GB tensors 42\r\n    ('engram_token_map.weight', 26, [129280])\r\n    ('engram_primes.weight', 27, [24, 2])\r\n    ('engram_offsets.weight', 27, [24, 2])\r\n    ('engram_multipliers.weight', 27, [4, 2])\r\n    kv deepseek41.engram.present True\r\n    kv deepseek41.engram.layer_ids (2, [1, 14])\r\n    kv deepseek41.engram.num_embeddings (2, [384006168, 384016682])\r\n    kv deepseek41.engram.source 1bae0e1088993b9b82de08f59de5be5a34e42170\r\n    kv deepseek41.engram.file DeepSeek-V4.1-Flash-Engram-IQ4_NL.gguf\r\n## AtomicChat DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00004-of-00004.gguf 20.5 GB tensors 896\r\n    ('blk.1.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_wkv.weight', 'Q5_K', [6144, 25600])\r\n    ('blk.14.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_wkv.weight', 'Q5_K', [6144, 25600])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00001-of-00006.gguf 47.9 GB tensors 33\r\n    kv deepseek41.engram.layers (2, [1, 14])\r\n    kv deepseek41.engram.num_embeddings (2, [384006168, 384016682])\r\n    kv deepseek41.engram.max_ngram_size 4\r\n    kv deepseek41.engram.vocab_size 16000000\r\n    kv deepseek41.engram.head_count 8\r\n    kv deepseek41.engram.head_dim 256\r\n    kv deepseek41.engram.pad_token_id 2\r\n    kv deepseek41.engram.compressed_vocab_size 99092\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n    kv deepseek41.engram.multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.engram.primes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.offsets (48, [0, 16000057, 32000136])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00004-of-00006.gguf 35.5 GB tensors 939\r\n    ('blk.1.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.1.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n    ('blk.14.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.14.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00004-of-00005.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00005-of-00005.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-v2-IQ1_S-00001-of-00003.gguf 48.0 GB tensors 52\r\n    kv deepseek41.ple.layers (2, [1, 14])\r\n    kv deepseek41.ple.ngram_size 4\r\n    kv deepseek41.ple.heads_per_ngram 8\r\n    kv deepseek41.ple.layer_multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.ple.head_offsets (48, [0, 16000057, 32000136])\r\n    kv deepseek41.ple.head_vocab_sizes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.vocab_size 16000000\r\n    kv deepseek41.engram.pad_token_id 2\r\n    kv deepseek41.engram.compressed_vocab_size 99092\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-v2-IQ1_S-00003-of-00003.gguf 21.4 GB tensors 938\r\n    ('blk.1.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.1.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n    ('blk.14.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.14.engram_kv.weight', 'Q8_0', [6144, 25600])\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 184222,
+        "completion_tokens": 1272,
+        "cached_tokens": 184218,
+        "extra": {
+          "cache_creation_input_tokens": 118,
+          "cache_read_input_tokens": 184218,
+          "output_tokens_details": {
+            "thinking_tokens": 436
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 118,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 4,
+              "output_tokens": 1272,
+              "cache_read_input_tokens": 184218,
+              "cache_creation_input_tokens": 118,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 118
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "ok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/README.md 196 B\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/model-00047-of-00048.safetensors 664 B\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/model-00048-of-00048.safetensors 672 B\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00001-of-00011.gguf 10.5 GB tensors 37\r\n    kv deepseek41.engram.head_count 8\r\n    kv deepseek41.engram.key_length 256\r\n    kv deepseek41.engram.max_ngram_size 4\r\n    kv deepseek41.engram.layer_ids (2, [1, 14])\r\n    kv deepseek41.engram.multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.engram.primes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.offsets (48, [0, 16000057, 32000136])\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n    kv deepseek41.engram.pad_id 2\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00003-of-00011.gguf 48.7 GB tensors 164\r\n    ('blk.1.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_wkv.weight', 'Q8_0', [6144, 25600])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00007-of-00011.gguf 48.7 GB tensors 163\r\n    ('blk.14.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_wkv.weight', 'Q8_0', [6144, 25600])\r\n## AtomicChat DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00001-of-00004.gguf 39.1 GB tensors 42\r\n    ('engram_token_map.weight', 26, [129280])\r\n    ('engram_primes.weight', 27, [24, 2])\r\n    ('engram_offsets.weight', 27, [24, 2])\r\n    ('engram_multipliers.weight', 27, [4, 2])\r\n    kv deepseek41.engram.present True\r\n    kv deepseek41.engram.layer_ids (2, [1, 14])\r\n    kv deepseek41.engram.num_embeddings (2, [384006168, 384016682])\r\n    kv deepseek41.engram.source 1bae0e1088993b9b82de08f59de5be5a34e42170\r\n    kv deepseek41.engram.file DeepSeek-V4.1-Flash-Engram-IQ4_NL.gguf\r\n## AtomicChat DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00004-of-00004.gguf 20.5 GB tensors 896\r\n    ('blk.1.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_wkv.weight', 'Q5_K', [6144, 25600])\r\n    ('blk.14.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_wkv.weight', 'Q5_K', [6144, 25600])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00001-of-00006.gguf 47.9 GB tensors 33\r\n    kv deepseek41.engram.layers (2, [1, 14])\r\n    kv deepseek41.engram.num_embeddings (2, [384006168, 384016682])\r\n    kv deepseek41.engram.max_ngram_size 4\r\n    kv deepseek41.engram.vocab_size 16000000\r\n    kv deepseek41.engram.head_count 8\r\n    kv deepseek41.engram.head_dim 256\r\n    kv deepseek41.engram.pad_token_id 2\r\n    kv deepseek41.engram.compressed_vocab_size 99092\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n    kv deepseek41.engram.multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.engram.primes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.offsets (48, [0, 16000057, 32000136])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00004-of-00006.gguf 35.5 GB tensors 939\r\n    ('blk.1.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.1.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n    ('blk.14.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.14.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00004-of-00005.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00005-of-00005.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-v2-IQ1_S-00001-of-00003.gguf 48.0 GB tensors 52\r\n    kv deepseek41.ple.layers (2, [1, 14])\r\n    kv deepseek41.ple.ngram_size 4\r\n    kv deepseek41.ple.heads_per_ngram 8\r\n    kv deepseek41.ple.layer_multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.ple.head_offsets (48, [0, 16000057, 32000136])\r\n    kv deepseek41.ple.head_vocab_sizes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.vocab_size 16000000\r\n    kv deepseek41.engram.pad_token_id 2\r\n    kv deepseek41.engram.compressed_vocab_size 99092\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-v2-IQ1_S-00003-of-00003.gguf 21.4 GB tensors 938\r\n    ('blk.1.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.1.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n    ('blk.14.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.14.engram_kv.weight', 'Q8_0', [6144, 25600])",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_013crv29jVFqdcDWtQNYFCDT",
+            "type": "tool_result",
+            "content": "ok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/README.md 196 B\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/model-00047-of-00048.safetensors 664 B\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/model-00048-of-00048.safetensors 672 B\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00001-of-00011.gguf 10.5 GB tensors 37\r\n    kv deepseek41.engram.head_count 8\r\n    kv deepseek41.engram.key_length 256\r\n    kv deepseek41.engram.max_ngram_size 4\r\n    kv deepseek41.engram.layer_ids (2, [1, 14])\r\n    kv deepseek41.engram.multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.engram.primes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.offsets (48, [0, 16000057, 32000136])\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n    kv deepseek41.engram.pad_id 2\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00003-of-00011.gguf 48.7 GB tensors 164\r\n    ('blk.1.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_wkv.weight', 'Q8_0', [6144, 25600])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00007-of-00011.gguf 48.7 GB tensors 163\r\n    ('blk.14.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_wkv.weight', 'Q8_0', [6144, 25600])\r\n## AtomicChat DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00001-of-00004.gguf 39.1 GB tensors 42\r\n    ('engram_token_map.weight', 26, [129280])\r\n    ('engram_primes.weight', 27, [24, 2])\r\n    ('engram_offsets.weight', 27, [24, 2])\r\n    ('engram_multipliers.weight', 27, [4, 2])\r\n    kv deepseek41.engram.present True\r\n    kv deepseek41.engram.layer_ids (2, [1, 14])\r\n    kv deepseek41.engram.num_embeddings (2, [384006168, 384016682])\r\n    kv deepseek41.engram.source 1bae0e1088993b9b82de08f59de5be5a34e42170\r\n    kv deepseek41.engram.file DeepSeek-V4.1-Flash-Engram-IQ4_NL.gguf\r\n## AtomicChat DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00004-of-00004.gguf 20.5 GB tensors 896\r\n    ('blk.1.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_wkv.weight', 'Q5_K', [6144, 25600])\r\n    ('blk.14.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_wkv.weight', 'Q5_K', [6144, 25600])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00001-of-00006.gguf 47.9 GB tensors 33\r\n    kv deepseek41.engram.layers (2, [1, 14])\r\n    kv deepseek41.engram.num_embeddings (2, [384006168, 384016682])\r\n    kv deepseek41.engram.max_ngram_size 4\r\n    kv deepseek41.engram.vocab_size 16000000\r\n    kv deepseek41.engram.head_count 8\r\n    kv deepseek41.engram.head_dim 256\r\n    kv deepseek41.engram.pad_token_id 2\r\n    kv deepseek41.engram.compressed_vocab_size 99092\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n    kv deepseek41.engram.multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.engram.primes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.offsets (48, [0, 16000057, 32000136])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00004-of-00006.gguf 35.5 GB tensors 939\r\n    ('blk.1.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.1.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n    ('blk.14.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.14.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00004-of-00005.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00005-of-00005.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-v2-IQ1_S-00001-of-00003.gguf 48.0 GB tensors 52\r\n    kv deepseek41.ple.layers (2, [1, 14])\r\n    kv deepseek41.ple.ngram_size 4\r\n    kv deepseek41.ple.heads_per_ngram 8\r\n    kv deepseek41.ple.layer_multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.ple.head_offsets (48, [0, 16000057, 32000136])\r\n    kv deepseek41.ple.head_vocab_sizes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.vocab_size 16000000\r\n    kv deepseek41.engram.pad_token_id 2\r\n    kv deepseek41.engram.compressed_vocab_size 99092\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-v2-IQ1_S-00003-of-00003.gguf 21.4 GB tensors 938\r\n    ('blk.1.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.1.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n    ('blk.14.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.14.engram_kv.weight', 'Q8_0', [6144, 25600])",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "ok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/README.md 196 B\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/model-00047-of-00048.safetensors 664 B\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/model-00048-of-00048.safetensors 672 B\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00001-of-00011.gguf 10.5 GB tensors 37\r\n    kv deepseek41.engram.head_count 8\r\n    kv deepseek41.engram.key_length 256\r\n    kv deepseek41.engram.max_ngram_size 4\r\n    kv deepseek41.engram.layer_ids (2, [1, 14])\r\n    kv deepseek41.engram.multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.engram.primes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.offsets (48, [0, 16000057, 32000136])\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n    kv deepseek41.engram.pad_id 2\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00003-of-00011.gguf 48.7 GB tensors 164\r\n    ('blk.1.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_wkv.weight', 'Q8_0', [6144, 25600])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00007-of-00011.gguf 48.7 GB tensors 163\r\n    ('blk.14.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_wkv.weight', 'Q8_0', [6144, 25600])\r\n## AtomicChat DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00001-of-00004.gguf 39.1 GB tensors 42\r\n    ('engram_token_map.weight', 26, [129280])\r\n    ('engram_primes.weight', 27, [24, 2])\r\n    ('engram_offsets.weight', 27, [24, 2])\r\n    ('engram_multipliers.weight', 27, [4, 2])\r\n    kv deepseek41.engram.present True\r\n    kv deepseek41.engram.layer_ids (2, [1, 14])\r\n    kv deepseek41.engram.num_embeddings (2, [384006168, 384016682])\r\n    kv deepseek41.engram.source 1bae0e1088993b9b82de08f59de5be5a34e42170\r\n    kv deepseek41.engram.file DeepSeek-V4.1-Flash-Engram-IQ4_NL.gguf\r\n## AtomicChat DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00004-of-00004.gguf 20.5 GB tensors 896\r\n    ('blk.1.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_wkv.weight', 'Q5_K', [6144, 25600])\r\n    ('blk.14.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_wkv.weight', 'Q5_K', [6144, 25600])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00001-of-00006.gguf 47.9 GB tensors 33\r\n    kv deepseek41.engram.layers (2, [1, 14])\r\n    kv deepseek41.engram.num_embeddings (2, [384006168, 384016682])\r\n    kv deepseek41.engram.max_ngram_size 4\r\n    kv deepseek41.engram.vocab_size 16000000\r\n    kv deepseek41.engram.head_count 8\r\n    kv deepseek41.engram.head_dim 256\r\n    kv deepseek41.engram.pad_token_id 2\r\n    kv deepseek41.engram.compressed_vocab_size 99092\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n    kv deepseek41.engram.multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.engram.primes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.offsets (48, [0, 16000057, 32000136])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00004-of-00006.gguf 35.5 GB tensors 939\r\n    ('blk.1.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.1.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n    ('blk.14.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.14.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00004-of-00005.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00005-of-00005.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-v2-IQ1_S-00001-of-00003.gguf 48.0 GB tensors 52\r\n    kv deepseek41.ple.layers (2, [1, 14])\r\n    kv deepseek41.ple.ngram_size 4\r\n    kv deepseek41.ple.heads_per_ngram 8\r\n    kv deepseek41.ple.layer_multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.ple.head_offsets (48, [0, 16000057, 32000136])\r\n    kv deepseek41.ple.head_vocab_sizes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.vocab_size 16000000\r\n    kv deepseek41.engram.pad_token_id 2\r\n    kv deepseek41.engram.compressed_vocab_size 99092\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-v2-IQ1_S-00003-of-00003.gguf 21.4 GB tensors 938\r\n    ('blk.1.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.1.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n    ('blk.14.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.14.engram_kv.weight', 'Q8_0', [6144, 25600])",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_013crv29jVFqdcDWtQNYFCDT",
+            "type": "tool_result",
+            "content": "ok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/README.md 196 B\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/model-00047-of-00048.safetensors 664 B\nok  peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF/Engram-BF16/model-00048-of-00048.safetensors 672 B\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00001-of-00011.gguf 10.5 GB tensors 37\r\n    kv deepseek41.engram.head_count 8\r\n    kv deepseek41.engram.key_length 256\r\n    kv deepseek41.engram.max_ngram_size 4\r\n    kv deepseek41.engram.layer_ids (2, [1, 14])\r\n    kv deepseek41.engram.multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.engram.primes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.offsets (48, [0, 16000057, 32000136])\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n    kv deepseek41.engram.pad_id 2\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00003-of-00011.gguf 48.7 GB tensors 164\r\n    ('blk.1.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_wkv.weight', 'Q8_0', [6144, 25600])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00007-of-00011.gguf 48.7 GB tensors 163\r\n    ('blk.14.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_wkv.weight', 'Q8_0', [6144, 25600])\r\n## AtomicChat DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00001-of-00004.gguf 39.1 GB tensors 42\r\n    ('engram_token_map.weight', 26, [129280])\r\n    ('engram_primes.weight', 27, [24, 2])\r\n    ('engram_offsets.weight', 27, [24, 2])\r\n    ('engram_multipliers.weight', 27, [4, 2])\r\n    kv deepseek41.engram.present True\r\n    kv deepseek41.engram.layer_ids (2, [1, 14])\r\n    kv deepseek41.engram.num_embeddings (2, [384006168, 384016682])\r\n    kv deepseek41.engram.source 1bae0e1088993b9b82de08f59de5be5a34e42170\r\n    kv deepseek41.engram.file DeepSeek-V4.1-Flash-Engram-IQ4_NL.gguf\r\n## AtomicChat DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00004-of-00004.gguf 20.5 GB tensors 896\r\n    ('blk.1.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.1.engram_wkv.weight', 'Q5_K', [6144, 25600])\r\n    ('blk.14.engram_k.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_q.weight', 'BF16', [5120, 4])\r\n    ('blk.14.engram_wkv.weight', 'Q5_K', [6144, 25600])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00001-of-00006.gguf 47.9 GB tensors 33\r\n    kv deepseek41.engram.layers (2, [1, 14])\r\n    kv deepseek41.engram.num_embeddings (2, [384006168, 384016682])\r\n    kv deepseek41.engram.max_ngram_size 4\r\n    kv deepseek41.engram.vocab_size 16000000\r\n    kv deepseek41.engram.head_count 8\r\n    kv deepseek41.engram.head_dim 256\r\n    kv deepseek41.engram.pad_token_id 2\r\n    kv deepseek41.engram.compressed_vocab_size 99092\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n    kv deepseek41.engram.multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.engram.primes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.offsets (48, [0, 16000057, 32000136])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00004-of-00006.gguf 35.5 GB tensors 939\r\n    ('blk.1.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.1.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n    ('blk.14.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.14.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## peasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00004-of-00005.gguf 80.6 GB tensors 1\r\n    ('blk.1.engram_embd.weight', 'Q6_K', [256, 384006168])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00005-of-00005.gguf 80.6 GB tensors 1\r\n    ('blk.14.engram_embd.weight', 'Q6_K', [256, 384016682])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-v2-IQ1_S-00001-of-00003.gguf 48.0 GB tensors 52\r\n    kv deepseek41.ple.layers (2, [1, 14])\r\n    kv deepseek41.ple.ngram_size 4\r\n    kv deepseek41.ple.heads_per_ngram 8\r\n    kv deepseek41.ple.layer_multipliers (8, [76632096046245, 4839876093313, 35959672319349])\r\n    kv deepseek41.ple.head_offsets (48, [0, 16000057, 32000136])\r\n    kv deepseek41.ple.head_vocab_sizes (48, [16000057, 16000079, 16000081])\r\n    kv deepseek41.engram.vocab_size 16000000\r\n    kv deepseek41.engram.pad_token_id 2\r\n    kv deepseek41.engram.compressed_vocab_size 99092\r\n    kv deepseek41.engram.token_map (129280, [0, 1, 2])\r\n## peasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-v2-IQ1_S-00003-of-00003.gguf 21.4 GB tensors 938\r\n    ('blk.1.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.1.engram_kv.weight', 'Q8_0', [6144, 25600])\r\n    ('blk.14.engram_gate.weight', 'F32', [5120, 4])\r\n    ('blk.14.engram_kv.weight', 'Q8_0', [6144, 25600])",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "python -I models/ds-uncensored/fetch_headers.py models/ds-uncensored/meta peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF 2>&1 | grep -iE \"engram|ERR\" | head; python -I - <<'EOF'\nimport sys,pathlib,json\nsys.path.insert(0,'tools/ds4'); import pack_gguf as pg\nclass H(pg.Gguf):\n    def _type43(self,a): pass\nM=pathlib.Path('models/ds-uncensored/meta')\ndef scan(repo, pat='*'):\n    tree={x['path']:x.get('size',0) for x in json.loads((M/repo/'_tree.json').read_text())}\n    for p in sorted((M/repo).rglob(pat+'.gguf.hdr')):\n        g=H(p); rel=p.relative_to(M/repo).as_posix()[:-4]\n        eg=[(t[0],pg.TYPES.get(t[1],(t[1],))[0],t[2]) for t in g.tensors if 'engram' in t[0] or 'per_layer' in t[0]]\n        ekv={k:(v if not isinstance(v,list) else (len(v),v[:3])) for k,v in g.kv.items() if '.engram.' in k or '.ple.' in k}\n        if eg or ekv:\n            print('##',repo.split('__')[0],rel,'%.1f GB'%(tree.get(rel,0)/1e9),'tensors',len(g.tensors))\n            for e in eg: print('   ',e)\n            for k,v in ekv.items(): print('    kv',k,v)\nscan('Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF')\nscan('AtomicChat__DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF','*IQ2_XXS*')\nscan('peasantsmith__DeepSeek-V4.1-Flash-1017-Maya-GGUF')\nEOF",
+          "description": "Compare Engram tensors/metadata: Adolphsson, AtomicChat, Maya's own"
+        }
+      }
+    },
+    {
+      "step_id": 127,
+      "timestamp": "2026-11-30T13:34:10.876Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 184338,
+        "completion_tokens": 1627,
+        "cached_tokens": 184336,
+        "extra": {
+          "cache_creation_input_tokens": 4500,
+          "cache_read_input_tokens": 184336,
+          "output_tokens_details": {
+            "thinking_tokens": 1176
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 4500,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1627,
+              "cache_read_input_tokens": 184336,
+              "cache_creation_input_tokens": 4500,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 4500
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 128,
+      "timestamp": "2026-11-30T13:34:10.879Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Shapes and hash parameters match. Next: checking whether Adolphsson's tables are byte-identical to Maya's own (comparing LFS sha256), and how `engram_set` picks up a table set:",
+      "metrics": {
+        "prompt_tokens": 184338,
+        "completion_tokens": 1627,
+        "cached_tokens": 184336,
+        "extra": {
+          "cache_creation_input_tokens": 4500,
+          "cache_read_input_tokens": 184336,
+          "output_tokens_details": {
+            "thinking_tokens": 1176
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 4500,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1627,
+              "cache_read_input_tokens": 184336,
+              "cache_creation_input_tokens": 4500,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 4500
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 129,
+      "timestamp": "2026-11-30T13:34:13.676Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_01Dx8NLuoFaERAyuUT1R9jVe",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01Dx8NLuoFaERAyuUT1R9jVe",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "python -c \"\nimport json\nfor r in ['Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF','peasantsmith__DeepSeek-V4.1-Flash-1017-Maya-GGUF']:\n  for x in json.load(open('models/ds-uncensored/meta/%s/_tree.json'%r)):\n    p=x['path']\n    if p.endswith('.gguf') and x.get('size',0)>80e9: print(r.split('__')[0][:12], p, x['size'], (x.get('lfs') or {}).get('oid'))\n\"; sed -n 356,380p tools/ds4/pack_gguf.py; grep -n \"engram\" maya.py | grep -iE \"Q6_K|tables|--engram|Engram/\" | head -15",
+            "description": "Compare table sha256 and read engram_set"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01Dx8NLuoFaERAyuUT1R9jVe",
+            "content": "Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf 80641295488 c21c9e7d27094e57fc74e6f123a8edae27c769e8b4f8fc848609475f84f4cd92\r\nAdolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf 80643503424 147d3fcdd0a02b717bf379f85920037ab1d6913b9b6131f30f5a85d419f40814\r\npeasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf 80641295472 c98d46f96a25d17c4c54da5a60782c130255c364a22e621ea28d5c98a692ceb2\r\npeasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf 80643503412 98d65ef4f36e0b193935d44c3586241ca09b1b47e90f118e85332cfdb5860263\r\npeasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00004-of-00005.gguf 80641295472 0d93315942c523d82f6dbc0a6e0e1751548e309f3963f96b82f92e8f9bc52e36\r\npeasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00005-of-00005.gguf 80643503412 39bbc8cde8b17604fed9a7ba7fc6bc9c5e72e34733657943ac049b4b9ca2d340\r\ndef engram_set(model: pathlib.Path, explicit: str | None):\n    \"\"\"The Engram tables' GGUF set for a quant that leaves them out: (its folder, its files read), or (None, []).\n    explicit (--engram): that folder, whole; else the first whole one of ENGRAM_SETS beside the quant or in its\n    folder - one not whole yet (its download still running) is passed over.\"\"\"\n    dirs = ([pathlib.Path(explicit).expanduser().resolve()] if explicit else\n            [d for n in ENGRAM_SETS for d in (model / n, model.parent / n)])\n    for d in dirs:\n        paths = sorted(d.glob(\"*.gguf\")) if d.is_dir() else []\n        if not paths:\n            if explicit:\n                raise SystemExit(\"%s: no .gguf files (--engram: the folder of the Engram tables' GGUF set)\" % d)\n            continue\n        try:\n            egs = [Gguf(p) for p in paths]\n            why = next((w for w in map(short, egs) if w), None)\n        except (Exception, SystemExit) as e:   # noqa: BLE001 - a header cut short raises anything\n            why = str(e) or type(e).__name__\n        if why is None:\n            return d, egs\n        if explicit:\n            raise SystemExit(\"%s: not whole (%s)\" % (d, why))\n        print(\"%s: not whole (%s) - not used\" % (d, why))\n    return None, []\n\n\n642:# left out and Maya's Q6_K tables are read instead (ds4_abl_engram_step: one copy for both versions).  --ds4-quant\n8010:    Engram tables apart: unsloth's MXFP8 shard of them in <...-GGUF>/Engram, either of its layouts; as \"engram\" the\n8783:            ok(f\"the Engram tables: {m['engram']} ({sum(f.stat().st_size for f in eg) / 1e9:.1f} GB, unsloth's MXFP8 \"\n8808:    earlier layout's).  engram: the folder of the Engram tables v1.1.16's Maya-S leaves out (ds4_earlier's) - a pack of\n8817:    if gguf and engram is not None:                    # (v1.1.16's Maya-S: its Engram tables are beside it)\n8836:        ([\"--engram\", str(engram)] if gguf and engram is not None else []) +\n9038:    if tabled and not ds4_abl_engram_there(d, models):  # (the tables follow: room for them too)\n9039:        m = dict(m, also_gb=ds4_abl_engram_gb(), also_what=\"Maya's Q6_K n-gram tables, downloaded after it\")\n9045:    engram = old and old[\"engram\"]                     # (v1.1.16's Maya-S: its Engram tables beside it)\n\n[stdout]\nAdolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf 80641295488 c21c9e7d27094e57fc74e6f123a8edae27c769e8b4f8fc848609475f84f4cd92\r\nAdolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf 80643503424 147d3fcdd0a02b717bf379f85920037ab1d6913b9b6131f30f5a85d419f40814\r\npeasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf 80641295472 c98d46f96a25d17c4c54da5a60782c130255c364a22e621ea28d5c98a692ceb2\r\npeasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf 80643503412 98d65ef4f36e0b193935d44c3586241ca09b1b47e90f118e85332cfdb5860263\r\npeasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00004-of-00005.gguf 80641295472 0d93315942c523d82f6dbc0a6e0e1751548e309f3963f96b82f92e8f9bc52e36\r\npeasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00005-of-00005.gguf 80643503412 39bbc8cde8b17604fed9a7ba7fc6bc9c5e72e34733657943ac049b4b9ca2d340\r\ndef engram_set(model: pathlib.Path, explicit: str | None):\n    \"\"\"The Engram tables' GGUF set for a quant that leaves them out: (its folder, its files read), or (None, []).\n    explicit (--engram): that folder, whole; else the first whole one of ENGRAM_SETS beside the quant or in its\n    folder - one not whole yet (its download still running) is passed over.\"\"\"\n    dirs = ([pathlib.Path(explicit).expanduser().resolve()] if explicit else\n            [d for n in ENGRAM_SETS for d in (model / n, model.parent / n)])\n    for d in dirs:\n        paths = sorted(d.glob(\"*.gguf\")) if d.is_dir() else []\n        if not paths:\n            if explicit:\n                raise SystemExit(\"%s: no .gguf files (--engram: the folder of the Engram tables' GGUF set)\" % d)\n            continue\n        try:\n            egs = [Gguf(p) for p in paths]\n            why = next((w for w in map(short, egs) if w), None)\n        except (Exception, SystemExit) as e:   # noqa: BLE001 - a header cut short raises anything\n            why = str(e) or type(e).__name__\n        if why is None:\n            return d, egs\n        if explicit:\n            raise SystemExit(\"%s: not whole (%s)\" % (d, why))\n        print(\"%s: not whole (%s) - not used\" % (d, why))\n    return None, []\n\n\n642:# left out and Maya's Q6_K tables are read instead (ds4_abl_engram_step: one copy for both versions).  --ds4-quant\n8010:    Engram tables apart: unsloth's MXFP8 shard of them in <...-GGUF>/Engram, either of its layouts; as \"engram\" the\n8783:            ok(f\"the Engram tables: {m['engram']} ({sum(f.stat().st_size for f in eg) / 1e9:.1f} GB, unsloth's MXFP8 \"\n8808:    earlier layout's).  engram: the folder of the Engram tables v1.1.16's Maya-S leaves out (ds4_earlier's) - a pack of\n8817:    if gguf and engram is not None:                    # (v1.1.16's Maya-S: its Engram tables are beside it)\n8836:        ([\"--engram\", str(engram)] if gguf and engram is not None else []) +\n9038:    if tabled and not ds4_abl_engram_there(d, models):  # (the tables follow: room for them too)\n9039:        m = dict(m, also_gb=ds4_abl_engram_gb(), also_what=\"Maya's Q6_K n-gram tables, downloaded after it\")\n9045:    engram = old and old[\"engram\"]                     # (v1.1.16's Maya-S: its Engram tables beside it)\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 184338,
+        "completion_tokens": 1627,
+        "cached_tokens": 184336,
+        "extra": {
+          "cache_creation_input_tokens": 4500,
+          "cache_read_input_tokens": 184336,
+          "output_tokens_details": {
+            "thinking_tokens": 1176
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 4500,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1627,
+              "cache_read_input_tokens": 184336,
+              "cache_creation_input_tokens": 4500,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 4500
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf 80641295488 c21c9e7d27094e57fc74e6f123a8edae27c769e8b4f8fc848609475f84f4cd92\r\nAdolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf 80643503424 147d3fcdd0a02b717bf379f85920037ab1d6913b9b6131f30f5a85d419f40814\r\npeasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf 80641295472 c98d46f96a25d17c4c54da5a60782c130255c364a22e621ea28d5c98a692ceb2\r\npeasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf 80643503412 98d65ef4f36e0b193935d44c3586241ca09b1b47e90f118e85332cfdb5860263\r\npeasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00004-of-00005.gguf 80641295472 0d93315942c523d82f6dbc0a6e0e1751548e309f3963f96b82f92e8f9bc52e36\r\npeasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00005-of-00005.gguf 80643503412 39bbc8cde8b17604fed9a7ba7fc6bc9c5e72e34733657943ac049b4b9ca2d340\r\ndef engram_set(model: pathlib.Path, explicit: str | None):\n    \"\"\"The Engram tables' GGUF set for a quant that leaves them out: (its folder, its files read), or (None, []).\n    explicit (--engram): that folder, whole; else the first whole one of ENGRAM_SETS beside the quant or in its\n    folder - one not whole yet (its download still running) is passed over.\"\"\"\n    dirs = ([pathlib.Path(explicit).expanduser().resolve()] if explicit else\n            [d for n in ENGRAM_SETS for d in (model / n, model.parent / n)])\n    for d in dirs:\n        paths = sorted(d.glob(\"*.gguf\")) if d.is_dir() else []\n        if not paths:\n            if explicit:\n                raise SystemExit(\"%s: no .gguf files (--engram: the folder of the Engram tables' GGUF set)\" % d)\n            continue\n        try:\n            egs = [Gguf(p) for p in paths]\n            why = next((w for w in map(short, egs) if w), None)\n        except (Exception, SystemExit) as e:   # noqa: BLE001 - a header cut short raises anything\n            why = str(e) or type(e).__name__\n        if why is None:\n            return d, egs\n        if explicit:\n            raise SystemExit(\"%s: not whole (%s)\" % (d, why))\n        print(\"%s: not whole (%s) - not used\" % (d, why))\n    return None, []\n\n\n642:# left out and Maya's Q6_K tables are read instead (ds4_abl_engram_step: one copy for both versions).  --ds4-quant\n8010:    Engram tables apart: unsloth's MXFP8 shard of them in <...-GGUF>/Engram, either of its layouts; as \"engram\" the\n8783:            ok(f\"the Engram tables: {m['engram']} ({sum(f.stat().st_size for f in eg) / 1e9:.1f} GB, unsloth's MXFP8 \"\n8808:    earlier layout's).  engram: the folder of the Engram tables v1.1.16's Maya-S leaves out (ds4_earlier's) - a pack of\n8817:    if gguf and engram is not None:                    # (v1.1.16's Maya-S: its Engram tables are beside it)\n8836:        ([\"--engram\", str(engram)] if gguf and engram is not None else []) +\n9038:    if tabled and not ds4_abl_engram_there(d, models):  # (the tables follow: room for them too)\n9039:        m = dict(m, also_gb=ds4_abl_engram_gb(), also_what=\"Maya's Q6_K n-gram tables, downloaded after it\")\n9045:    engram = old and old[\"engram\"]                     # (v1.1.16's Maya-S: its Engram tables beside it)",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01Dx8NLuoFaERAyuUT1R9jVe",
+            "type": "tool_result",
+            "content": "Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf 80641295488 c21c9e7d27094e57fc74e6f123a8edae27c769e8b4f8fc848609475f84f4cd92\r\nAdolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf 80643503424 147d3fcdd0a02b717bf379f85920037ab1d6913b9b6131f30f5a85d419f40814\r\npeasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf 80641295472 c98d46f96a25d17c4c54da5a60782c130255c364a22e621ea28d5c98a692ceb2\r\npeasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf 80643503412 98d65ef4f36e0b193935d44c3586241ca09b1b47e90f118e85332cfdb5860263\r\npeasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00004-of-00005.gguf 80641295472 0d93315942c523d82f6dbc0a6e0e1751548e309f3963f96b82f92e8f9bc52e36\r\npeasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00005-of-00005.gguf 80643503412 39bbc8cde8b17604fed9a7ba7fc6bc9c5e72e34733657943ac049b4b9ca2d340\r\ndef engram_set(model: pathlib.Path, explicit: str | None):\n    \"\"\"The Engram tables' GGUF set for a quant that leaves them out: (its folder, its files read), or (None, []).\n    explicit (--engram): that folder, whole; else the first whole one of ENGRAM_SETS beside the quant or in its\n    folder - one not whole yet (its download still running) is passed over.\"\"\"\n    dirs = ([pathlib.Path(explicit).expanduser().resolve()] if explicit else\n            [d for n in ENGRAM_SETS for d in (model / n, model.parent / n)])\n    for d in dirs:\n        paths = sorted(d.glob(\"*.gguf\")) if d.is_dir() else []\n        if not paths:\n            if explicit:\n                raise SystemExit(\"%s: no .gguf files (--engram: the folder of the Engram tables' GGUF set)\" % d)\n            continue\n        try:\n            egs = [Gguf(p) for p in paths]\n            why = next((w for w in map(short, egs) if w), None)\n        except (Exception, SystemExit) as e:   # noqa: BLE001 - a header cut short raises anything\n            why = str(e) or type(e).__name__\n        if why is None:\n            return d, egs\n        if explicit:\n            raise SystemExit(\"%s: not whole (%s)\" % (d, why))\n        print(\"%s: not whole (%s) - not used\" % (d, why))\n    return None, []\n\n\n642:# left out and Maya's Q6_K tables are read instead (ds4_abl_engram_step: one copy for both versions).  --ds4-quant\n8010:    Engram tables apart: unsloth's MXFP8 shard of them in <...-GGUF>/Engram, either of its layouts; as \"engram\" the\n8783:            ok(f\"the Engram tables: {m['engram']} ({sum(f.stat().st_size for f in eg) / 1e9:.1f} GB, unsloth's MXFP8 \"\n8808:    earlier layout's).  engram: the folder of the Engram tables v1.1.16's Maya-S leaves out (ds4_earlier's) - a pack of\n8817:    if gguf and engram is not None:                    # (v1.1.16's Maya-S: its Engram tables are beside it)\n8836:        ([\"--engram\", str(engram)] if gguf and engram is not None else []) +\n9038:    if tabled and not ds4_abl_engram_there(d, models):  # (the tables follow: room for them too)\n9039:        m = dict(m, also_gb=ds4_abl_engram_gb(), also_what=\"Maya's Q6_K n-gram tables, downloaded after it\")\n9045:    engram = old and old[\"engram\"]                     # (v1.1.16's Maya-S: its Engram tables beside it)",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf 80641295488 c21c9e7d27094e57fc74e6f123a8edae27c769e8b4f8fc848609475f84f4cd92\r\nAdolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf 80643503424 147d3fcdd0a02b717bf379f85920037ab1d6913b9b6131f30f5a85d419f40814\r\npeasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf 80641295472 c98d46f96a25d17c4c54da5a60782c130255c364a22e621ea28d5c98a692ceb2\r\npeasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf 80643503412 98d65ef4f36e0b193935d44c3586241ca09b1b47e90f118e85332cfdb5860263\r\npeasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00004-of-00005.gguf 80641295472 0d93315942c523d82f6dbc0a6e0e1751548e309f3963f96b82f92e8f9bc52e36\r\npeasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00005-of-00005.gguf 80643503412 39bbc8cde8b17604fed9a7ba7fc6bc9c5e72e34733657943ac049b4b9ca2d340\r\ndef engram_set(model: pathlib.Path, explicit: str | None):\n    \"\"\"The Engram tables' GGUF set for a quant that leaves them out: (its folder, its files read), or (None, []).\n    explicit (--engram): that folder, whole; else the first whole one of ENGRAM_SETS beside the quant or in its\n    folder - one not whole yet (its download still running) is passed over.\"\"\"\n    dirs = ([pathlib.Path(explicit).expanduser().resolve()] if explicit else\n            [d for n in ENGRAM_SETS for d in (model / n, model.parent / n)])\n    for d in dirs:\n        paths = sorted(d.glob(\"*.gguf\")) if d.is_dir() else []\n        if not paths:\n            if explicit:\n                raise SystemExit(\"%s: no .gguf files (--engram: the folder of the Engram tables' GGUF set)\" % d)\n            continue\n        try:\n            egs = [Gguf(p) for p in paths]\n            why = next((w for w in map(short, egs) if w), None)\n        except (Exception, SystemExit) as e:   # noqa: BLE001 - a header cut short raises anything\n            why = str(e) or type(e).__name__\n        if why is None:\n            return d, egs\n        if explicit:\n            raise SystemExit(\"%s: not whole (%s)\" % (d, why))\n        print(\"%s: not whole (%s) - not used\" % (d, why))\n    return None, []\n\n\n642:# left out and Maya's Q6_K tables are read instead (ds4_abl_engram_step: one copy for both versions).  --ds4-quant\n8010:    Engram tables apart: unsloth's MXFP8 shard of them in <...-GGUF>/Engram, either of its layouts; as \"engram\" the\n8783:            ok(f\"the Engram tables: {m['engram']} ({sum(f.stat().st_size for f in eg) / 1e9:.1f} GB, unsloth's MXFP8 \"\n8808:    earlier layout's).  engram: the folder of the Engram tables v1.1.16's Maya-S leaves out (ds4_earlier's) - a pack of\n8817:    if gguf and engram is not None:                    # (v1.1.16's Maya-S: its Engram tables are beside it)\n8836:        ([\"--engram\", str(engram)] if gguf and engram is not None else []) +\n9038:    if tabled and not ds4_abl_engram_there(d, models):  # (the tables follow: room for them too)\n9039:        m = dict(m, also_gb=ds4_abl_engram_gb(), also_what=\"Maya's Q6_K n-gram tables, downloaded after it\")\n9045:    engram = old and old[\"engram\"]                     # (v1.1.16's Maya-S: its Engram tables beside it)",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01Dx8NLuoFaERAyuUT1R9jVe",
+            "type": "tool_result",
+            "content": "Adolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf 80641295488 c21c9e7d27094e57fc74e6f123a8edae27c769e8b4f8fc848609475f84f4cd92\r\nAdolphsson DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf 80643503424 147d3fcdd0a02b717bf379f85920037ab1d6913b9b6131f30f5a85d419f40814\r\npeasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf 80641295472 c98d46f96a25d17c4c54da5a60782c130255c364a22e621ea28d5c98a692ceb2\r\npeasantsmith Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf 80643503412 98d65ef4f36e0b193935d44c3586241ca09b1b47e90f118e85332cfdb5860263\r\npeasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00004-of-00005.gguf 80641295472 0d93315942c523d82f6dbc0a6e0e1751548e309f3963f96b82f92e8f9bc52e36\r\npeasantsmith Maya-XS/DeepSeek-V4.1-Flash-1017-Maya-XS-IQ1_S-00005-of-00005.gguf 80643503412 39bbc8cde8b17604fed9a7ba7fc6bc9c5e72e34733657943ac049b4b9ca2d340\r\ndef engram_set(model: pathlib.Path, explicit: str | None):\n    \"\"\"The Engram tables' GGUF set for a quant that leaves them out: (its folder, its files read), or (None, []).\n    explicit (--engram): that folder, whole; else the first whole one of ENGRAM_SETS beside the quant or in its\n    folder - one not whole yet (its download still running) is passed over.\"\"\"\n    dirs = ([pathlib.Path(explicit).expanduser().resolve()] if explicit else\n            [d for n in ENGRAM_SETS for d in (model / n, model.parent / n)])\n    for d in dirs:\n        paths = sorted(d.glob(\"*.gguf\")) if d.is_dir() else []\n        if not paths:\n            if explicit:\n                raise SystemExit(\"%s: no .gguf files (--engram: the folder of the Engram tables' GGUF set)\" % d)\n            continue\n        try:\n            egs = [Gguf(p) for p in paths]\n            why = next((w for w in map(short, egs) if w), None)\n        except (Exception, SystemExit) as e:   # noqa: BLE001 - a header cut short raises anything\n            why = str(e) or type(e).__name__\n        if why is None:\n            return d, egs\n        if explicit:\n            raise SystemExit(\"%s: not whole (%s)\" % (d, why))\n        print(\"%s: not whole (%s) - not used\" % (d, why))\n    return None, []\n\n\n642:# left out and Maya's Q6_K tables are read instead (ds4_abl_engram_step: one copy for both versions).  --ds4-quant\n8010:    Engram tables apart: unsloth's MXFP8 shard of them in <...-GGUF>/Engram, either of its layouts; as \"engram\" the\n8783:            ok(f\"the Engram tables: {m['engram']} ({sum(f.stat().st_size for f in eg) / 1e9:.1f} GB, unsloth's MXFP8 \"\n8808:    earlier layout's).  engram: the folder of the Engram tables v1.1.16's Maya-S leaves out (ds4_earlier's) - a pack of\n8817:    if gguf and engram is not None:                    # (v1.1.16's Maya-S: its Engram tables are beside it)\n8836:        ([\"--engram\", str(engram)] if gguf and engram is not None else []) +\n9038:    if tabled and not ds4_abl_engram_there(d, models):  # (the tables follow: room for them too)\n9039:        m = dict(m, also_gb=ds4_abl_engram_gb(), also_what=\"Maya's Q6_K n-gram tables, downloaded after it\")\n9045:    engram = old and old[\"engram\"]                     # (v1.1.16's Maya-S: its Engram tables beside it)",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "python -c \"\nimport json\nfor r in ['Adolphsson__DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF','peasantsmith__DeepSeek-V4.1-Flash-1017-Maya-GGUF']:\n  for x in json.load(open('models/ds-uncensored/meta/%s/_tree.json'%r)):\n    p=x['path']\n    if p.endswith('.gguf') and x.get('size',0)>80e9: print(r.split('__')[0][:12], p, x['size'], (x.get('lfs') or {}).get('oid'))\n\"; sed -n 356,380p tools/ds4/pack_gguf.py; grep -n \"engram\" maya.py | grep -iE \"Q6_K|tables|--engram|Engram/\" | head -15",
+          "description": "Compare table sha256 and read engram_set"
+        }
+      }
+    },
+    {
+      "step_id": 130,
+      "timestamp": "2026-11-30T13:34:21.825Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 188838,
+        "completion_tokens": 1426,
+        "cached_tokens": 188836,
+        "extra": {
+          "cache_creation_input_tokens": 3214,
+          "cache_read_input_tokens": 188836,
+          "output_tokens_details": {
+            "thinking_tokens": 280
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 3214,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1426,
+              "cache_read_input_tokens": 188836,
+              "cache_creation_input_tokens": 3214,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3214
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 131,
+      "timestamp": "2026-11-30T13:34:21.828Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "reasoning_content": "The two files' checksums differ, but each is just 16 bytes larger than Maya's, so the gap is probably header metadata. I'm sampling table data from both repos to compare them directly, and checking how setup pairs orcarouter's quant with Maya's Q6_K tables.",
+      "metrics": {
+        "prompt_tokens": 188838,
+        "completion_tokens": 1426,
+        "cached_tokens": 188836,
+        "extra": {
+          "cache_creation_input_tokens": 3214,
+          "cache_read_input_tokens": 188836,
+          "output_tokens_details": {
+            "thinking_tokens": 280
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 3214,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1426,
+              "cache_read_input_tokens": 188836,
+              "cache_creation_input_tokens": 3214,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3214
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 132,
+      "timestamp": "2026-11-30T13:34:27.962Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Executed Bash toolu_01Cor5dLSkeErjYQdYq6iypk",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01Cor5dLSkeErjYQdYq6iypk",
+          "function_name": "Bash",
+          "arguments": {
+            "command": "python -I - <<'EOF'\nimport sys,pathlib,hashlib,urllib.request\nsys.path.insert(0,'tools/ds4'); import pack_gguf as pg\nclass H(pg.Gguf):\n    def _type43(self,a): pass\nM=pathlib.Path('models/ds-uncensored/meta')\npairs=[('Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF','DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf'),\n       ('peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF','Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf'),\n       ('Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF','DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf'),\n       ('peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF','Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf')]\ndef get(repo,path,a,n):\n    r=urllib.request.Request('https://huggingface.co/%s/resolve/main/%s'%(repo,path),headers={'Range':'bytes=%d-%d'%(a,a+n-1)})\n    return urllib.request.urlopen(r,timeout=120).read()\nres={}\nfor repo,path in pairs:\n    g=H(M/repo.replace('/','__')/(path+'.hdr'))\n    (name,typ,dims,off),=g.tensors\n    base=g.data_start+off\n    hs=[]\n    for frac in (0,0.25,0.5,0.75,0.999):\n        o=int(80_000_000_000*frac)//210*210\n        hs.append(hashlib.sha256(get(repo,path,base+o,1<<20)).hexdigest()[:16])\n    print(repo.split('/')[0][:11],name,'data_start',g.data_start,hs)\n    res.setdefault(name,[]).append(hs)\nfor k,v in res.items(): print(k,'IDENTICAL samples' if v[0]==v[1] else 'DIFFERENT')\nEOF\nsed -n 636,660p maya.py",
+            "description": "Compare table data samples; read setup's engram reuse"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01Cor5dLSkeErjYQdYq6iypk",
+            "content": "Adolphsson blk.1.engram_embd.weight data_start 192 ['8fff8afbca927a5c', 'f260948842b5ac0a', 'dc67d5cbd95b27bc', 'd205aa6670a0888c', 'dffef7df09f8aec5']\r\npeasantsmit blk.1.engram_embd.weight data_start 192 ['11e0a43e5a8bc9cd', '12ee77e90f53b21c', '1fcb5b564755e70f', '6ab0752202ce2165', 'dd7988d778c7c557']\r\nAdolphsson blk.14.engram_embd.weight data_start 192 ['d5dd4d8f08de204d', '494ea5421893c350', 'db8840cc373f7cee', 'b408d9a251b070e0', 'afc438af22d68d8a']\r\npeasantsmit blk.14.engram_embd.weight data_start 192 ['97bbf4795e024c70', 'f928e32095a59155', '1b6f6cc7e2c2a11d', 'd9c5d0764ec4f11d', 'bb5c6236ec220888']\r\nblk.1.engram_embd.weight DIFFERENT\r\nblk.14.engram_embd.weight DIFFERENT\r\nDS4_UD = (\"gguf-iq1_s\", \"gguf-iq1_m\", \"gguf-iq2_xxs\", \"gguf-q2_k_xl\", \"gguf-iq3_xxs\", \"gguf-iq3_s\", \"gguf-q3_k_xl\")\nDS4_UD_LISTED = (\"gguf-iq1_m\", \"gguf-iq3_s\")   # (UD-IQ3_S: close to Q8's quality; listed between Maya-S and the Q8, the owner, v1.1.43; UD-IQ1_M before UD-IQ3_S, v1.1.44)\n# ... and orcarouter's abliterated model (its refusals removed from the weights) as GGUFs (download_gguf.json's\n# \"abliterated\": Mix-128G and Mix-256G, the experts in other low-bit types layer by layer; a gated repo, so its download\n# sends the user's Hugging Face token), in <models>/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/<version>, served under a\n# name of its own.  Each version's shard 2 holds only the n-gram (Engram) table - DeepSeek's own, quantized - so it is\n# left out and Maya's Q6_K tables are read instead (ds4_abl_engram_step: one copy for both versions).  --ds4-quant\n# abliterated: the version that fits this PC's VRAM + RAM (ds4_abl_recommended)\nDS4_ABL = (\"abliterated-128g\", \"abliterated-256g\")\nDS4_ABL_ALIAS = \"abliterated\"\nDS4_ABL_MODEL_NAME = \"deepseek-v4.1-flash-abliterated\"\nDS4_DEFAULT_QUANT = \"gguf-q8\"\nDS4_GGUF_MIN_CC = 70\n# (the model's own reach, natively: 1M positions - its config's max_position_embeddings, nothing scaled; 512K and 1M\n# cost VRAM from the expert cache, about 1.1 KB a position on each GPU of a tensor-parallel group, and a full prompt\n# there reads slowly: the indexer's work grows with the square of its length)\nDS4_CONTEXTS = [32768, 65536, 131072, 262144, 524288, 1048576]\n# the context the setup recommends: 256K where the PC's VRAM + RAM hold the model's files and the context's caches\n# (ds4_recommended_context, as MiniMax's), else - a PC that reads experts from the SSD, or RAM not readable - 64K\nDS4_DEFAULT_CONTEXT = 65536\nDS4_RECOMMENDED_CONTEXT = 262144\nDS4_KV_BYTES = 1126                                 # a position's caches on each GPU (~1.1 KB: FP4 KV, index keys)\nDS4_MODEL_NAME = \"deepseek-v4.1-flash\"\nDS4_SAMPLING, DS4_EFFORT = Q.MODEL_DEFAULTS[\"deepseek\"]   # DeepSeek's own (its card; encoding.py's default: an\n#                                                           effort of 75)\n\n[stdout]\nAdolphsson blk.1.engram_embd.weight data_start 192 ['8fff8afbca927a5c', 'f260948842b5ac0a', 'dc67d5cbd95b27bc', 'd205aa6670a0888c', 'dffef7df09f8aec5']\r\npeasantsmit blk.1.engram_embd.weight data_start 192 ['11e0a43e5a8bc9cd', '12ee77e90f53b21c', '1fcb5b564755e70f', '6ab0752202ce2165', 'dd7988d778c7c557']\r\nAdolphsson blk.14.engram_embd.weight data_start 192 ['d5dd4d8f08de204d', '494ea5421893c350', 'db8840cc373f7cee', 'b408d9a251b070e0', 'afc438af22d68d8a']\r\npeasantsmit blk.14.engram_embd.weight data_start 192 ['97bbf4795e024c70', 'f928e32095a59155', '1b6f6cc7e2c2a11d', 'd9c5d0764ec4f11d', 'bb5c6236ec220888']\r\nblk.1.engram_embd.weight DIFFERENT\r\nblk.14.engram_embd.weight DIFFERENT\r\nDS4_UD = (\"gguf-iq1_s\", \"gguf-iq1_m\", \"gguf-iq2_xxs\", \"gguf-q2_k_xl\", \"gguf-iq3_xxs\", \"gguf-iq3_s\", \"gguf-q3_k_xl\")\nDS4_UD_LISTED = (\"gguf-iq1_m\", \"gguf-iq3_s\")   # (UD-IQ3_S: close to Q8's quality; listed between Maya-S and the Q8, the owner, v1.1.43; UD-IQ1_M before UD-IQ3_S, v1.1.44)\n# ... and orcarouter's abliterated model (its refusals removed from the weights) as GGUFs (download_gguf.json's\n# \"abliterated\": Mix-128G and Mix-256G, the experts in other low-bit types layer by layer; a gated repo, so its download\n# sends the user's Hugging Face token), in <models>/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/<version>, served under a\n# name of its own.  Each version's shard 2 holds only the n-gram (Engram) table - DeepSeek's own, quantized - so it is\n# left out and Maya's Q6_K tables are read instead (ds4_abl_engram_step: one copy for both versions).  --ds4-quant\n# abliterated: the version that fits this PC's VRAM + RAM (ds4_abl_recommended)\nDS4_ABL = (\"abliterated-128g\", \"abliterated-256g\")\nDS4_ABL_ALIAS = \"abliterated\"\nDS4_ABL_MODEL_NAME = \"deepseek-v4.1-flash-abliterated\"\nDS4_DEFAULT_QUANT = \"gguf-q8\"\nDS4_GGUF_MIN_CC = 70\n# (the model's own reach, natively: 1M positions - its config's max_position_embeddings, nothing scaled; 512K and 1M\n# cost VRAM from the expert cache, about 1.1 KB a position on each GPU of a tensor-parallel group, and a full prompt\n# there reads slowly: the indexer's work grows with the square of its length)\nDS4_CONTEXTS = [32768, 65536, 131072, 262144, 524288, 1048576]\n# the context the setup recommends: 256K where the PC's VRAM + RAM hold the model's files and the context's caches\n# (ds4_recommended_context, as MiniMax's), else - a PC that reads experts from the SSD, or RAM not readable - 64K\nDS4_DEFAULT_CONTEXT = 65536\nDS4_RECOMMENDED_CONTEXT = 262144\nDS4_KV_BYTES = 1126                                 # a position's caches on each GPU (~1.1 KB: FP4 KV, index keys)\nDS4_MODEL_NAME = \"deepseek-v4.1-flash\"\nDS4_SAMPLING, DS4_EFFORT = Q.MODEL_DEFAULTS[\"deepseek\"]   # DeepSeek's own (its card; encoding.py's default: an\n#                                                           effort of 75)\n[metadata] {\"noOutputExpected\": false}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 188838,
+        "completion_tokens": 1426,
+        "cached_tokens": 188836,
+        "extra": {
+          "cache_creation_input_tokens": 3214,
+          "cache_read_input_tokens": 188836,
+          "output_tokens_details": {
+            "thinking_tokens": 280
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 3214,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1426,
+              "cache_read_input_tokens": 188836,
+              "cache_creation_input_tokens": 3214,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3214
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "tool_use",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false,
+        "tool_use_name": "Bash",
+        "tool_result_metadata": {
+          "tool_use_result": {
+            "stdout": "Adolphsson blk.1.engram_embd.weight data_start 192 ['8fff8afbca927a5c', 'f260948842b5ac0a', 'dc67d5cbd95b27bc', 'd205aa6670a0888c', 'dffef7df09f8aec5']\r\npeasantsmit blk.1.engram_embd.weight data_start 192 ['11e0a43e5a8bc9cd', '12ee77e90f53b21c', '1fcb5b564755e70f', '6ab0752202ce2165', 'dd7988d778c7c557']\r\nAdolphsson blk.14.engram_embd.weight data_start 192 ['d5dd4d8f08de204d', '494ea5421893c350', 'db8840cc373f7cee', 'b408d9a251b070e0', 'afc438af22d68d8a']\r\npeasantsmit blk.14.engram_embd.weight data_start 192 ['97bbf4795e024c70', 'f928e32095a59155', '1b6f6cc7e2c2a11d', 'd9c5d0764ec4f11d', 'bb5c6236ec220888']\r\nblk.1.engram_embd.weight DIFFERENT\r\nblk.14.engram_embd.weight DIFFERENT\r\nDS4_UD = (\"gguf-iq1_s\", \"gguf-iq1_m\", \"gguf-iq2_xxs\", \"gguf-q2_k_xl\", \"gguf-iq3_xxs\", \"gguf-iq3_s\", \"gguf-q3_k_xl\")\nDS4_UD_LISTED = (\"gguf-iq1_m\", \"gguf-iq3_s\")   # (UD-IQ3_S: close to Q8's quality; listed between Maya-S and the Q8, the owner, v1.1.43; UD-IQ1_M before UD-IQ3_S, v1.1.44)\n# ... and orcarouter's abliterated model (its refusals removed from the weights) as GGUFs (download_gguf.json's\n# \"abliterated\": Mix-128G and Mix-256G, the experts in other low-bit types layer by layer; a gated repo, so its download\n# sends the user's Hugging Face token), in <models>/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/<version>, served under a\n# name of its own.  Each version's shard 2 holds only the n-gram (Engram) table - DeepSeek's own, quantized - so it is\n# left out and Maya's Q6_K tables are read instead (ds4_abl_engram_step: one copy for both versions).  --ds4-quant\n# abliterated: the version that fits this PC's VRAM + RAM (ds4_abl_recommended)\nDS4_ABL = (\"abliterated-128g\", \"abliterated-256g\")\nDS4_ABL_ALIAS = \"abliterated\"\nDS4_ABL_MODEL_NAME = \"deepseek-v4.1-flash-abliterated\"\nDS4_DEFAULT_QUANT = \"gguf-q8\"\nDS4_GGUF_MIN_CC = 70\n# (the model's own reach, natively: 1M positions - its config's max_position_embeddings, nothing scaled; 512K and 1M\n# cost VRAM from the expert cache, about 1.1 KB a position on each GPU of a tensor-parallel group, and a full prompt\n# there reads slowly: the indexer's work grows with the square of its length)\nDS4_CONTEXTS = [32768, 65536, 131072, 262144, 524288, 1048576]\n# the context the setup recommends: 256K where the PC's VRAM + RAM hold the model's files and the context's caches\n# (ds4_recommended_context, as MiniMax's), else - a PC that reads experts from the SSD, or RAM not readable - 64K\nDS4_DEFAULT_CONTEXT = 65536\nDS4_RECOMMENDED_CONTEXT = 262144\nDS4_KV_BYTES = 1126                                 # a position's caches on each GPU (~1.1 KB: FP4 KV, index keys)\nDS4_MODEL_NAME = \"deepseek-v4.1-flash\"\nDS4_SAMPLING, DS4_EFFORT = Q.MODEL_DEFAULTS[\"deepseek\"]   # DeepSeek's own (its card; encoding.py's default: an\n#                                                           effort of 75)",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01Cor5dLSkeErjYQdYq6iypk",
+            "type": "tool_result",
+            "content": "Adolphsson blk.1.engram_embd.weight data_start 192 ['8fff8afbca927a5c', 'f260948842b5ac0a', 'dc67d5cbd95b27bc', 'd205aa6670a0888c', 'dffef7df09f8aec5']\r\npeasantsmit blk.1.engram_embd.weight data_start 192 ['11e0a43e5a8bc9cd', '12ee77e90f53b21c', '1fcb5b564755e70f', '6ab0752202ce2165', 'dd7988d778c7c557']\r\nAdolphsson blk.14.engram_embd.weight data_start 192 ['d5dd4d8f08de204d', '494ea5421893c350', 'db8840cc373f7cee', 'b408d9a251b070e0', 'afc438af22d68d8a']\r\npeasantsmit blk.14.engram_embd.weight data_start 192 ['97bbf4795e024c70', 'f928e32095a59155', '1b6f6cc7e2c2a11d', 'd9c5d0764ec4f11d', 'bb5c6236ec220888']\r\nblk.1.engram_embd.weight DIFFERENT\r\nblk.14.engram_embd.weight DIFFERENT\r\nDS4_UD = (\"gguf-iq1_s\", \"gguf-iq1_m\", \"gguf-iq2_xxs\", \"gguf-q2_k_xl\", \"gguf-iq3_xxs\", \"gguf-iq3_s\", \"gguf-q3_k_xl\")\nDS4_UD_LISTED = (\"gguf-iq1_m\", \"gguf-iq3_s\")   # (UD-IQ3_S: close to Q8's quality; listed between Maya-S and the Q8, the owner, v1.1.43; UD-IQ1_M before UD-IQ3_S, v1.1.44)\n# ... and orcarouter's abliterated model (its refusals removed from the weights) as GGUFs (download_gguf.json's\n# \"abliterated\": Mix-128G and Mix-256G, the experts in other low-bit types layer by layer; a gated repo, so its download\n# sends the user's Hugging Face token), in <models>/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/<version>, served under a\n# name of its own.  Each version's shard 2 holds only the n-gram (Engram) table - DeepSeek's own, quantized - so it is\n# left out and Maya's Q6_K tables are read instead (ds4_abl_engram_step: one copy for both versions).  --ds4-quant\n# abliterated: the version that fits this PC's VRAM + RAM (ds4_abl_recommended)\nDS4_ABL = (\"abliterated-128g\", \"abliterated-256g\")\nDS4_ABL_ALIAS = \"abliterated\"\nDS4_ABL_MODEL_NAME = \"deepseek-v4.1-flash-abliterated\"\nDS4_DEFAULT_QUANT = \"gguf-q8\"\nDS4_GGUF_MIN_CC = 70\n# (the model's own reach, natively: 1M positions - its config's max_position_embeddings, nothing scaled; 512K and 1M\n# cost VRAM from the expert cache, about 1.1 KB a position on each GPU of a tensor-parallel group, and a full prompt\n# there reads slowly: the indexer's work grows with the square of its length)\nDS4_CONTEXTS = [32768, 65536, 131072, 262144, 524288, 1048576]\n# the context the setup recommends: 256K where the PC's VRAM + RAM hold the model's files and the context's caches\n# (ds4_recommended_context, as MiniMax's), else - a PC that reads experts from the SSD, or RAM not readable - 64K\nDS4_DEFAULT_CONTEXT = 65536\nDS4_RECOMMENDED_CONTEXT = 262144\nDS4_KV_BYTES = 1126                                 # a position's caches on each GPU (~1.1 KB: FP4 KV, index keys)\nDS4_MODEL_NAME = \"deepseek-v4.1-flash\"\nDS4_SAMPLING, DS4_EFFORT = Q.MODEL_DEFAULTS[\"deepseek\"]   # DeepSeek's own (its card; encoding.py's default: an\n#                                                           effort of 75)",
+            "is_error": false
+          }
+        },
+        "tool_result_is_error": false,
+        "metadata": {
+          "tool_use_result": {
+            "stdout": "Adolphsson blk.1.engram_embd.weight data_start 192 ['8fff8afbca927a5c', 'f260948842b5ac0a', 'dc67d5cbd95b27bc', 'd205aa6670a0888c', 'dffef7df09f8aec5']\r\npeasantsmit blk.1.engram_embd.weight data_start 192 ['11e0a43e5a8bc9cd', '12ee77e90f53b21c', '1fcb5b564755e70f', '6ab0752202ce2165', 'dd7988d778c7c557']\r\nAdolphsson blk.14.engram_embd.weight data_start 192 ['d5dd4d8f08de204d', '494ea5421893c350', 'db8840cc373f7cee', 'b408d9a251b070e0', 'afc438af22d68d8a']\r\npeasantsmit blk.14.engram_embd.weight data_start 192 ['97bbf4795e024c70', 'f928e32095a59155', '1b6f6cc7e2c2a11d', 'd9c5d0764ec4f11d', 'bb5c6236ec220888']\r\nblk.1.engram_embd.weight DIFFERENT\r\nblk.14.engram_embd.weight DIFFERENT\r\nDS4_UD = (\"gguf-iq1_s\", \"gguf-iq1_m\", \"gguf-iq2_xxs\", \"gguf-q2_k_xl\", \"gguf-iq3_xxs\", \"gguf-iq3_s\", \"gguf-q3_k_xl\")\nDS4_UD_LISTED = (\"gguf-iq1_m\", \"gguf-iq3_s\")   # (UD-IQ3_S: close to Q8's quality; listed between Maya-S and the Q8, the owner, v1.1.43; UD-IQ1_M before UD-IQ3_S, v1.1.44)\n# ... and orcarouter's abliterated model (its refusals removed from the weights) as GGUFs (download_gguf.json's\n# \"abliterated\": Mix-128G and Mix-256G, the experts in other low-bit types layer by layer; a gated repo, so its download\n# sends the user's Hugging Face token), in <models>/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/<version>, served under a\n# name of its own.  Each version's shard 2 holds only the n-gram (Engram) table - DeepSeek's own, quantized - so it is\n# left out and Maya's Q6_K tables are read instead (ds4_abl_engram_step: one copy for both versions).  --ds4-quant\n# abliterated: the version that fits this PC's VRAM + RAM (ds4_abl_recommended)\nDS4_ABL = (\"abliterated-128g\", \"abliterated-256g\")\nDS4_ABL_ALIAS = \"abliterated\"\nDS4_ABL_MODEL_NAME = \"deepseek-v4.1-flash-abliterated\"\nDS4_DEFAULT_QUANT = \"gguf-q8\"\nDS4_GGUF_MIN_CC = 70\n# (the model's own reach, natively: 1M positions - its config's max_position_embeddings, nothing scaled; 512K and 1M\n# cost VRAM from the expert cache, about 1.1 KB a position on each GPU of a tensor-parallel group, and a full prompt\n# there reads slowly: the indexer's work grows with the square of its length)\nDS4_CONTEXTS = [32768, 65536, 131072, 262144, 524288, 1048576]\n# the context the setup recommends: 256K where the PC's VRAM + RAM hold the model's files and the context's caches\n# (ds4_recommended_context, as MiniMax's), else - a PC that reads experts from the SSD, or RAM not readable - 64K\nDS4_DEFAULT_CONTEXT = 65536\nDS4_RECOMMENDED_CONTEXT = 262144\nDS4_KV_BYTES = 1126                                 # a position's caches on each GPU (~1.1 KB: FP4 KV, index keys)\nDS4_MODEL_NAME = \"deepseek-v4.1-flash\"\nDS4_SAMPLING, DS4_EFFORT = Q.MODEL_DEFAULTS[\"deepseek\"]   # DeepSeek's own (its card; encoding.py's default: an\n#                                                           effort of 75)",
+            "stderr": "",
+            "interrupted": false,
+            "isImage": false,
+            "noOutputExpected": false
+          },
+          "raw_tool_result": {
+            "tool_use_id": "toolu_01Cor5dLSkeErjYQdYq6iypk",
+            "type": "tool_result",
+            "content": "Adolphsson blk.1.engram_embd.weight data_start 192 ['8fff8afbca927a5c', 'f260948842b5ac0a', 'dc67d5cbd95b27bc', 'd205aa6670a0888c', 'dffef7df09f8aec5']\r\npeasantsmit blk.1.engram_embd.weight data_start 192 ['11e0a43e5a8bc9cd', '12ee77e90f53b21c', '1fcb5b564755e70f', '6ab0752202ce2165', 'dd7988d778c7c557']\r\nAdolphsson blk.14.engram_embd.weight data_start 192 ['d5dd4d8f08de204d', '494ea5421893c350', 'db8840cc373f7cee', 'b408d9a251b070e0', 'afc438af22d68d8a']\r\npeasantsmit blk.14.engram_embd.weight data_start 192 ['97bbf4795e024c70', 'f928e32095a59155', '1b6f6cc7e2c2a11d', 'd9c5d0764ec4f11d', 'bb5c6236ec220888']\r\nblk.1.engram_embd.weight DIFFERENT\r\nblk.14.engram_embd.weight DIFFERENT\r\nDS4_UD = (\"gguf-iq1_s\", \"gguf-iq1_m\", \"gguf-iq2_xxs\", \"gguf-q2_k_xl\", \"gguf-iq3_xxs\", \"gguf-iq3_s\", \"gguf-q3_k_xl\")\nDS4_UD_LISTED = (\"gguf-iq1_m\", \"gguf-iq3_s\")   # (UD-IQ3_S: close to Q8's quality; listed between Maya-S and the Q8, the owner, v1.1.43; UD-IQ1_M before UD-IQ3_S, v1.1.44)\n# ... and orcarouter's abliterated model (its refusals removed from the weights) as GGUFs (download_gguf.json's\n# \"abliterated\": Mix-128G and Mix-256G, the experts in other low-bit types layer by layer; a gated repo, so its download\n# sends the user's Hugging Face token), in <models>/DeepSeek-V4.1-Flash-1017-abliterated-GGUF/<version>, served under a\n# name of its own.  Each version's shard 2 holds only the n-gram (Engram) table - DeepSeek's own, quantized - so it is\n# left out and Maya's Q6_K tables are read instead (ds4_abl_engram_step: one copy for both versions).  --ds4-quant\n# abliterated: the version that fits this PC's VRAM + RAM (ds4_abl_recommended)\nDS4_ABL = (\"abliterated-128g\", \"abliterated-256g\")\nDS4_ABL_ALIAS = \"abliterated\"\nDS4_ABL_MODEL_NAME = \"deepseek-v4.1-flash-abliterated\"\nDS4_DEFAULT_QUANT = \"gguf-q8\"\nDS4_GGUF_MIN_CC = 70\n# (the model's own reach, natively: 1M positions - its config's max_position_embeddings, nothing scaled; 512K and 1M\n# cost VRAM from the expert cache, about 1.1 KB a position on each GPU of a tensor-parallel group, and a full prompt\n# there reads slowly: the indexer's work grows with the square of its length)\nDS4_CONTEXTS = [32768, 65536, 131072, 262144, 524288, 1048576]\n# the context the setup recommends: 256K where the PC's VRAM + RAM hold the model's files and the context's caches\n# (ds4_recommended_context, as MiniMax's), else - a PC that reads experts from the SSD, or RAM not readable - 64K\nDS4_DEFAULT_CONTEXT = 65536\nDS4_RECOMMENDED_CONTEXT = 262144\nDS4_KV_BYTES = 1126                                 # a position's caches on each GPU (~1.1 KB: FP4 KV, index keys)\nDS4_MODEL_NAME = \"deepseek-v4.1-flash\"\nDS4_SAMPLING, DS4_EFFORT = Q.MODEL_DEFAULTS[\"deepseek\"]   # DeepSeek's own (its card; encoding.py's default: an\n#                                                           effort of 75)",
+            "is_error": false
+          }
+        },
+        "raw_arguments": {
+          "command": "python -I - <<'EOF'\nimport sys,pathlib,hashlib,urllib.request\nsys.path.insert(0,'tools/ds4'); import pack_gguf as pg\nclass H(pg.Gguf):\n    def _type43(self,a): pass\nM=pathlib.Path('models/ds-uncensored/meta')\npairs=[('Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF','DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00002-of-00011.gguf'),\n       ('peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF','Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00005-of-00006.gguf'),\n       ('Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF','DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4_K-IQ4_XS-00006-of-00011.gguf'),\n       ('peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF','Maya-S/DeepSeek-V4.1-Flash-1017-Maya-S-IQ2_XXS-00006-of-00006.gguf')]\ndef get(repo,path,a,n):\n    r=urllib.request.Request('https://huggingface.co/%s/resolve/main/%s'%(repo,path),headers={'Range':'bytes=%d-%d'%(a,a+n-1)})\n    return urllib.request.urlopen(r,timeout=120).read()\nres={}\nfor repo,path in pairs:\n    g=H(M/repo.replace('/','__')/(path+'.hdr'))\n    (name,typ,dims,off),=g.tensors\n    base=g.data_start+off\n    hs=[]\n    for frac in (0,0.25,0.5,0.75,0.999):\n        o=int(80_000_000_000*frac)//210*210\n        hs.append(hashlib.sha256(get(repo,path,base+o,1<<20)).hexdigest()[:16])\n    print(repo.split('/')[0][:11],name,'data_start',g.data_start,hs)\n    res.setdefault(name,[]).append(hs)\nfor k,v in res.items(): print(k,'IDENTICAL samples' if v[0]==v[1] else 'DIFFERENT')\nEOF\nsed -n 636,660p maya.py",
+          "description": "Compare table data samples; read setup's engram reuse"
+        }
+      }
+    },
+    {
+      "step_id": 133,
+      "timestamp": "2026-11-30T13:35:08.471Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 192052,
+        "completion_tokens": 1785,
+        "cached_tokens": 192050,
+        "extra": {
+          "cache_creation_input_tokens": 2905,
+          "cache_read_input_tokens": 192050,
+          "output_tokens_details": {
+            "thinking_tokens": 982
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2905,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1785,
+              "cache_read_input_tokens": 192050,
+              "cache_creation_input_tokens": 2905,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2905
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
+    },
+    {
+      "step_id": 134,
+      "timestamp": "2026-11-30T13:35:08.775Z",
+      "source": "agent",
+      "model_name": "claude-opus-5-5",
+      "message": "Pairing them works in principle, but I don't recommend it. Maya's own Q6_K tables are a better fit.\n\n**Why they're compatible** (checked from the file headers):\n- **Same table shapes.** Adolphsson's two tables (`blk.1` and `blk.14`) have the same layers, the same row counts (384,006,168 and 384,016,682) and the same 256 columns as the tables AtomicChat expects. Q6_K is a type the engine reads.\n- **Same hash parameters.** The multipliers, primes and offsets are the same as AtomicChat's own (stored in its file as tensors) and as Maya's. So row lookups won't be misaligned.\n- **The packer would pick up only the tables.** Each of Adolphsson's two shards, 00002 and 00006 (80.6 GB each), holds nothing but one table. AtomicChat has its own `engram_wkv/q/k`, so the packer would take only the tables from these shards.\n\n**How to do it:** download just those two shards (about 161 GB) into an `Engram/` subfolder of the AtomicChat folder. `pack_gguf.py` looks for tables in `<model>/Engram/` by default, so no flag is needed. Alternatively, pass `--engram DIR` to `pack_gguf.py` directly. I haven't actually run either route.\n\n**Why I don't recommend it:**\n- **The data isn't Maya's.** I sampled 1 MB at five positions in each table: Adolphsson's bytes differ from Maya's own Q6_K tables (`Maya-S` shards 5 and 6). It's the same type with the same parameters, but a different quantization. I can't tell why it differs or whether it's better or worse; nothing in the file says.\n- **Maya's tables are the tested path.** The setup already uses Maya's own Q6_K tables in place of orcarouter's built-in ones (`maya.py:640`). If you already have Maya-S or Maya-XS installed, those two shards are on disk and cost nothing extra to download. Adolphsson's tables would add 161 GB to download and gain nothing.\n\nSo for AtomicChat GSQ-RCO, put Maya's own Q6_K table shards in `<AtomicChat folder>/Engram/`. Copy or hard-link them there (same drive needed for a hard link) so you don't download them again.\n\nI didn't add this to `docs/DS-uncensored.md`; I can if you want it there.",
+      "metrics": {
+        "prompt_tokens": 192052,
+        "completion_tokens": 1785,
+        "cached_tokens": 192050,
+        "extra": {
+          "cache_creation_input_tokens": 2905,
+          "cache_read_input_tokens": 192050,
+          "output_tokens_details": {
+            "thinking_tokens": 982
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2905,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1785,
+              "cache_read_input_tokens": 192050,
+              "cache_creation_input_tokens": 2905,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2905
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      },
+      "extra": {
+        "stop_reason": "end_turn",
+        "cwd": "E:\\work\\AI\\project-maya",
+        "is_sidechain": false
+      }
     }
   ],
   "final_metrics": {
-    "total_prompt_tokens": 13634975,
-    "total_completion_tokens": 106670,
-    "total_cached_tokens": 13634723,
-    "total_steps": 123,
+    "total_prompt_tokens": 15507051,
+    "total_completion_tokens": 121943,
+    "total_cached_tokens": 15506775,
+    "total_steps": 134,
     "extra": {
       "service_tiers": [
         "standard"
       ],
-      "total_cache_creation_input_tokens": 436257,
-      "total_cache_read_input_tokens": 13634723
+      "total_cache_creation_input_tokens": 465445,
+      "total_cache_read_input_tokens": 15506775
     }
   }
 }
