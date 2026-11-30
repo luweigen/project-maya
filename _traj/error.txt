@@ -1,0 +1,15 @@
+===== 2026-11-30 13:40:02 session=25c75f46-1f51-492f-90c4-830d68bc4f31 source=ext_snapshot =====
+ext_snapshot 失败
+RuntimeError: update-ref ext: fatal: update_ref failed for ref 'refs/agent/session/25c75f46-1f51-492f-90c4-830d68bc4f31/ext': cannot lock ref 'refs/agent/session/25c75f46-1f51-492f-90c4-830d68bc4f31/ext': is at 9040903d22223bd57f742c23768c8b1f5d10b010 but expected f6570c5be60abead941fd82db57ea84abcb425fb
+===== 2026-11-30 13:40:06 session=25c75f46-1f51-492f-90c4-830d68bc4f31 source=ext_snapshot =====
+ext_snapshot 失败
+RuntimeError: update-ref ext: fatal: update_ref failed for ref 'refs/agent/session/25c75f46-1f51-492f-90c4-830d68bc4f31/ext': cannot lock ref 'refs/agent/session/25c75f46-1f51-492f-90c4-830d68bc4f31/ext': is at 9206d551aca340edae96388877768b74d8c5ec32 but expected 9040903d22223bd57f742c23768c8b1f5d10b010
+===== 2026-11-30 13:40:25 session=25c75f46-1f51-492f-90c4-830d68bc4f31 source=ext_snapshot =====
+ext_snapshot 失败
+RuntimeError: write-tree scratchpad: fatal: Unable to create 'E:/work/AI/project-maya/.git\agent-ext.git\idx\25c75f46-1f51-492f-90c4-830d68bc4f31\scratchpad.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.

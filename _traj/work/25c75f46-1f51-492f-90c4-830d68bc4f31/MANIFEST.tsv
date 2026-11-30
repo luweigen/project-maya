@@ -1,0 +1,4 @@
+mode	size	mtime	blob	layer	path
+100644	8488	2026-11-30T13:43:09	7a62a5a40ef5	quick	scratchpad/check_headers.py
+100644	4213	2026-11-30T13:42:18	abd71381d553	quick	scratchpad/fetch_headers.py
+100644	0	2026-11-30T13:42:27	e69de29bb2d1	quick	tasks/bzz60nivh.output
