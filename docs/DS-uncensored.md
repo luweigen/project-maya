@@ -12,6 +12,18 @@
 - `models/ds-uncensored/fetch_headers.py OUT REPO…` - 取头(读 `~/.cache/huggingface/token`,仅发给 huggingface.co)
 - `models/ds-uncensored/check_headers.py <repo根> <meta目录>` - 判定(直接 import `tools/ds4/pack_gguf.py`)
 
+## 先看这个:Maya 自带的拒答消融开关
+
+不换权重也能去限制。Maya 在自己的仓库里发布了 DeepSeek-V4.1-Flash 的拒答方向
+(`peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF` 的 `refusal-directions/DeepSeek-V4.1-Flash-refusal-direction.gguf`,
+21 KB),setup 会自动下载到 `<models>/refusal-directions/`。之后在 Models 页打开 **Refusal ablation** 开关,
+或在任何 API 请求里加 `"ablate": true`。关掉时输出与原模型逐字相同,不用重启。官方测量(Maya-S,方向取自第 22 层,
+120 条留出的有害提示):不开思考时 scale 1 拒答 5 条、scale 1.375 拒答 0 条;开思考(high)时 scale 1 拒答 92 条,
+scale 1.375 拒答 12 条;
+120 条无害提示都没有误拒。详见 `docs/SETTINGS.md` "projecting a direction out" 和 "Refusal ablation per request"。
+
+所以对 DeepSeek 最省事的路线是:用 Maya 自己的量化,需要时打开这个开关。下面的仓库适合想要权重层面去限制的情况。
+
 ## 判定规则(出处)
 
 | 项 | 规则 | 出处 |

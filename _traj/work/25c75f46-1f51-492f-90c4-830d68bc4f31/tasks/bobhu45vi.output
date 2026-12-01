@@ -1,0 +1,14 @@
+538
+ERR orcarouter/GLM-5.3-Flash-Uncensored-GGUF/Q2_K/GLM-5.3-Flash-Uncensored-Q2_K-00001-of-00003.gguf HTTP Error 403: Forbidden
+ERR orcarouter/GLM-5.3-Flash-Uncensored-GGUF/Q2_K/GLM-5.3-Flash-Uncensored-Q2_K-00002-of-00003.gguf HTTP Error 403: Forbidden
+ERR orcarouter/GLM-5.3-Flash-Uncensored-GGUF/Q2_K/GLM-5.3-Flash-Uncensored-Q2_K-00003-of-00003.gguf HTTP Error 403: Forbidden
+ERR orcarouter/GLM-5.3-Flash-Uncensored-GGUF/Q3_K_M/GLM-5.3-Flash-Uncensored-Q3_K_M-00001-of-00004.gguf HTTP Error 403: Forbidden
+ERR orcarouter/GLM-5.3-Flash-Uncensored-GGUF/Q3_K_M/GLM-5.3-Flash-Uncensored-Q3_K_M-00002-of-00004.gguf HTTP Error 403: Forbidden
+ERR orcarouter/GLM-5.3-Flash-Uncensored-GGUF/Q3_K_M/GLM-5.3-Flash-Uncensored-Q3_K_M-00003-of-00004.gguf HTTP Error 403: Forbidden
+ERR orcarouter/GLM-5.3-Flash-Uncensored-GGUF/Q3_K_M/GLM-5.3-Flash-Uncensored-Q3_K_M-00004-of-00004.gguf HTTP Error 403: Forbidden
+ERR orcarouter/GLM-5.3-Flash-Uncensored-GGUF/Q4_K_M/GLM-5.3-Flash-Uncensored-Q4_K_M-00001-of-00005.gguf HTTP Error 403: Forbidden
+ERR orcarouter/GLM-5.3-Flash-Uncensored-GGUF/Q4_K_M/GLM-5.3-Flash-Uncensored-Q4_K_M-00002-of-00005.gguf HTTP Error 403: Forbidden
+ERR orcarouter/GLM-5.3-Flash-Uncensored-GGUF/Q4_K_M/GLM-5.3-Flash-Uncensored-Q4_K_M-00003-of-00005.gguf HTTP Error 403: Forbidden
+605M	models/glm-uncensored/meta
+
+[exited with code 0]
